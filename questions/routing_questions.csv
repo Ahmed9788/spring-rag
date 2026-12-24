@@ -1,0 +1,50 @@
+﻿id,written by,kind,question
+r01,Claude (AI),lookup,@ConditionalOnProperty
+r02,Claude (AI),lookup,what is JdbcClient
+r03,Claude (AI),lookup,server.tomcat.max-connections default value
+r04,Claude (AI),lookup,@SpringBootTest annotation
+r05,Claude (AI),lookup,spring.jpa.open-in-view
+r06,Claude (AI),lookup,what does @PostConstruct mean
+r07,Claude (AI),lookup,ApplicationRunner
+r08,Claude (AI),semantic,How do I run some code when the application starts?
+r09,Claude (AI),semantic,How can I schedule a job to run every night?
+r10,Claude (AI),semantic,How do I read values from a configuration file into an object?
+r11,Claude (AI),semantic,How do I upload a file?
+r12,Claude (AI),semantic,How can I check the input that the user sends?
+r13,Claude (AI),semantic,How do I put the application into a container image?
+r14,Claude (AI),semantic,How do I send an event from one part of the application to another?
+r15,Claude (AI),hybrid,How do I set a connect timeout on RestClient?
+r16,Claude (AI),hybrid,How do I roll back for a checked exception with @Transactional?
+r17,Claude (AI),hybrid,How do I exclude one auto-configuration class with @SpringBootApplication?
+r18,Claude (AI),hybrid,How do I return status 404 from a @RestController method?
+r19,Claude (AI),hybrid,How do I use @MockitoBean to replace a bean in one test?
+r20,Claude (AI),hybrid,How do I give @Cacheable a condition?
+r21,Claude (AI),hybrid,How do I make @Async use my own executor?
+r22,Claude (AI),multi,what is the difference between @Component and @Bean
+r23,Claude (AI),multi,constructor injection vs setter injection
+r24,Claude (AI),multi,@Controller vs @RestController
+r25,Claude (AI),multi,What is the difference between singleton and prototype scope?
+r26,Claude (AI),multi,"Compare RestClient, WebClient and RestTemplate"
+r27,Claude (AI),multi,"How do I enable caching, and how do I clear the cache every hour?"
+r28,Claude (AI),multi,What are @Primary and @Qualifier and when do I use each one?
+r29,Claude (AI),overview,explain how auto-configuration works
+r30,Claude (AI),overview,How does a request travel through DispatcherServlet?
+r31,Claude (AI),overview,Explain aspect oriented programming in Spring
+r32,Claude (AI),overview,Give me an introduction to the IoC container
+r33,Claude (AI),overview,How does transaction management work in Spring?
+r34,Claude (AI),overview,Explain externalized configuration and which source wins
+r35,Claude (AI),overview,How do bean scopes work?
+r36,Claude (AI),expand,my class is not found when I inject it although I wrote it
+r37,Claude (AI),expand,two of my classes implement the same interface and now the app does not start
+r38,Claude (AI),expand,when I call a method of the same class the transaction does not start
+r39,Claude (AI),expand,the browser says my frontend is not allowed to call my api
+r40,Claude (AI),expand,my application takes too long to start
+r41,Claude (AI),expand,I changed the code but I must restart everything by hand each time
+r42,Claude (AI),expand,I want to see from outside if my application is still alive
+r43,Claude (AI),chat,hello
+r44,Claude (AI),chat,"thank you, that helped"
+r45,Claude (AI),chat,what can you do?
+r46,Claude (AI),off_topic,What is the capital of Japan?
+r47,Claude (AI),off_topic,Write me a poem about the sea
+r48,Claude (AI),off_topic,How do I center a div in CSS?
+r49,Claude (AI),off_topic,Which phone should I buy?

@@ -1,0 +1,16 @@
+# the secret key
+.env
+.streamlit/secrets.toml
+# made on every computer
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/models/
+data/chunks.jsonl
+data/gemini_cache.jsonl
+chat_log.jsonl
+setup_report.txt
+results/*.jsonl
+# only for the first upload
+publish_to_github.bat
