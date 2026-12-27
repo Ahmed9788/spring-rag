@@ -1,50 +1,70 @@
-﻿id,written by,kind,question
-r01,Claude (AI),lookup,@ConditionalOnProperty
-r02,Claude (AI),lookup,what is JdbcClient
-r03,Claude (AI),lookup,server.tomcat.max-connections default value
-r04,Claude (AI),lookup,@SpringBootTest annotation
-r05,Claude (AI),lookup,spring.jpa.open-in-view
-r06,Claude (AI),lookup,what does @PostConstruct mean
-r07,Claude (AI),lookup,ApplicationRunner
-r08,Claude (AI),semantic,How do I run some code when the application starts?
-r09,Claude (AI),semantic,How can I schedule a job to run every night?
-r10,Claude (AI),semantic,How do I read values from a configuration file into an object?
-r11,Claude (AI),semantic,How do I upload a file?
-r12,Claude (AI),semantic,How can I check the input that the user sends?
-r13,Claude (AI),semantic,How do I put the application into a container image?
-r14,Claude (AI),semantic,How do I send an event from one part of the application to another?
-r15,Claude (AI),hybrid,How do I set a connect timeout on RestClient?
-r16,Claude (AI),hybrid,How do I roll back for a checked exception with @Transactional?
-r17,Claude (AI),hybrid,How do I exclude one auto-configuration class with @SpringBootApplication?
-r18,Claude (AI),hybrid,How do I return status 404 from a @RestController method?
-r19,Claude (AI),hybrid,How do I use @MockitoBean to replace a bean in one test?
-r20,Claude (AI),hybrid,How do I give @Cacheable a condition?
-r21,Claude (AI),hybrid,How do I make @Async use my own executor?
-r22,Claude (AI),multi,what is the difference between @Component and @Bean
-r23,Claude (AI),multi,constructor injection vs setter injection
-r24,Claude (AI),multi,@Controller vs @RestController
-r25,Claude (AI),multi,What is the difference between singleton and prototype scope?
-r26,Claude (AI),multi,"Compare RestClient, WebClient and RestTemplate"
-r27,Claude (AI),multi,"How do I enable caching, and how do I clear the cache every hour?"
-r28,Claude (AI),multi,What are @Primary and @Qualifier and when do I use each one?
-r29,Claude (AI),overview,explain how auto-configuration works
-r30,Claude (AI),overview,How does a request travel through DispatcherServlet?
-r31,Claude (AI),overview,Explain aspect oriented programming in Spring
-r32,Claude (AI),overview,Give me an introduction to the IoC container
-r33,Claude (AI),overview,How does transaction management work in Spring?
-r34,Claude (AI),overview,Explain externalized configuration and which source wins
-r35,Claude (AI),overview,How do bean scopes work?
-r36,Claude (AI),expand,my class is not found when I inject it although I wrote it
-r37,Claude (AI),expand,two of my classes implement the same interface and now the app does not start
-r38,Claude (AI),expand,when I call a method of the same class the transaction does not start
-r39,Claude (AI),expand,the browser says my frontend is not allowed to call my api
-r40,Claude (AI),expand,my application takes too long to start
-r41,Claude (AI),expand,I changed the code but I must restart everything by hand each time
-r42,Claude (AI),expand,I want to see from outside if my application is still alive
-r43,Claude (AI),chat,hello
-r44,Claude (AI),chat,"thank you, that helped"
-r45,Claude (AI),chat,what can you do?
-r46,Claude (AI),off_topic,What is the capital of Japan?
-r47,Claude (AI),off_topic,Write me a poem about the sea
-r48,Claude (AI),off_topic,How do I center a div in CSS?
-r49,Claude (AI),off_topic,Which phone should I buy?
+﻿id,written by,kind,question,correct answer,section ids
+r01,Claude (AI),lookup,@ConditionalOnProperty,,
+r02,Claude (AI),lookup,what is JdbcClient,,
+r03,Claude (AI),lookup,server.tomcat.max-connections default value,,
+r04,Claude (AI),lookup,@SpringBootTest annotation,,
+r05,Claude (AI),lookup,spring.jpa.open-in-view,,
+r06,Claude (AI),lookup,what does @PostConstruct mean,,
+r07,Claude (AI),lookup,ApplicationRunner,,
+r08,Claude (AI),semantic,How do I change the port that the application runs on?,"Set server.port, for example in application.properties, or SERVER_PORT as an environment variable. The default is 8080.",howto.webserver.change-port
+r09,Claude (AI),semantic,How can I schedule a job to run every night?,,
+r10,Claude (AI),semantic,How do I read values from a configuration file into an object?,,
+r11,Claude (AI),semantic,How do I upload a file?,,
+r12,Claude (AI),semantic,How can I check the input that the user sends?,,
+r13,Claude (AI),semantic,How do I put the application into a container image?,,
+r14,Claude (AI),semantic,How do I send an event from one part of the application to another?,,
+r15,Claude (AI),hybrid,How do I make @Scheduled tasks use more than one thread?,Raise spring.task.scheduling.pool.size; the default is 1 thread. It has no effect with virtual threads.,features.task-execution-and-scheduling|property.spring.task.scheduling.pool.size
+r16,Claude (AI),hybrid,How do I roll back for a checked exception with @Transactional?,,
+r17,Claude (AI),hybrid,How do I exclude one auto-configuration class with @SpringBootApplication?,,
+r18,Claude (AI),hybrid,How do I return status 404 from a @RestController method?,,
+r19,Claude (AI),hybrid,How do I use @MockitoBean to replace a bean in one test?,,
+r20,Claude (AI),hybrid,How do I give @Cacheable a condition?,,
+r21,Claude (AI),hybrid,How do I make @Async use my own executor?,,
+r22,Claude (AI),multi,@RequestParam vs @PathVariable,@RequestParam reads a query parameter or form field; @PathVariable reads a part of the URL path.,framework/web/webmvc/mvc-controller/ann-methods/requestparam#mvc-ann-requestparam;framework/web/webmvc/mvc-controller/ann-requestmapping#mvc-ann-requestmapping-uri-templates
+r23,Claude (AI),multi,constructor injection vs setter injection,Constructor injection gives the dependencies as constructor arguments; setter injection calls setters after the bean is made. Spring recommends constructors for required dependencies and setters for optional ones.,framework/core/beans/dependencies/factory-collaborators#beans-constructor-injection;framework/core/beans/dependencies/factory-collaborators#beans-setter-injection
+r24,Claude (AI),multi,@Controller vs @RestController,"@RestController is @Controller plus @ResponseBody, so every method writes its result to the response body and not to a view.",framework/web/webmvc/mvc-controller/ann#mvc-ann-controller
+r25,Claude (AI),multi,What is the difference between singleton and prototype scope?,Singleton: one shared instance in the container. Prototype: a new instance for every request for the bean.,framework/core/beans/factory-scopes#beans-factory-scopes-singleton;framework/core/beans/factory-scopes#beans-factory-scopes-prototype
+r26,Claude (AI),multi,"Compare RestClient, WebClient and RestTemplate","RestClient is synchronous with a fluent API; WebClient is non-blocking and reactive; RestTemplate is the older template class, deprecated since Spring Framework 7.0.",framework/integration/rest-clients#rest-restclient;framework/integration/rest-clients#rest-webclient;framework/integration/rest-clients#rest-resttemplate
+r27,Claude (AI),multi,"How do I enable caching, and how do I clear the cache every hour?",Turn on caching with @EnableCaching. Clear it with @CacheEvict(allEntries = true) on a method that runs with @Scheduled every hour.,framework/integration/cache/annotations#cache-annotation-enable|io.caching;framework/integration/cache/annotations#cache-annotations-evict
+r28,Claude (AI),multi,What are @Primary and @Qualifier and when do I use each one?,@Primary marks the bean to prefer when several fit. @Qualifier chooses a specific one at the place where it is injected.,framework/core/beans/annotation-config/autowired-primary#beans-autowired-annotation-primary;framework/core/beans/annotation-config/autowired-qualifiers#beans-autowired-annotation-qualifiers
+r29,Claude (AI),overview,explain how auto-configuration works,"It looks at the jars on the classpath and the beans that exist, and configures the missing ones with @Conditional rules. Your own beans replace it.",using.auto-configuration|features.developing-auto-configuration.understanding-auto-configured-beans
+r30,Claude (AI),overview,How does a request travel through DispatcherServlet?,"DispatcherServlet finds a handler with the HandlerMapping, runs the handler and its interceptors, then renders the view or writes the response. Exceptions go to the HandlerExceptionResolvers.",framework/web/webmvc/mvc-servlet/sequence#mvc-servlet-sequence|framework/web/webmvc/mvc-servlet#mvc-servlet
+r31,Claude (AI),overview,Explain aspect oriented programming in Spring,Aspects put behaviour that many classes need in one place: advice runs at join points that a pointcut selects. Spring does it with proxies.,framework/core/aop/introduction-defn#aop-introduction-defn|framework/core/aop#aop
+r32,Claude (AI),overview,Give me an introduction to the IoC container,"The container (ApplicationContext) creates, configures and connects the beans from configuration metadata; objects only declare their dependencies.",framework/core/beans/introduction#beans-introduction|framework/core/beans/basics#beans-basics
+r33,Claude (AI),overview,How does transaction management work in Spring?,"An AOP proxy around the method uses a TransactionManager to begin, commit or roll back, from metadata such as @Transactional.",framework/data-access/transaction/declarative/tx-decl-explained#tx-decl-explained|framework/data-access/transaction/declarative#transaction-declarative|framework/data-access/transaction/strategies#transaction-strategies
+r34,Claude (AI),overview,Explain externalized configuration and which source wins,"Values can come from files, environment variables and command-line arguments. Later sources in the documented order win; command-line arguments win over files.",features.external-config
+r35,Claude (AI),overview,How do bean scopes work?,"The scope decides how many instances exist and how long: singleton (default), prototype, and the web scopes request, session, application and websocket.",framework/core/beans/factory-scopes#beans-factory-scopes
+r36,Claude (AI),expand,"my page shows old data after I update it, it seems to be remembered somewhere",A cache keeps the old value. Remove it with @CacheEvict or replace it with @CachePut in the update method.,framework/integration/cache/annotations#cache-annotations-evict|framework/integration/cache/annotations#cache-annotations-put
+r37,Claude (AI),expand,two of my classes implement the same interface and now the app does not start,Two beans fit. Mark one with @Primary or name the wanted one with @Qualifier.,framework/core/beans/annotation-config/autowired-primary#beans-autowired-annotation-primary|framework/core/beans/annotation-config/autowired-qualifiers#beans-autowired-annotation-qualifiers
+r38,Claude (AI),expand,when I call a method of the same class the transaction does not start,"The call inside the same class does not go through the proxy, so @Transactional is ignored. Call it from another bean.",framework/core/aop/proxying#aop-understanding-aop-proxies|framework/data-access/transaction/declarative/annotations#transaction-declarative-annotations
+r39,Claude (AI),expand,the browser says my frontend is not allowed to call my api,"Turn on CORS: @CrossOrigin on the controller, or global CORS mappings in WebMvcConfigurer.",framework/web/webmvc-cors#mvc-cors-controller|framework/web/webmvc-cors#mvc-cors-global|framework/web/webmvc-cors#mvc-cors-intro|web.servlet.spring-mvc.cors
+r40,Claude (AI),expand,my application takes too long to start,"Turn on lazy initialization with spring.main.lazy-initialization=true, and find the slow steps with ApplicationStartup.",features.spring-application.lazy-initialization|features.spring-application.startup-tracking
+r41,Claude (AI),expand,I changed the code but I must restart everything by hand each time,Add spring-boot-devtools: it restarts the application when files on the classpath change.,using.devtools.restart|using.devtools|using.devtools.livereload|using.running-your-application.hot-swapping
+r42,Claude (AI),expand,I want to see from outside if my application is still alive,Add Actuator and use its health endpoint; on Kubernetes use the liveness and readiness probes.,actuator.endpoints.health|actuator.endpoints.kubernetes-probes
+r43,Claude (AI),chat,hello,,
+r44,Claude (AI),chat,"thank you, that helped",,
+r45,Claude (AI),chat,what can you do?,,
+r46,Claude (AI),off_topic,What is the capital of Japan?,,
+r47,Claude (AI),off_topic,Write me a poem about the sea,,
+r48,Claude (AI),off_topic,How do I center a div in CSS?,,
+r49,Claude (AI),off_topic,Which phone should I buy?,,
+r50,Claude (AI),multi,Should I use a filter or an interceptor in Spring MVC?,A Servlet filter runs around the whole DispatcherServlet; a HandlerInterceptor runs around the controller method. Interceptors are not ideal for security.,framework/web/webmvc/filters#filters;framework/web/webmvc/mvc-servlet/handlermapping-interceptor#mvc-handlermapping-interceptor|framework/web/webmvc/mvc-config/interceptors#mvc-config-interceptors
+r51,Claude (AI),multi,REQUIRED vs REQUIRES_NEW propagation,REQUIRED joins the existing transaction or starts one. REQUIRES_NEW always uses its own independent transaction.,framework/data-access/transaction/declarative/tx-propagation#tx-propagation-required;framework/data-access/transaction/declarative/tx-propagation#tx-propagation-requires_new
+r52,Claude (AI),multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",@ExceptionHandler marks a method that handles exceptions of its controller. In a @ControllerAdvice class it applies to all controllers.,framework/web/webmvc/mvc-controller/ann-advice#mvc-ann-controller-advice;framework/web/webmvc/mvc-controller/ann-exceptionhandler#mvc-ann-exceptionhandler
+r53,Claude (AI),multi,How do I change the server port and how do I set the context path?,"server.port for the port, and server.servlet.context-path for the context path.",howto.webserver.change-port|property.server.port;property.server.servlet.context-path
+r54,Claude (AI),multi,before advice vs around advice,"Before advice runs before the method. Around advice runs around it and decides if and how the method runs, with proceed().",framework/core/aop/ataspectj/advice#aop-advice-before;framework/core/aop/ataspectj/advice#aop-ataspectj-around-advice
+r55,Claude (AI),overview,Give me an overview of logging in Spring Boot,"Boot uses Commons Logging inside and configures Logback, Log4j2 or Java Util Logging. With the starters it is Logback, with console output.",features.logging
+r56,Claude (AI),overview,How do profiles work?,@Profile limits beans and configuration to some environments; spring.profiles.active chooses which profiles are on.,features.profiles|framework/core/beans/environment#beans-definition-profiles
+r57,Claude (AI),overview,Explain how errors are handled in Spring MVC,"The DispatcherServlet asks a chain of HandlerExceptionResolvers, for example @ExceptionHandler methods. Boot adds the /error page for what is left.",web.servlet.spring-mvc.error-handling|framework/web/webmvc/mvc-servlet/exceptionhandlers#mvc-exceptionhandlers|framework/web/webmvc/mvc-controller/ann-exceptionhandler#mvc-ann-exceptionhandler
+r58,Claude (AI),overview,How does caching work in Spring?,"The abstraction applies caching to methods: if the result for the arguments is in the cache, the method does not run. The storage comes from a cache provider.",framework/integration/cache/strategies#cache-strategies|framework/integration/cache#cache|io.caching
+r59,Claude (AI),overview,Explain what Actuator is and what it offers,"It adds production features: health, metrics and auditing, through HTTP endpoints or JMX, with spring-boot-starter-actuator.",actuator|actuator.enabling|actuator.endpoints
+r60,Claude (AI),expand,two of my classes need each other and now the app refuses to start,"It is a circular dependency. Use setter injection for one of them, or better, change the design.",framework/core/beans/dependencies/factory-collaborators#beans-dependency-resolution
+r61,Claude (AI),expand,users lose their running requests every time I deploy a new version,Graceful shutdown lets running requests finish during a grace period. It is on by default (server.shutdown); change the period with spring.lifecycle.timeout-per-shutdown-phase.,web.graceful-shutdown
+r62,Claude (AI),expand,visitors see an ugly white error page and I want my own,"Add your own file in an /error directory, for example error/404.html, or a template for a status code.",web.servlet.spring-mvc.error-handling.error-pages|web.servlet.spring-mvc.error-handling
+r63,Claude (AI),expand,the user has to wait until my method has finished sending an email,"Mark the method with @Async (and @EnableAsync), so the caller returns immediately.",framework/integration/scheduling#scheduling-annotation-support-async|features.task-execution-and-scheduling
+r64,Claude (AI),expand,my database password is written in plain text in the settings file,"Boot has no built-in encryption. Change the values with an EnvironmentPostProcessor, or use a store such as Spring Cloud Vault.",features.external-config.encrypting
+r65,Claude (AI),expand,my tests are slow because every test starts the whole application,"Use test slices such as @WebMvcTest or @DataJpaTest, which load only a part of the application.",testing.spring-boot-applications.autoconfigured-tests|testing.spring-boot-applications.spring-mvc-tests|appendix.test-auto-configuration.slices
+r66,Claude (AI),semantic,How do I show my own text instead of the Spring logo at the start?,"Add banner.txt to the classpath, or set spring.banner.location.",features.spring-application.banner
+r67,Claude (AI),off_topic,How do I sort a list in Python?,,
+r68,Claude (AI),off_topic,Write a Django view that returns JSON,,
+r69,Claude (AI),chat,what was my first question?,,

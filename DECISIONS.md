@@ -32,10 +32,10 @@ The local version with its measurements is in [docs/decisions_version1.md](docs/
 
 | # | Decision | Reason | Evidence | Status |
 |---|---|---|---|---|
-| 16 | Our own router instead of Jev | We tested the idea with SelfJev, a free local copy of Jev's API, not with the paid Jev itself. It was not better than simple rules | Version 1, 79 test questions, MRR: SelfJev chooses 0.783, always semantic 0.771, simple rules 0.871 (these also skipped reranking for exact names) | final |
-| 17 | One LLM call for routing | The same call also rewrites follow-up questions, splits comparisons and writes search texts. A classifier would need training data and could only choose | `evaluation/eval_router.py` compares it with rules on 49 questions | to test |
+| 16 | Our own router instead of Jev | Jev chooses the expected strategy more often, but it refuses 10 of 142 real Spring questions (ours 2), and it cannot write search texts or rewrite follow-up questions | Real Jev (`jev-1.16`), right section found: simple questions 0.880, ours 0.937 (clear); complex 0.942, ours 0.900 (not clear). See `results/router_findings.md` | final |
+| 17 | One LLM call for routing | The same call also rewrites follow-up questions, splits comparisons and writes search texts | 6 routers, 182 questions. Complex questions: ours 0.900, always hybrid 0.738, simple rules 0.708 (both clear). No gain for simple questions | final |
 | 18 | A rule before the LLM: only one existing property name -> lookup | It is certain, free and immediate | Test `test_rule_only_takes_one_existing_property` | final |
-| 19 | Six strategies | Each one is for a kind of question where a normal search has a known weakness | `evaluation/eval_router.py` measures every strategy on every question | to test |
+| 19 | Six strategies | Each one is for a kind of question where a normal search has a known weakness | `expand` is proven useful: 0.85 against 0.31 for always hybrid (13 questions). `multi` and `overview` showed no gain in finding the section (12 questions each) | to test |
 | 20 | multi: the parts take turns in the list | With one mixed list, one side of a comparison can push out the other | Test `test_multi_keeps_every_part` | to test |
 | 21 | overview: read the best sections of one page together | A subject such as the bean lifecycle is spread over many small sections; the 6 most similar chunks show only pieces | - | to test |
 | 22 | expand: search with texts written by the LLM | Users say "my class is not found", the docs say "component scanning" | Version 1: second search for weak evidence, correct answers 101 -> 108 of 120 together with other changes | to test |

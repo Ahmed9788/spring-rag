@@ -1,0 +1,27 @@
+﻿questions,measure,first,second,difference,95% low,95% high,clear
+labelled,right choice,LLM router (ours),simple rules,0.174,0.058,0.29,True
+labelled,right choice,LLM router (ours),Jev,-0.058,-0.116,-0.014,True
+simple,right sections found,LLM router (ours),no router: hybrid,0.014,-0.028,0.056,False
+simple,right sections found,LLM router (ours),no router: semantic,0.0,-0.049,0.049,False
+simple,right sections found,LLM router (ours),no router: semantic + select,-0.014,-0.056,0.028,False
+simple,right sections found,LLM router (ours),simple rules,0.014,-0.021,0.056,False
+simple,right sections found,LLM router (ours),Jev,0.056,0.007,0.113,True
+simple,right sections found,no router: semantic + select,no router: hybrid,0.028,-0.014,0.07,False
+simple,MRR,LLM router (ours),no router: hybrid,0.001,-0.046,0.047,False
+simple,MRR,LLM router (ours),no router: semantic,0.104,0.044,0.164,True
+simple,MRR,LLM router (ours),no router: semantic + select,-0.024,-0.067,0.02,False
+simple,MRR,LLM router (ours),simple rules,0.061,0.01,0.112,True
+simple,MRR,LLM router (ours),Jev,0.078,0.026,0.134,True
+simple,MRR,no router: semantic + select,no router: hybrid,0.025,-0.015,0.066,False
+complex,right sections found,LLM router (ours),no router: hybrid,0.162,0.05,0.288,True
+complex,right sections found,LLM router (ours),no router: semantic,0.158,0.033,0.296,True
+complex,right sections found,LLM router (ours),no router: semantic + select,0.15,0.038,0.275,True
+complex,right sections found,LLM router (ours),simple rules,0.192,0.05,0.342,True
+complex,right sections found,LLM router (ours),Jev,-0.042,-0.129,0.029,False
+complex,right sections found,no router: semantic + select,no router: hybrid,0.012,-0.038,0.075,False
+complex,MRR,LLM router (ours),no router: hybrid,0.137,0.021,0.262,True
+complex,MRR,LLM router (ours),no router: semantic,0.284,0.158,0.414,True
+complex,MRR,LLM router (ours),no router: semantic + select,0.208,0.092,0.333,True
+complex,MRR,LLM router (ours),simple rules,0.169,0.04,0.308,True
+complex,MRR,LLM router (ours),Jev,0.044,-0.04,0.131,False
+complex,MRR,no router: semantic + select,no router: hybrid,-0.071,-0.138,-0.012,True

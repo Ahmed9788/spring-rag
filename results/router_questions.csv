@@ -1,0 +1,1093 @@
+﻿id,set,kind,question,router,strategy,right sections found,MRR,passages,tokens,LLM calls,seconds routing,seconds with selection,dollars
+q002,simple,exact,server.compression.min-response-size default,no router: hybrid,hybrid,1.0,1.0,2,271,1,0,1.09,0.0001696
+q002,simple,exact,server.compression.min-response-size default,no router: semantic,semantic,1.0,1.0,6,487,0,0,0,0
+q002,simple,exact,server.compression.min-response-size default,no router: semantic + select,semantic + select,1.0,1.0,2,271,1,0,1.47,0.0001771
+q002,simple,exact,server.compression.min-response-size default,simple rules,lookup,1.0,1.0,5,412,0,0,0,0
+q002,simple,exact,server.compression.min-response-size default,Jev,lookup,1.0,1.0,5,412,0,0,0,0
+q002,simple,exact,server.compression.min-response-size default,LLM router (ours),lookup,1.0,1.0,5,412,0,0,0,0
+q003,simple,exact,default of server.shutdown,no router: hybrid,hybrid,1.0,1.0,1,34,1,0,0.92,0.0001671
+q003,simple,exact,default of server.shutdown,no router: semantic,semantic,1.0,1.0,6,422,0,0,0,0
+q003,simple,exact,default of server.shutdown,no router: semantic + select,semantic + select,1.0,1.0,2,85,1,0,0.96,0.0001789
+q003,simple,exact,default of server.shutdown,simple rules,lookup,1.0,1.0,5,235,0,0,0,0
+q003,simple,exact,default of server.shutdown,Jev,lookup,1.0,1.0,5,235,0,0,0,0
+q003,simple,exact,default of server.shutdown,LLM router (ours),lookup,1.0,1.0,5,235,0,0,0,0
+q005,simple,exact,spring.servlet.multipart.max-file-size default,no router: hybrid,hybrid,1.0,1.0,2,249,1,0,0.96,0.0002013
+q005,simple,exact,spring.servlet.multipart.max-file-size default,no router: semantic,semantic,1.0,1.0,6,452,0,0,0,0
+q005,simple,exact,spring.servlet.multipart.max-file-size default,no router: semantic + select,semantic + select,1.0,1.0,2,249,1,0,0.82,0.0001818
+q005,simple,exact,spring.servlet.multipart.max-file-size default,simple rules,lookup,1.0,1.0,5,415,0,0,0,0
+q005,simple,exact,spring.servlet.multipart.max-file-size default,Jev,lookup,1.0,1.0,5,415,0,0,0,0
+q005,simple,exact,spring.servlet.multipart.max-file-size default,LLM router (ours),lookup,1.0,1.0,5,415,0,0,0,0
+q006,simple,exact,spring.jpa.open-in-view default value,no router: hybrid,hybrid,1.0,1.0,2,138,1,0,0.91,0.0001467
+q006,simple,exact,spring.jpa.open-in-view default value,no router: semantic,semantic,1.0,1.0,6,324,0,0,0,0
+q006,simple,exact,spring.jpa.open-in-view default value,no router: semantic + select,semantic + select,1.0,1.0,2,138,1,0,0.98,0.000139
+q006,simple,exact,spring.jpa.open-in-view default value,simple rules,lookup,1.0,1.0,5,277,0,0,0,0
+q006,simple,exact,spring.jpa.open-in-view default value,Jev,lookup,1.0,1.0,5,277,0,0,0,0
+q006,simple,exact,spring.jpa.open-in-view default value,LLM router (ours),lookup,1.0,1.0,5,277,0,0,0,0
+q008,simple,exact,spring.lifecycle.timeout-per-shutdown-phase default,no router: hybrid,hybrid,1.0,1.0,3,444,1,0,1.04,0.000269
+q008,simple,exact,spring.lifecycle.timeout-per-shutdown-phase default,no router: semantic,semantic,1.0,1.0,6,600,0,0,0,0
+q008,simple,exact,spring.lifecycle.timeout-per-shutdown-phase default,no router: semantic + select,semantic + select,1.0,1.0,3,444,1,0,1.04,0.0002049
+q008,simple,exact,spring.lifecycle.timeout-per-shutdown-phase default,simple rules,lookup,1.0,1.0,5,637,0,0,0,0
+q008,simple,exact,spring.lifecycle.timeout-per-shutdown-phase default,Jev,lookup,1.0,1.0,5,637,0,0,0,0
+q008,simple,exact,spring.lifecycle.timeout-per-shutdown-phase default,LLM router (ours),lookup,1.0,1.0,5,637,0,0,0,0
+q009,simple,exact,spring.data.redis.port default,no router: hybrid,hybrid,1.0,1.0,1,37,1,0,0.84,0.0001764
+q009,simple,exact,spring.data.redis.port default,no router: semantic,semantic,1.0,1.0,6,267,0,0,0,0
+q009,simple,exact,spring.data.redis.port default,no router: semantic + select,semantic + select,1.0,1.0,1,37,1,0,2.54,0.0001685
+q009,simple,exact,spring.data.redis.port default,simple rules,lookup,1.0,1.0,5,518,0,0,0,0
+q009,simple,exact,spring.data.redis.port default,Jev,lookup,1.0,1.0,5,518,0,0,0,0
+q009,simple,exact,spring.data.redis.port default,LLM router (ours),lookup,1.0,1.0,5,518,0,0,0,0
+q011,simple,exact,spring.task.scheduling.pool.size default value,no router: hybrid,hybrid,1.0,1.0,1,55,1,0,0.92,0.0002904
+q011,simple,exact,spring.task.scheduling.pool.size default value,no router: semantic,semantic,1.0,1.0,6,680,0,0,0,0
+q011,simple,exact,spring.task.scheduling.pool.size default value,no router: semantic + select,semantic + select,1.0,1.0,1,55,1,0,0.84,0.0002511
+q011,simple,exact,spring.task.scheduling.pool.size default value,simple rules,lookup,1.0,1.0,5,779,0,0,0,0
+q011,simple,exact,spring.task.scheduling.pool.size default value,Jev,lookup,1.0,1.0,5,779,0,0,0,0
+q011,simple,exact,spring.task.scheduling.pool.size default value,LLM router (ours),lookup,1.0,1.0,5,779,0,0,0,0
+q012,simple,exact,spring.task.execution.pool.core-size default value,no router: hybrid,hybrid,1.0,1.0,1,58,1,0,0.94,0.0003862
+q012,simple,exact,spring.task.execution.pool.core-size default value,no router: semantic,semantic,1.0,1.0,6,612,0,0,0,0
+q012,simple,exact,spring.task.execution.pool.core-size default value,no router: semantic + select,semantic + select,1.0,1.0,1,58,1,0,1.09,0.0003724
+q012,simple,exact,spring.task.execution.pool.core-size default value,simple rules,lookup,1.0,1.0,5,768,0,0,0,0
+q012,simple,exact,spring.task.execution.pool.core-size default value,Jev,lookup,1.0,1.0,5,768,0,0,0,0
+q012,simple,exact,spring.task.execution.pool.core-size default value,LLM router (ours),lookup,1.0,1.0,5,768,0,0,0,0
+q014,simple,exact,server.tomcat.accesslog.enabled default value,no router: hybrid,hybrid,1.0,1.0,1,37,1,0,0.87,0.0001768
+q014,simple,exact,server.tomcat.accesslog.enabled default value,no router: semantic,semantic,1.0,1.0,6,499,0,0,0,0
+q014,simple,exact,server.tomcat.accesslog.enabled default value,no router: semantic + select,semantic + select,1.0,1.0,1,37,1,0,0.89,0.000177
+q014,simple,exact,server.tomcat.accesslog.enabled default value,simple rules,lookup,1.0,1.0,5,489,0,0,0,0
+q014,simple,exact,server.tomcat.accesslog.enabled default value,Jev,lookup,1.0,1.0,5,489,0,0,0,0
+q014,simple,exact,server.tomcat.accesslog.enabled default value,LLM router (ours),lookup,1.0,1.0,5,489,0,0,0,0
+q015,simple,exact,spring.jpa.hibernate.ddl-auto supported values,no router: hybrid,hybrid,1.0,1.0,3,711,1,0,1.4,0.0003871
+q015,simple,exact,spring.jpa.hibernate.ddl-auto supported values,no router: semantic,semantic,1.0,0.5,6,1120,0,0,0,0
+q015,simple,exact,spring.jpa.hibernate.ddl-auto supported values,no router: semantic + select,semantic + select,1.0,1.0,3,711,1,0,0.95,0.0002761
+q015,simple,exact,spring.jpa.hibernate.ddl-auto supported values,simple rules,lookup,1.0,0.333,5,1069,0,0,0,0
+q015,simple,exact,spring.jpa.hibernate.ddl-auto supported values,Jev,lookup,1.0,0.333,5,1069,1,0.43,0.43,1.36e-05
+q015,simple,exact,spring.jpa.hibernate.ddl-auto supported values,LLM router (ours),lookup,1.0,0.333,5,1069,1,1.52,1.52,0.0001112
+q017,simple,exact,@ConditionalOnMissingBean,no router: hybrid,hybrid,1.0,1.0,3,570,1,0,0.92,0.0004497
+q017,simple,exact,@ConditionalOnMissingBean,no router: semantic,semantic,1.0,0.5,6,1135,0,0,0,0
+q017,simple,exact,@ConditionalOnMissingBean,no router: semantic + select,semantic + select,1.0,1.0,3,570,1,0,1.12,0.000425
+q017,simple,exact,@ConditionalOnMissingBean,simple rules,lookup,1.0,1.0,5,986,0,0,0,0
+q017,simple,exact,@ConditionalOnMissingBean,Jev,lookup,1.0,1.0,5,986,1,0.41,0.41,1.36e-05
+q017,simple,exact,@ConditionalOnMissingBean,LLM router (ours),lookup,1.0,1.0,5,986,1,1.1,1.1,0.0001071
+q018,simple,exact,@ConditionalOnProperty havingValue matchIfMissing,no router: hybrid,hybrid,1.0,1.0,1,127,1,0,1.24,0.0004464
+q018,simple,exact,@ConditionalOnProperty havingValue matchIfMissing,no router: semantic,semantic,1.0,1.0,6,757,0,0,0,0
+q018,simple,exact,@ConditionalOnProperty havingValue matchIfMissing,no router: semantic + select,semantic + select,1.0,1.0,1,127,1,0,0.98,0.0004756
+q018,simple,exact,@ConditionalOnProperty havingValue matchIfMissing,simple rules,lookup,1.0,1.0,5,941,0,0,0,0
+q018,simple,exact,@ConditionalOnProperty havingValue matchIfMissing,Jev,lookup,1.0,1.0,5,941,1,0.42,0.42,1.37e-05
+q018,simple,exact,@ConditionalOnProperty havingValue matchIfMissing,LLM router (ours),lookup,1.0,1.0,5,941,1,1.02,1.02,0.0001095
+q020,simple,exact,@DataJpaTest,no router: hybrid,hybrid,1.0,1.0,2,527,1,0,0.95,0.0005437
+q020,simple,exact,@DataJpaTest,no router: semantic,semantic,1.0,1.0,6,1171,0,0,0,0
+q020,simple,exact,@DataJpaTest,no router: semantic + select,semantic + select,1.0,1.0,2,527,1,0,1.12,0.0004846
+q020,simple,exact,@DataJpaTest,simple rules,lookup,1.0,1.0,5,1253,0,0,0,0
+q020,simple,exact,@DataJpaTest,Jev,lookup,1.0,1.0,5,1253,1,0.42,0.42,1.35e-05
+q020,simple,exact,@DataJpaTest,LLM router (ours),lookup,1.0,1.0,5,1253,1,1.22,1.22,0.0001068
+q021,simple,exact,@MockitoBean,no router: hybrid,hybrid,0.0,0,5,1618,1,0,1.28,0.0007087
+q021,simple,exact,@MockitoBean,no router: semantic,semantic,1.0,0.5,6,1525,0,0,0,0
+q021,simple,exact,@MockitoBean,no router: semantic + select,semantic + select,1.0,0.167,6,1731,1,0,1.03,0.0006249
+q021,simple,exact,@MockitoBean,simple rules,lookup,0.0,0,5,1460,0,0,0,0
+q021,simple,exact,@MockitoBean,Jev,lookup,0.0,0,5,1460,1,0.46,0.46,1.35e-05
+q021,simple,exact,@MockitoBean,LLM router (ours),lookup,0.0,0,5,1460,1,1.05,1.05,0.0001038
+q023,simple,exact,OutputCaptureExtension JUnit,no router: hybrid,hybrid,1.0,1.0,1,108,1,0,0.91,0.0005602
+q023,simple,exact,OutputCaptureExtension JUnit,no router: semantic,semantic,1.0,1.0,6,896,0,0,0,0
+q023,simple,exact,OutputCaptureExtension JUnit,no router: semantic + select,semantic + select,1.0,1.0,1,108,1,0,0.97,0.0004722
+q023,simple,exact,OutputCaptureExtension JUnit,simple rules,lookup,1.0,1.0,5,1048,0,0,0,0
+q023,simple,exact,OutputCaptureExtension JUnit,Jev,off_topic,0.0,0,0,0,1,0.42,0.42,1.36e-05
+q023,simple,exact,OutputCaptureExtension JUnit,LLM router (ours),lookup,1.0,1.0,5,1048,1,1.02,1.02,0.0001069
+q024,simple,exact,@EmbeddedKafka,no router: hybrid,hybrid,1.0,1.0,1,282,1,0,0.92,0.0003429
+q024,simple,exact,@EmbeddedKafka,no router: semantic,semantic,1.0,1.0,6,895,0,0,0,0
+q024,simple,exact,@EmbeddedKafka,no router: semantic + select,semantic + select,1.0,1.0,1,282,1,0,0.99,0.0002961
+q024,simple,exact,@EmbeddedKafka,simple rules,lookup,1.0,1.0,5,791,0,0,0,0
+q024,simple,exact,@EmbeddedKafka,Jev,lookup,1.0,1.0,5,791,1,0.39,0.39,1.36e-05
+q024,simple,exact,@EmbeddedKafka,LLM router (ours),lookup,1.0,1.0,5,791,1,1.03,1.03,0.0001057
+q026,simple,exact,@RabbitListener,no router: hybrid,hybrid,1.0,1.0,3,787,1,0,1.02,0.0005449
+q026,simple,exact,@RabbitListener,no router: semantic,semantic,1.0,1.0,6,1174,0,0,0,0
+q026,simple,exact,@RabbitListener,no router: semantic + select,semantic + select,1.0,1.0,3,787,1,0,1.39,0.0003762
+q026,simple,exact,@RabbitListener,simple rules,lookup,1.0,1.0,5,1066,0,0,0,0
+q026,simple,exact,@RabbitListener,Jev,lookup,1.0,1.0,5,1066,1,0.36,0.36,1.35e-05
+q026,simple,exact,@RabbitListener,LLM router (ours),lookup,1.0,1.0,5,1066,1,1.95,1.95,0.000105
+q027,simple,exact,ExitCodeGenerator interface,no router: hybrid,hybrid,1.0,1.0,1,245,1,0,1.32,0.0004714
+q027,simple,exact,ExitCodeGenerator interface,no router: semantic,semantic,1.0,1.0,6,706,0,0,0,0
+q027,simple,exact,ExitCodeGenerator interface,no router: semantic + select,semantic + select,1.0,1.0,1,245,1,0,1.12,0.0003459
+q027,simple,exact,ExitCodeGenerator interface,simple rules,lookup,1.0,1.0,5,935,0,0,0,0
+q027,simple,exact,ExitCodeGenerator interface,Jev,lookup,1.0,1.0,5,935,1,0.41,0.41,1.35e-05
+q027,simple,exact,ExitCodeGenerator interface,LLM router (ours),lookup,1.0,1.0,5,935,1,1.3,1.3,0.0001032
+q029,simple,exact,RandomValuePropertySource random.int,no router: hybrid,hybrid,1.0,1.0,1,278,1,0,1.1,0.0003315
+q029,simple,exact,RandomValuePropertySource random.int,no router: semantic,semantic,1.0,1.0,6,822,0,0,0,0
+q029,simple,exact,RandomValuePropertySource random.int,no router: semantic + select,semantic + select,1.0,1.0,1,278,1,0,1.07,0.0003008
+q029,simple,exact,RandomValuePropertySource random.int,simple rules,lookup,1.0,1.0,5,753,0,0,0,0
+q029,simple,exact,RandomValuePropertySource random.int,Jev,lookup,1.0,1.0,5,753,1,0.44,0.44,1.36e-05
+q029,simple,exact,RandomValuePropertySource random.int,LLM router (ours),lookup,1.0,1.0,5,702,1,1.0,1.0,0.0001059
+q030,simple,exact,YamlPropertiesFactoryBean,no router: hybrid,hybrid,1.0,1.0,1,58,1,0,0.93,0.0004673
+q030,simple,exact,YamlPropertiesFactoryBean,no router: semantic,semantic,1.0,1.0,6,1173,0,0,0,0
+q030,simple,exact,YamlPropertiesFactoryBean,no router: semantic + select,semantic + select,1.0,1.0,1,58,1,0,0.97,0.0005773
+q030,simple,exact,YamlPropertiesFactoryBean,simple rules,lookup,1.0,1.0,5,1056,0,0,0,0
+q030,simple,exact,YamlPropertiesFactoryBean,Jev,lookup,1.0,1.0,5,1056,1,0.43,0.43,1.36e-05
+q030,simple,exact,YamlPropertiesFactoryBean,LLM router (ours),lookup,1.0,1.0,5,1056,1,0.98,0.98,0.0001075
+q032,simple,exact,spring.devtools.restart.trigger-file,no router: hybrid,hybrid,1.0,1.0,3,721,1,0,0.91,0.0003658
+q032,simple,exact,spring.devtools.restart.trigger-file,no router: semantic,semantic,1.0,1.0,6,958,0,0,0,0
+q032,simple,exact,spring.devtools.restart.trigger-file,no router: semantic + select,semantic + select,1.0,1.0,3,721,1,0,0.99,0.0003399
+q032,simple,exact,spring.devtools.restart.trigger-file,simple rules,lookup,1.0,1.0,5,1161,0,0,0,0
+q032,simple,exact,spring.devtools.restart.trigger-file,Jev,lookup,1.0,1.0,5,1161,0,0,0,0
+q032,simple,exact,spring.devtools.restart.trigger-file,LLM router (ours),lookup,1.0,1.0,5,1161,0,0,0,0
+q033,simple,exact,org.springframework.boot.ignore label,no router: hybrid,hybrid,1.0,1.0,1,105,1,0,0.9,0.0003524
+q033,simple,exact,org.springframework.boot.ignore label,no router: semantic,semantic,1.0,0.25,6,615,0,0,0,0
+q033,simple,exact,org.springframework.boot.ignore label,no router: semantic + select,semantic + select,1.0,1.0,1,105,1,0,0.9,0.0003254
+q033,simple,exact,org.springframework.boot.ignore label,simple rules,lookup,1.0,1.0,5,1439,0,0,0,0
+q033,simple,exact,org.springframework.boot.ignore label,Jev,lookup,1.0,1.0,5,1439,1,0.4,0.4,1.35e-05
+q033,simple,exact,org.springframework.boot.ignore label,LLM router (ours),lookup,1.0,1.0,5,1439,1,1.01,1.01,0.0001083
+q035,simple,exact,management.tracing.sampling.probability default,no router: hybrid,hybrid,1.0,1.0,2,293,1,0,0.88,0.0002469
+q035,simple,exact,management.tracing.sampling.probability default,no router: semantic,semantic,1.0,1.0,6,503,0,0,0,0
+q035,simple,exact,management.tracing.sampling.probability default,no router: semantic + select,semantic + select,1.0,1.0,2,293,1,0,0.85,0.0002275
+q035,simple,exact,management.tracing.sampling.probability default,simple rules,lookup,1.0,1.0,5,786,0,0,0,0
+q035,simple,exact,management.tracing.sampling.probability default,Jev,lookup,1.0,1.0,5,786,0,0,0,0
+q035,simple,exact,management.tracing.sampling.probability default,LLM router (ours),lookup,1.0,1.0,5,786,0,0,0,0
+q036,simple,exact,logging.structured.format.console,no router: hybrid,hybrid,1.0,1.0,3,684,1,0,1.1,0.0003841
+q036,simple,exact,logging.structured.format.console,no router: semantic,semantic,1.0,1.0,6,588,0,0,0,0
+q036,simple,exact,logging.structured.format.console,no router: semantic + select,semantic + select,1.0,1.0,5,1148,1,0,0.88,0.0002886
+q036,simple,exact,logging.structured.format.console,simple rules,lookup,1.0,1.0,5,961,0,0,0,0
+q036,simple,exact,logging.structured.format.console,Jev,lookup,1.0,1.0,5,961,0,0,0,0
+q036,simple,exact,logging.structured.format.console,LLM router (ours),lookup,1.0,1.0,5,961,0,0,0,0
+q038,simple,exact,spring.quartz.job-store-type,no router: hybrid,hybrid,1.0,1.0,2,286,1,0,0.88,0.0003249
+q038,simple,exact,spring.quartz.job-store-type,no router: semantic,semantic,1.0,1.0,6,747,0,0,0,0
+q038,simple,exact,spring.quartz.job-store-type,no router: semantic + select,semantic + select,1.0,1.0,2,286,1,0,1.08,0.0002789
+q038,simple,exact,spring.quartz.job-store-type,simple rules,lookup,1.0,1.0,5,706,0,0,0,0
+q038,simple,exact,spring.quartz.job-store-type,Jev,lookup,1.0,1.0,5,706,0,0,0,0
+q038,simple,exact,spring.quartz.job-store-type,LLM router (ours),lookup,1.0,1.0,5,706,0,0,0,0
+q039,simple,exact,spring.r2dbc.generate-unique-name,no router: hybrid,hybrid,1.0,1.0,2,221,1,0,0.99,0.0002307
+q039,simple,exact,spring.r2dbc.generate-unique-name,no router: semantic,semantic,1.0,1.0,6,296,0,0,0,0
+q039,simple,exact,spring.r2dbc.generate-unique-name,no router: semantic + select,semantic + select,1.0,1.0,2,221,1,0,0.88,0.000207
+q039,simple,exact,spring.r2dbc.generate-unique-name,simple rules,lookup,1.0,1.0,5,363,0,0,0,0
+q039,simple,exact,spring.r2dbc.generate-unique-name,Jev,lookup,1.0,1.0,5,363,0,0,0,0
+q039,simple,exact,spring.r2dbc.generate-unique-name,LLM router (ours),lookup,1.0,1.0,5,363,0,0,0,0
+q042,simple,descriptive,How do I replace the logo text printed when the program starts?,no router: hybrid,hybrid,1.0,1.0,4,749,1,0,0.92,0.0003226
+q042,simple,descriptive,How do I replace the logo text printed when the program starts?,no router: semantic,semantic,1.0,1.0,6,852,0,0,0,0
+q042,simple,descriptive,How do I replace the logo text printed when the program starts?,no router: semantic + select,semantic + select,1.0,1.0,3,688,1,0,1.02,0.0002555
+q042,simple,descriptive,How do I replace the logo text printed when the program starts?,simple rules,semantic,1.0,1.0,6,852,0,0,0,0
+q042,simple,descriptive,How do I replace the logo text printed when the program starts?,Jev,semantic,1.0,1.0,6,852,1,0.41,0.41,1.37e-05
+q042,simple,descriptive,How do I replace the logo text printed when the program starts?,LLM router (ours),hybrid,1.0,1.0,4,749,2,1.08,2.0,0.0004344
+q043,simple,descriptive,How do I run some code once right after the application has started?,no router: hybrid,hybrid,1.0,1.0,3,602,1,0,0.93,0.0006132
+q043,simple,descriptive,How do I run some code once right after the application has started?,no router: semantic,semantic,1.0,1.0,6,945,0,0,0,0
+q043,simple,descriptive,How do I run some code once right after the application has started?,no router: semantic + select,semantic + select,1.0,1.0,2,326,1,0,0.96,0.0003757
+q043,simple,descriptive,How do I run some code once right after the application has started?,simple rules,semantic,1.0,1.0,6,945,0,0,0,0
+q043,simple,descriptive,How do I run some code once right after the application has started?,Jev,semantic,1.0,1.0,6,945,1,0.38,0.38,1.37e-05
+q043,simple,descriptive,How do I run some code once right after the application has started?,LLM router (ours),semantic,1.0,1.0,6,945,1,1.04,1.04,0.0001119
+q045,simple,descriptive,How do I let the app start even if an extra settings file is missing?,no router: hybrid,hybrid,1.0,1.0,1,205,1,0,1.03,0.0004013
+q045,simple,descriptive,How do I let the app start even if an extra settings file is missing?,no router: semantic,semantic,1.0,1.0,6,565,0,0,0,0
+q045,simple,descriptive,How do I let the app start even if an extra settings file is missing?,no router: semantic + select,semantic + select,1.0,1.0,1,205,1,0,1.32,0.0001803
+q045,simple,descriptive,How do I let the app start even if an extra settings file is missing?,simple rules,semantic,1.0,1.0,6,565,0,0,0,0
+q045,simple,descriptive,How do I let the app start even if an extra settings file is missing?,Jev,expand,1.0,1.0,3,825,3,1.76,2.78,0.0007256
+q045,simple,descriptive,How do I let the app start even if an extra settings file is missing?,LLM router (ours),expand,1.0,1.0,3,825,2,1.34,2.33,0.0006106
+q046,simple,descriptive,Can passwords in my settings files be encrypted out of the box?,no router: hybrid,hybrid,1.0,1.0,1,91,1,0,1.26,0.0002399
+q046,simple,descriptive,Can passwords in my settings files be encrypted out of the box?,no router: semantic,semantic,1.0,1.0,6,320,0,0,0,0
+q046,simple,descriptive,Can passwords in my settings files be encrypted out of the box?,no router: semantic + select,semantic + select,1.0,1.0,1,91,1,0,1.21,0.0001373
+q046,simple,descriptive,Can passwords in my settings files be encrypted out of the box?,simple rules,expand,1.0,1.0,1,91,1,0,0.94,0.0003079
+q046,simple,descriptive,Can passwords in my settings files be encrypted out of the box?,Jev,semantic,1.0,1.0,6,320,1,0.6,0.6,1.37e-05
+q046,simple,descriptive,Can passwords in my settings files be encrypted out of the box?,LLM router (ours),expand,1.0,1.0,1,91,2,1.2,2.1,0.0004521
+q048,simple,descriptive,How can I use different settings for production and for my own laptop?,no router: hybrid,hybrid,0.0,0,3,772,1,0,1.13,0.0003489
+q048,simple,descriptive,How can I use different settings for production and for my own laptop?,no router: semantic,semantic,1.0,0.167,6,837,0,0,0,0
+q048,simple,descriptive,How can I use different settings for production and for my own laptop?,no router: semantic + select,semantic + select,1.0,1.0,3,871,1,0,0.91,0.0003289
+q048,simple,descriptive,How can I use different settings for production and for my own laptop?,simple rules,expand,1.0,0.333,4,1105,1,0,1.65,0.0004467
+q048,simple,descriptive,How can I use different settings for production and for my own laptop?,Jev,expand,1.0,1.0,4,1192,3,1.54,2.52,0.0006833
+q048,simple,descriptive,How can I use different settings for production and for my own laptop?,LLM router (ours),expand,1.0,1.0,4,1097,2,1.35,2.37,0.0006932
+q049,simple,descriptive,How do I switch on several profiles together with a single name?,no router: hybrid,hybrid,1.0,1.0,2,309,1,0,1.05,0.0003816
+q049,simple,descriptive,How do I switch on several profiles together with a single name?,no router: semantic,semantic,1.0,1.0,6,1025,0,0,0,0
+q049,simple,descriptive,How do I switch on several profiles together with a single name?,no router: semantic + select,semantic + select,1.0,1.0,3,607,1,0,0.94,0.0003807
+q049,simple,descriptive,How do I switch on several profiles together with a single name?,simple rules,semantic,1.0,1.0,6,1025,0,0,0,0
+q049,simple,descriptive,How do I switch on several profiles together with a single name?,Jev,semantic,1.0,1.0,6,1025,1,0.47,0.47,1.37e-05
+q049,simple,descriptive,How do I switch on several profiles together with a single name?,LLM router (ours),expand,1.0,1.0,3,607,2,1.26,2.31,0.0005941
+q051,simple,descriptive,How do I stop old log files from filling the disk?,no router: hybrid,hybrid,1.0,1.0,5,835,1,0,1.07,0.0003306
+q051,simple,descriptive,How do I stop old log files from filling the disk?,no router: semantic,semantic,0.0,0,6,296,0,0,0,0
+q051,simple,descriptive,How do I stop old log files from filling the disk?,no router: semantic + select,semantic + select,0.0,0,5,241,1,0,1.08,0.0001506
+q051,simple,descriptive,How do I stop old log files from filling the disk?,simple rules,semantic,0.0,0,6,296,0,0,0,0
+q051,simple,descriptive,How do I stop old log files from filling the disk?,Jev,expand,1.0,1.0,6,1173,3,1.52,2.51,0.000628
+q051,simple,descriptive,How do I stop old log files from filling the disk?,LLM router (ours),expand,1.0,1.0,4,780,2,1.25,2.51,0.0004575
+q052,simple,descriptive,How can I change the log level of many related packages with one line?,no router: hybrid,hybrid,1.0,1.0,3,632,1,0,0.97,0.0002619
+q052,simple,descriptive,How can I change the log level of many related packages with one line?,no router: semantic,semantic,1.0,0.167,6,846,0,0,0,0
+q052,simple,descriptive,How can I change the log level of many related packages with one line?,no router: semantic + select,semantic + select,1.0,1.0,3,632,1,0,0.93,0.0003081
+q052,simple,descriptive,How can I change the log level of many related packages with one line?,simple rules,semantic,1.0,0.167,6,846,0,0,0,0
+q052,simple,descriptive,How can I change the log level of many related packages with one line?,Jev,semantic,1.0,0.167,6,846,1,0.43,0.43,1.37e-05
+q052,simple,descriptive,How can I change the log level of many related packages with one line?,LLM router (ours),hybrid,1.0,1.0,3,632,2,1.06,2.03,0.0003745
+q054,simple,descriptive,How do I finish the requests in progress before the server stops?,no router: hybrid,hybrid,0.0,0,4,299,1,0,0.92,0.0002856
+q054,simple,descriptive,How do I finish the requests in progress before the server stops?,no router: semantic,semantic,1.0,0.167,6,505,0,0,0,0
+q054,simple,descriptive,How do I finish the requests in progress before the server stops?,no router: semantic + select,semantic + select,1.0,1.0,3,363,1,0,1.03,0.0002423
+q054,simple,descriptive,How do I finish the requests in progress before the server stops?,simple rules,semantic,1.0,0.167,6,505,0,0,0,0
+q054,simple,descriptive,How do I finish the requests in progress before the server stops?,Jev,expand,1.0,1.0,5,753,3,1.49,2.54,0.0004377
+q054,simple,descriptive,How do I finish the requests in progress before the server stops?,LLM router (ours),expand,1.0,1.0,4,512,2,1.14,2.2,0.0004518
+q055,simple,descriptive,What happens to new requests while the server is stopping?,no router: hybrid,hybrid,1.0,0.5,3,640,1,0,0.98,0.0003237
+q055,simple,descriptive,What happens to new requests while the server is stopping?,no router: semantic,semantic,1.0,1.0,6,482,0,0,0,0
+q055,simple,descriptive,What happens to new requests while the server is stopping?,no router: semantic + select,semantic + select,1.0,0.5,2,312,1,0,1.0,0.0002344
+q055,simple,descriptive,What happens to new requests while the server is stopping?,simple rules,semantic,1.0,1.0,6,482,0,0,0,0
+q055,simple,descriptive,What happens to new requests while the server is stopping?,Jev,semantic,1.0,1.0,6,482,1,0.39,0.39,1.36e-05
+q055,simple,descriptive,What happens to new requests while the server is stopping?,LLM router (ours),semantic,1.0,1.0,6,482,1,1.28,1.28,0.0001054
+q057,simple,descriptive,How do I show a home page when someone opens the site root?,no router: hybrid,hybrid,1.0,1.0,2,309,1,0,1.4,0.0003716
+q057,simple,descriptive,How do I show a home page when someone opens the site root?,no router: semantic,semantic,1.0,1.0,6,653,0,0,0,0
+q057,simple,descriptive,How do I show a home page when someone opens the site root?,no router: semantic + select,semantic + select,1.0,1.0,2,309,1,0,0.88,0.0002079
+q057,simple,descriptive,How do I show a home page when someone opens the site root?,simple rules,semantic,1.0,1.0,6,653,0,0,0,0
+q057,simple,descriptive,How do I show a home page when someone opens the site root?,Jev,semantic,1.0,1.0,6,653,1,0.41,0.41,1.37e-05
+q057,simple,descriptive,How do I show a home page when someone opens the site root?,LLM router (ours),semantic,1.0,1.0,6,653,1,1.28,1.28,0.0001119
+q058,simple,descriptive,How do I allow a web page from another domain to call my API?,no router: hybrid,hybrid,0.0,0,4,822,1,0,0.96,0.0004485
+q058,simple,descriptive,How do I allow a web page from another domain to call my API?,no router: semantic,semantic,1.0,0.167,6,813,0,0,0,0
+q058,simple,descriptive,How do I allow a web page from another domain to call my API?,no router: semantic + select,semantic + select,1.0,1.0,5,853,1,0,0.94,0.0003474
+q058,simple,descriptive,How do I allow a web page from another domain to call my API?,simple rules,expand,1.0,1.0,4,895,1,0,1.03,0.00052
+q058,simple,descriptive,How do I allow a web page from another domain to call my API?,Jev,expand,1.0,1.0,6,1348,3,1.56,2.55,0.0006535
+q058,simple,descriptive,How do I allow a web page from another domain to call my API?,LLM router (ours),expand,1.0,1.0,7,1723,2,1.28,2.22,0.0007016
+q060,simple,descriptive,How do I add my own user accounts for login?,no router: hybrid,hybrid,1.0,1.0,2,414,1,0,0.89,0.0001803
+q060,simple,descriptive,How do I add my own user accounts for login?,no router: semantic,semantic,1.0,0.25,6,282,0,0,0,0
+q060,simple,descriptive,How do I add my own user accounts for login?,no router: semantic + select,semantic + select,1.0,1.0,1,69,1,0,1.17,0.0001201
+q060,simple,descriptive,How do I add my own user accounts for login?,simple rules,expand,1.0,1.0,2,414,1,0,1.0,0.0002442
+q060,simple,descriptive,How do I add my own user accounts for login?,Jev,semantic,1.0,0.25,6,282,1,0.4,0.4,1.36e-05
+q060,simple,descriptive,How do I add my own user accounts for login?,LLM router (ours),expand,1.0,1.0,3,647,2,1.38,2.28,0.0004498
+q061,simple,descriptive,How do I create the tables and insert starting rows from SQL files at startup?,no router: hybrid,hybrid,1.0,1.0,4,737,1,0,0.93,0.0004336
+q061,simple,descriptive,How do I create the tables and insert starting rows from SQL files at startup?,no router: semantic,semantic,1.0,1.0,6,845,0,0,0,0
+q061,simple,descriptive,How do I create the tables and insert starting rows from SQL files at startup?,no router: semantic + select,semantic + select,1.0,1.0,5,738,1,0,0.92,0.0002835
+q061,simple,descriptive,How do I create the tables and insert starting rows from SQL files at startup?,simple rules,semantic,1.0,1.0,6,845,0,0,0,0
+q061,simple,descriptive,How do I create the tables and insert starting rows from SQL files at startup?,Jev,semantic,1.0,1.0,6,845,1,0.41,0.41,1.37e-05
+q061,simple,descriptive,How do I create the tables and insert starting rows from SQL files at startup?,LLM router (ours),expand,1.0,1.0,3,896,2,1.16,2.27,0.0005535
+q063,simple,descriptive,How do I look at my in-memory database from the browser?,no router: hybrid,hybrid,1.0,1.0,3,275,1,0,1.08,0.0003114
+q063,simple,descriptive,How do I look at my in-memory database from the browser?,no router: semantic,semantic,1.0,1.0,6,365,0,0,0,0
+q063,simple,descriptive,How do I look at my in-memory database from the browser?,no router: semantic + select,semantic + select,1.0,1.0,3,268,1,0,1.07,0.0001464
+q063,simple,descriptive,How do I look at my in-memory database from the browser?,simple rules,expand,1.0,1.0,3,275,1,0,1.16,0.0003621
+q063,simple,descriptive,How do I look at my in-memory database from the browser?,Jev,semantic,1.0,1.0,6,365,1,1.3,1.3,1.37e-05
+q063,simple,descriptive,How do I look at my in-memory database from the browser?,LLM router (ours),expand,1.0,1.0,5,602,2,1.26,2.89,0.0005332
+q064,simple,descriptive,Can I use a database during development without installing one?,no router: hybrid,hybrid,1.0,1.0,4,801,1,0,0.9,0.0003113
+q064,simple,descriptive,Can I use a database during development without installing one?,no router: semantic,semantic,1.0,0.2,6,736,0,0,0,0
+q064,simple,descriptive,Can I use a database during development without installing one?,no router: semantic + select,semantic + select,1.0,1.0,3,552,1,0,1.05,0.0002295
+q064,simple,descriptive,Can I use a database during development without installing one?,simple rules,semantic,1.0,0.2,6,736,0,0,0,0
+q064,simple,descriptive,Can I use a database during development without installing one?,Jev,expand,1.0,1.0,3,503,3,1.41,2.54,0.0005544
+q064,simple,descriptive,Can I use a database during development without installing one?,LLM router (ours),expand,1.0,1.0,4,801,2,1.17,2.18,0.0005595
+q066,simple,descriptive,How do I replace the plain default error page with my own?,no router: hybrid,hybrid,1.0,1.0,3,857,1,0,0.88,0.0003477
+q066,simple,descriptive,How do I replace the plain default error page with my own?,no router: semantic,semantic,1.0,0.5,6,1299,0,0,0,0
+q066,simple,descriptive,How do I replace the plain default error page with my own?,no router: semantic + select,semantic + select,1.0,1.0,3,937,1,0,1.09,0.0003606
+q066,simple,descriptive,How do I replace the plain default error page with my own?,simple rules,expand,1.0,1.0,4,1099,1,0,0.93,0.0003972
+q066,simple,descriptive,How do I replace the plain default error page with my own?,Jev,semantic,1.0,0.5,6,1299,1,0.46,0.46,1.37e-05
+q066,simple,descriptive,How do I replace the plain default error page with my own?,LLM router (ours),expand,1.0,1.0,3,937,2,1.22,2.2,0.0006515
+q067,simple,descriptive,How do I make responses smaller to save bandwidth?,no router: hybrid,hybrid,1.0,1.0,4,356,1,0,0.91,0.0002009
+q067,simple,descriptive,How do I make responses smaller to save bandwidth?,no router: semantic,semantic,1.0,0.333,6,465,0,0,0,0
+q067,simple,descriptive,How do I make responses smaller to save bandwidth?,no router: semantic + select,semantic + select,1.0,1.0,6,487,1,0,0.86,0.0001781
+q067,simple,descriptive,How do I make responses smaller to save bandwidth?,simple rules,semantic,1.0,0.333,6,465,0,0,0,0
+q067,simple,descriptive,How do I make responses smaller to save bandwidth?,Jev,expand,1.0,1.0,5,434,3,1.58,2.9,0.0002884
+q067,simple,descriptive,How do I make responses smaller to save bandwidth?,LLM router (ours),expand,1.0,1.0,6,487,2,1.21,2.26,0.0003373
+q069,simple,descriptive,I do not want Tomcat. How do I run on a different server?,no router: hybrid,hybrid,1.0,1.0,3,965,1,0,0.93,0.0004209
+q069,simple,descriptive,I do not want Tomcat. How do I run on a different server?,no router: semantic,semantic,1.0,1.0,6,1215,0,0,0,0
+q069,simple,descriptive,I do not want Tomcat. How do I run on a different server?,no router: semantic + select,semantic + select,1.0,1.0,2,667,1,0,0.95,0.0004113
+q069,simple,descriptive,I do not want Tomcat. How do I run on a different server?,simple rules,semantic,1.0,1.0,6,1215,0,0,0,0
+q069,simple,descriptive,I do not want Tomcat. How do I run on a different server?,Jev,expand,1.0,1.0,3,965,3,1.59,2.47,0.0006271
+q069,simple,descriptive,I do not want Tomcat. How do I run on a different server?,LLM router (ours),expand,1.0,1.0,3,965,2,1.24,2.18,0.0006808
+q070,simple,descriptive,The app is behind a load balancer and builds links with the wrong host. What should I do?,no router: hybrid,hybrid,1.0,1.0,2,489,1,0,0.89,0.0003434
+q070,simple,descriptive,The app is behind a load balancer and builds links with the wrong host. What should I do?,no router: semantic,semantic,1.0,1.0,6,783,0,0,0,0
+q070,simple,descriptive,The app is behind a load balancer and builds links with the wrong host. What should I do?,no router: semantic + select,semantic + select,1.0,1.0,1,360,1,0,0.86,0.0002649
+q070,simple,descriptive,The app is behind a load balancer and builds links with the wrong host. What should I do?,simple rules,expand,1.0,1.0,2,489,1,0,0.95,0.0004135
+q070,simple,descriptive,The app is behind a load balancer and builds links with the wrong host. What should I do?,Jev,expand,1.0,1.0,5,823,3,1.82,2.75,0.0005114
+q070,simple,descriptive,The app is behind a load balancer and builds links with the wrong host. What should I do?,LLM router (ours),expand,1.0,1.0,5,876,2,1.14,2.15,0.0005829
+q072,simple,descriptive,How do I find out why something was or was not configured automatically?,no router: hybrid,hybrid,1.0,1.0,4,376,1,0,0.95,0.0004495
+q072,simple,descriptive,How do I find out why something was or was not configured automatically?,no router: semantic,semantic,1.0,1.0,6,607,0,0,0,0
+q072,simple,descriptive,How do I find out why something was or was not configured automatically?,no router: semantic + select,semantic + select,1.0,1.0,5,654,1,0,1.12,0.0002889
+q072,simple,descriptive,How do I find out why something was or was not configured automatically?,simple rules,multi,1.0,1.0,3,292,1,0,1.12,0.0001458
+q072,simple,descriptive,How do I find out why something was or was not configured automatically?,Jev,semantic,1.0,1.0,6,607,1,0.42,0.42,1.37e-05
+q072,simple,descriptive,How do I find out why something was or was not configured automatically?,LLM router (ours),expand,1.0,1.0,5,654,2,1.61,2.56,0.0005726
+q073,simple,descriptive,How do I write a program that is not a website at all?,no router: hybrid,hybrid,0.0,0,0,0,1,0,1.17,0.0002532
+q073,simple,descriptive,How do I write a program that is not a website at all?,no router: semantic,semantic,0.0,0,6,719,0,0,0,0
+q073,simple,descriptive,How do I write a program that is not a website at all?,no router: semantic + select,semantic + select,1.0,1.0,1,192,1,0,1.18,0.0002496
+q073,simple,descriptive,How do I write a program that is not a website at all?,simple rules,semantic,0.0,0,6,719,0,0,0,0
+q073,simple,descriptive,How do I write a program that is not a website at all?,Jev,expand,1.0,1.0,4,788,3,1.35,2.58,0.0004989
+q073,simple,descriptive,How do I write a program that is not a website at all?,LLM router (ours),expand,1.0,1.0,3,632,2,1.31,2.25,0.00065
+q075,simple,descriptive,In which package should the main class be?,no router: hybrid,hybrid,1.0,1.0,2,397,1,0,1.23,0.000456
+q075,simple,descriptive,In which package should the main class be?,no router: semantic,semantic,1.0,1.0,6,873,0,0,0,0
+q075,simple,descriptive,In which package should the main class be?,no router: semantic + select,semantic + select,1.0,1.0,2,397,1,0,0.93,0.0003497
+q075,simple,descriptive,In which package should the main class be?,simple rules,semantic,1.0,1.0,6,873,0,0,0,0
+q075,simple,descriptive,In which package should the main class be?,Jev,semantic,1.0,1.0,6,873,1,0.46,0.46,1.36e-05
+q075,simple,descriptive,In which package should the main class be?,LLM router (ours),semantic,1.0,1.0,6,873,1,1.1,1.1,0.0001075
+q076,simple,descriptive,Why is it bad to write classes without a package line?,no router: hybrid,hybrid,1.0,1.0,1,124,1,0,0.96,0.0003975
+q076,simple,descriptive,Why is it bad to write classes without a package line?,no router: semantic,semantic,1.0,1.0,6,838,0,0,0,0
+q076,simple,descriptive,Why is it bad to write classes without a package line?,no router: semantic + select,semantic + select,1.0,1.0,1,124,1,0,0.95,0.0004045
+q076,simple,descriptive,Why is it bad to write classes without a package line?,simple rules,semantic,1.0,1.0,6,838,0,0,0,0
+q076,simple,descriptive,Why is it bad to write classes without a package line?,Jev,off_topic,0.0,0,0,0,1,0.42,0.42,1.36e-05
+q076,simple,descriptive,Why is it bad to write classes without a package line?,LLM router (ours),semantic,1.0,1.0,6,838,1,1.19,1.19,0.0001092
+q078,simple,descriptive,Which files can I change without causing a restart during development?,no router: hybrid,hybrid,1.0,1.0,3,794,1,0,0.99,0.0005299
+q078,simple,descriptive,Which files can I change without causing a restart during development?,no router: semantic,semantic,1.0,0.333,6,1133,0,0,0,0
+q078,simple,descriptive,Which files can I change without causing a restart during development?,no router: semantic + select,semantic + select,1.0,1.0,3,672,1,0,0.95,0.0003912
+q078,simple,descriptive,Which files can I change without causing a restart during development?,simple rules,semantic,1.0,0.333,6,1133,0,0,0,0
+q078,simple,descriptive,Which files can I change without causing a restart during development?,Jev,semantic,1.0,0.333,6,1133,1,0.4,0.4,1.36e-05
+q078,simple,descriptive,Which files can I change without causing a restart during development?,LLM router (ours),semantic,1.0,0.333,6,1133,1,0.95,0.95,0.0001098
+q079,simple,descriptive,How do I replace a real service with a fake one in a test?,no router: hybrid,hybrid,0.0,0,3,769,1,0,1.01,0.0006669
+q079,simple,descriptive,How do I replace a real service with a fake one in a test?,no router: semantic,semantic,1.0,1.0,6,1047,0,0,0,0
+q079,simple,descriptive,How do I replace a real service with a fake one in a test?,no router: semantic + select,semantic + select,1.0,0.25,5,1250,1,0,0.97,0.0004659
+q079,simple,descriptive,How do I replace a real service with a fake one in a test?,simple rules,semantic,1.0,1.0,6,1047,0,0,0,0
+q079,simple,descriptive,How do I replace a real service with a fake one in a test?,Jev,semantic,1.0,1.0,6,1047,1,0.41,0.41,1.37e-05
+q079,simple,descriptive,How do I replace a real service with a fake one in a test?,LLM router (ours),expand,1.0,0.333,4,925,2,1.28,2.32,0.0009376
+q081,simple,descriptive,How do I avoid port conflicts when tests start a real server?,no router: hybrid,hybrid,1.0,1.0,4,789,1,0,1.17,0.000421
+q081,simple,descriptive,How do I avoid port conflicts when tests start a real server?,no router: semantic,semantic,1.0,0.5,6,943,0,0,0,0
+q081,simple,descriptive,How do I avoid port conflicts when tests start a real server?,no router: semantic + select,semantic + select,1.0,1.0,4,1048,1,0,1.0,0.000401
+q081,simple,descriptive,How do I avoid port conflicts when tests start a real server?,simple rules,semantic,1.0,0.5,6,943,0,0,0,0
+q081,simple,descriptive,How do I avoid port conflicts when tests start a real server?,Jev,expand,1.0,1.0,4,895,3,1.85,2.78,0.0004955
+q081,simple,descriptive,How do I avoid port conflicts when tests start a real server?,LLM router (ours),expand,1.0,1.0,5,1151,2,1.37,2.43,0.0006795
+q082,simple,descriptive,How do I turn caching off while running tests?,no router: hybrid,hybrid,1.0,1.0,3,577,1,0,0.98,0.0004374
+q082,simple,descriptive,How do I turn caching off while running tests?,no router: semantic,semantic,1.0,1.0,6,912,0,0,0,0
+q082,simple,descriptive,How do I turn caching off while running tests?,no router: semantic + select,semantic + select,1.0,1.0,3,579,1,0,0.93,0.0004065
+q082,simple,descriptive,How do I turn caching off while running tests?,simple rules,semantic,1.0,1.0,6,912,0,0,0,0
+q082,simple,descriptive,How do I turn caching off while running tests?,Jev,semantic,1.0,1.0,6,912,1,0.46,0.46,1.36e-05
+q082,simple,descriptive,How do I turn caching off while running tests?,LLM router (ours),expand,1.0,1.0,3,579,2,1.32,2.52,0.0007648
+q084,simple,descriptive,How does Kubernetes know that my app can receive traffic?,no router: hybrid,hybrid,1.0,1.0,3,768,1,0,1.09,0.0005546
+q084,simple,descriptive,How does Kubernetes know that my app can receive traffic?,no router: semantic,semantic,1.0,0.5,6,1348,0,0,0,0
+q084,simple,descriptive,How does Kubernetes know that my app can receive traffic?,no router: semantic + select,semantic + select,1.0,1.0,4,865,1,0,1.11,0.0005382
+q084,simple,descriptive,How does Kubernetes know that my app can receive traffic?,simple rules,expand,1.0,1.0,4,1079,1,0,1.08,0.0006633
+q084,simple,descriptive,How does Kubernetes know that my app can receive traffic?,Jev,off_topic,0.0,0,0,0,1,0.42,0.42,1.36e-05
+q084,simple,descriptive,How does Kubernetes know that my app can receive traffic?,LLM router (ours),expand,1.0,1.0,3,768,2,1.23,2.3,0.0006822
+q085,simple,descriptive,Should the liveness check test the database?,no router: hybrid,hybrid,1.0,0.5,2,368,1,0,0.91,0.0003071
+q085,simple,descriptive,Should the liveness check test the database?,no router: semantic,semantic,1.0,0.167,6,551,0,0,0,0
+q085,simple,descriptive,Should the liveness check test the database?,no router: semantic + select,semantic + select,1.0,0.5,3,408,1,0,0.9,0.0002727
+q085,simple,descriptive,Should the liveness check test the database?,simple rules,semantic,1.0,0.167,6,551,0,0,0,0
+q085,simple,descriptive,Should the liveness check test the database?,Jev,semantic,1.0,0.167,6,551,1,0.41,0.41,1.36e-05
+q085,simple,descriptive,Should the liveness check test the database?,LLM router (ours),semantic,1.0,0.167,6,551,1,1.01,1.01,0.0001081
+q087,simple,descriptive,How do I connect a log line to the request trace it belongs to?,no router: hybrid,hybrid,1.0,1.0,3,642,1,0,0.9,0.000305
+q087,simple,descriptive,How do I connect a log line to the request trace it belongs to?,no router: semantic,semantic,1.0,0.333,6,697,0,0,0,0
+q087,simple,descriptive,How do I connect a log line to the request trace it belongs to?,no router: semantic + select,semantic + select,1.0,1.0,6,718,1,0,1.07,0.0002515
+q087,simple,descriptive,How do I connect a log line to the request trace it belongs to?,simple rules,semantic,1.0,0.333,6,697,0,0,0,0
+q087,simple,descriptive,How do I connect a log line to the request trace it belongs to?,Jev,expand,1.0,1.0,5,815,3,1.66,2.77,0.0005027
+q087,simple,descriptive,How do I connect a log line to the request trace it belongs to?,LLM router (ours),expand,1.0,1.0,4,625,2,1.19,2.91,0.0005571
+q088,simple,descriptive,How do I add the region name to all my measurements?,no router: hybrid,hybrid,1.0,1.0,3,511,1,0,0.93,0.0002572
+q088,simple,descriptive,How do I add the region name to all my measurements?,no router: semantic,semantic,1.0,1.0,6,498,0,0,0,0
+q088,simple,descriptive,How do I add the region name to all my measurements?,no router: semantic + select,semantic + select,1.0,1.0,2,222,1,0,0.92,0.0001975
+q088,simple,descriptive,How do I add the region name to all my measurements?,simple rules,expand,1.0,1.0,3,511,1,0,0.96,0.0002878
+q088,simple,descriptive,How do I add the region name to all my measurements?,Jev,off_topic,0.0,0,0,0,1,0.42,0.42,1.36e-05
+q088,simple,descriptive,How do I add the region name to all my measurements?,LLM router (ours),expand,1.0,1.0,3,406,2,1.22,2.19,0.0005688
+q090,simple,descriptive,Is it faster to run the jar as it is or to extract it first?,no router: hybrid,hybrid,1.0,1.0,1,339,1,0,0.96,0.0004974
+q090,simple,descriptive,Is it faster to run the jar as it is or to extract it first?,no router: semantic,semantic,1.0,1.0,6,1461,0,0,0,0
+q090,simple,descriptive,Is it faster to run the jar as it is or to extract it first?,no router: semantic + select,semantic + select,1.0,1.0,1,339,1,0,1.48,0.0004782
+q090,simple,descriptive,Is it faster to run the jar as it is or to extract it first?,simple rules,multi,1.0,1.0,1,339,1,0,1.0,0.0002514
+q090,simple,descriptive,Is it faster to run the jar as it is or to extract it first?,Jev,multi,1.0,1.0,1,339,3,1.71,2.66,0.0004913
+q090,simple,descriptive,Is it faster to run the jar as it is or to extract it first?,LLM router (ours),semantic,1.0,1.0,6,1461,1,1.03,1.03,0.0001128
+q092,simple,mixed,Why do I get 403 when I send a POST to the loggers endpoint?,no router: hybrid,hybrid,1.0,1.0,1,112,1,0,1.01,0.0001619
+q092,simple,mixed,Why do I get 403 when I send a POST to the loggers endpoint?,no router: semantic,semantic,0.0,0,6,269,0,0,0,0
+q092,simple,mixed,Why do I get 403 when I send a POST to the loggers endpoint?,no router: semantic + select,semantic + select,0.0,0,3,207,1,0,1.09,0.0001575
+q092,simple,mixed,Why do I get 403 when I send a POST to the loggers endpoint?,simple rules,semantic,0.0,0,6,269,0,0,0,0
+q092,simple,mixed,Why do I get 403 when I send a POST to the loggers endpoint?,Jev,expand,1.0,1.0,1,112,3,1.68,2.67,0.0005012
+q092,simple,mixed,Why do I get 403 when I send a POST to the loggers endpoint?,LLM router (ours),expand,1.0,1.0,1,112,2,1.29,2.3,0.0005458
+q093,simple,mixed,How do I run the actuator on another port than the main application?,no router: hybrid,hybrid,1.0,1.0,4,500,1,0,0.88,0.0003848
+q093,simple,mixed,How do I run the actuator on another port than the main application?,no router: semantic,semantic,1.0,1.0,6,812,0,0,0,0
+q093,simple,mixed,How do I run the actuator on another port than the main application?,no router: semantic + select,semantic + select,1.0,1.0,3,350,1,0,1.09,0.0002775
+q093,simple,mixed,How do I run the actuator on another port than the main application?,simple rules,semantic,1.0,1.0,6,812,0,0,0,0
+q093,simple,mixed,How do I run the actuator on another port than the main application?,Jev,hybrid,1.0,1.0,4,500,2,0.5,1.38,0.0003985
+q093,simple,mixed,How do I run the actuator on another port than the main application?,LLM router (ours),hybrid,1.0,1.0,4,500,2,1.0,1.88,0.0004978
+q095,simple,mixed,"How do I change a logger to DEBUG while the app is running, using the actuator?",no router: hybrid,hybrid,1.0,0.5,3,276,1,0,0.96,0.0003336
+q095,simple,mixed,"How do I change a logger to DEBUG while the app is running, using the actuator?",no router: semantic,semantic,1.0,0.25,6,476,0,0,0,0
+q095,simple,mixed,"How do I change a logger to DEBUG while the app is running, using the actuator?",no router: semantic + select,semantic + select,1.0,0.5,3,276,1,0,1.0,0.0002623
+q095,simple,mixed,"How do I change a logger to DEBUG while the app is running, using the actuator?",simple rules,semantic,1.0,0.25,6,476,0,0,0,0
+q095,simple,mixed,"How do I change a logger to DEBUG while the app is running, using the actuator?",Jev,hybrid,1.0,0.5,3,276,2,0.4,1.36,0.0003474
+q095,simple,mixed,"How do I change a logger to DEBUG while the app is running, using the actuator?",LLM router (ours),hybrid,1.0,0.5,3,276,2,1.06,2.02,0.0004497
+q096,simple,mixed,How does Prometheus read metrics from a Spring Boot app?,no router: hybrid,hybrid,1.0,1.0,3,446,1,0,1.07,0.0002592
+q096,simple,mixed,How does Prometheus read metrics from a Spring Boot app?,no router: semantic,semantic,1.0,0.5,6,777,0,0,0,0
+q096,simple,mixed,How does Prometheus read metrics from a Spring Boot app?,no router: semantic + select,semantic + select,1.0,1.0,4,563,1,0,0.9,0.0002544
+q096,simple,mixed,How does Prometheus read metrics from a Spring Boot app?,simple rules,semantic,1.0,0.5,6,777,0,0,0,0
+q096,simple,mixed,How does Prometheus read metrics from a Spring Boot app?,Jev,overview,1.0,1.0,2,357,3,1.4,2.35,0.0004067
+q096,simple,mixed,How does Prometheus read metrics from a Spring Boot app?,LLM router (ours),overview,1.0,1.0,3,474,2,1.1,2.08,0.0004984
+q098,simple,mixed,Why does ddl-auto become create-drop with H2 but none with MySQL?,no router: hybrid,hybrid,1.0,1.0,4,1028,1,0,1.05,0.0004295
+q098,simple,mixed,Why does ddl-auto become create-drop with H2 but none with MySQL?,no router: semantic,semantic,1.0,1.0,6,1110,0,0,0,0
+q098,simple,mixed,Why does ddl-auto become create-drop with H2 but none with MySQL?,no router: semantic + select,semantic + select,1.0,1.0,4,1028,1,0,0.93,0.0004813
+q098,simple,mixed,Why does ddl-auto become create-drop with H2 but none with MySQL?,simple rules,hybrid,1.0,1.0,4,1028,1,0,0.98,0.0004295
+q098,simple,mixed,Why does ddl-auto become create-drop with H2 but none with MySQL?,Jev,hybrid,1.0,1.0,4,1028,2,0.42,1.4,0.0004432
+q098,simple,mixed,Why does ddl-auto become create-drop with H2 but none with MySQL?,LLM router (ours),multi,1.0,1.0,4,1028,2,1.26,2.63,0.0005883
+q099,simple,mixed,How does Hibernate turn a camelCase entity name into a table name in Spring Boot?,no router: hybrid,hybrid,1.0,1.0,1,305,1,0,0.96,0.0004638
+q099,simple,mixed,How does Hibernate turn a camelCase entity name into a table name in Spring Boot?,no router: semantic,semantic,1.0,1.0,6,1083,0,0,0,0
+q099,simple,mixed,How does Hibernate turn a camelCase entity name into a table name in Spring Boot?,no router: semantic + select,semantic + select,1.0,1.0,1,305,1,0,0.93,0.0003724
+q099,simple,mixed,How does Hibernate turn a camelCase entity name into a table name in Spring Boot?,simple rules,hybrid,1.0,1.0,1,305,1,0,1.04,0.0004638
+q099,simple,mixed,How does Hibernate turn a camelCase entity name into a table name in Spring Boot?,Jev,hybrid,1.0,1.0,1,305,2,0.69,1.73,0.0004776
+q099,simple,mixed,How does Hibernate turn a camelCase entity name into a table name in Spring Boot?,LLM router (ours),overview,1.0,1.0,1,305,2,1.41,2.47,0.0005898
+q101,simple,mixed,How do I force a connection pool other than HikariCP?,no router: hybrid,hybrid,1.0,1.0,3,914,1,0,0.9,0.0003552
+q101,simple,mixed,How do I force a connection pool other than HikariCP?,no router: semantic,semantic,1.0,1.0,6,735,0,0,0,0
+q101,simple,mixed,How do I force a connection pool other than HikariCP?,no router: semantic + select,semantic + select,1.0,1.0,2,571,1,0,1.02,0.0002677
+q101,simple,mixed,How do I force a connection pool other than HikariCP?,simple rules,hybrid,1.0,1.0,3,914,1,0,0.9,0.0003552
+q101,simple,mixed,How do I force a connection pool other than HikariCP?,Jev,hybrid,1.0,1.0,3,914,2,0.66,1.56,0.0003689
+q101,simple,mixed,How do I force a connection pool other than HikariCP?,LLM router (ours),hybrid,1.0,1.0,3,914,2,1.03,1.93,0.0004671
+q102,simple,mixed,What Java version do I need for spring.threads.virtual.enabled?,no router: hybrid,hybrid,1.0,1.0,2,326,1,0,1.17,0.0003732
+q102,simple,mixed,What Java version do I need for spring.threads.virtual.enabled?,no router: semantic,semantic,1.0,0.5,6,734,0,0,0,0
+q102,simple,mixed,What Java version do I need for spring.threads.virtual.enabled?,no router: semantic + select,semantic + select,1.0,1.0,2,326,1,0,0.84,0.0002479
+q102,simple,mixed,What Java version do I need for spring.threads.virtual.enabled?,simple rules,hybrid,1.0,1.0,2,326,1,0,1.0,0.0003732
+q102,simple,mixed,What Java version do I need for spring.threads.virtual.enabled?,Jev,hybrid,1.0,1.0,2,326,2,0.47,1.64,0.0003869
+q102,simple,mixed,What Java version do I need for spring.threads.virtual.enabled?,LLM router (ours),hybrid,1.0,1.0,2,326,2,0.97,1.97,0.0004818
+q104,simple,mixed,"If both logging.file.name and logging.file.path are set, which one wins?",no router: hybrid,hybrid,1.0,1.0,1,347,1,0,0.87,0.0003687
+q104,simple,mixed,"If both logging.file.name and logging.file.path are set, which one wins?",no router: semantic,semantic,1.0,0.2,6,605,0,0,0,0
+q104,simple,mixed,"If both logging.file.name and logging.file.path are set, which one wins?",no router: semantic + select,semantic + select,1.0,1.0,3,446,1,0,0.93,0.0003244
+q104,simple,mixed,"If both logging.file.name and logging.file.path are set, which one wins?",simple rules,multi,1.0,1.0,1,347,1,0,1.23,0.0001603
+q104,simple,mixed,"If both logging.file.name and logging.file.path are set, which one wins?",Jev,multi,1.0,1.0,1,347,3,1.53,2.55,0.0002242
+q104,simple,mixed,"If both logging.file.name and logging.file.path are set, which one wins?",LLM router (ours),lookup,1.0,0.5,5,858,1,1.03,1.03,0.0001134
+q105,simple,mixed,Should I use @Value or @ConfigurationProperties if I need SpEL?,no router: hybrid,hybrid,1.0,1.0,2,394,1,0,1.06,0.0005904
+q105,simple,mixed,Should I use @Value or @ConfigurationProperties if I need SpEL?,no router: semantic,semantic,1.0,1.0,6,1130,0,0,0,0
+q105,simple,mixed,Should I use @Value or @ConfigurationProperties if I need SpEL?,no router: semantic + select,semantic + select,1.0,1.0,3,555,1,0,1.65,0.000559
+q105,simple,mixed,Should I use @Value or @ConfigurationProperties if I need SpEL?,simple rules,multi,1.0,1.0,2,394,1,0,0.94,0.0002328
+q105,simple,mixed,Should I use @Value or @ConfigurationProperties if I need SpEL?,Jev,multi,1.0,1.0,2,394,3,2.07,2.99,0.0004191
+q105,simple,mixed,Should I use @Value or @ConfigurationProperties if I need SpEL?,LLM router (ours),multi,1.0,1.0,2,394,2,1.33,2.21,0.0005439
+q107,simple,mixed,What unit is used if I write only a number for a Duration property?,no router: hybrid,hybrid,1.0,1.0,1,354,1,0,0.91,0.0002953
+q107,simple,mixed,What unit is used if I write only a number for a Duration property?,no router: semantic,semantic,1.0,1.0,6,868,0,0,0,0
+q107,simple,mixed,What unit is used if I write only a number for a Duration property?,no router: semantic + select,semantic + select,1.0,1.0,1,354,1,0,1.18,0.0002553
+q107,simple,mixed,What unit is used if I write only a number for a Duration property?,simple rules,semantic,1.0,1.0,6,868,0,0,0,0
+q107,simple,mixed,What unit is used if I write only a number for a Duration property?,Jev,lookup,1.0,0.5,5,686,1,0.41,0.41,1.37e-05
+q107,simple,mixed,What unit is used if I write only a number for a Duration property?,LLM router (ours),hybrid,1.0,1.0,1,354,2,1.05,1.96,0.0004056
+q108,simple,mixed,How do I write 10 megabytes in a DataSize property?,no router: hybrid,hybrid,1.0,1.0,2,469,1,0,0.83,0.0002049
+q108,simple,mixed,How do I write 10 megabytes in a DataSize property?,no router: semantic,semantic,1.0,1.0,6,964,0,0,0,0
+q108,simple,mixed,How do I write 10 megabytes in a DataSize property?,no router: semantic + select,semantic + select,1.0,1.0,1,316,1,0,0.93,0.000251
+q108,simple,mixed,How do I write 10 megabytes in a DataSize property?,simple rules,hybrid,1.0,1.0,2,469,1,0,0.91,0.0002049
+q108,simple,mixed,How do I write 10 megabytes in a DataSize property?,Jev,hybrid,1.0,1.0,2,469,2,0.42,1.25,0.0002187
+q108,simple,mixed,How do I write 10 megabytes in a DataSize property?,LLM router (ours),hybrid,1.0,1.0,2,469,2,1.05,1.96,0.0003154
+q110,simple,mixed,"If spring.profiles.active is prod,live, which application file wins?",no router: hybrid,hybrid,1.0,1.0,3,725,1,0,1.03,0.0005416
+q110,simple,mixed,"If spring.profiles.active is prod,live, which application file wins?",no router: semantic,semantic,1.0,1.0,6,1397,0,0,0,0
+q110,simple,mixed,"If spring.profiles.active is prod,live, which application file wins?",no router: semantic + select,semantic + select,1.0,1.0,2,509,1,0,1.0,0.0004766
+q110,simple,mixed,"If spring.profiles.active is prod,live, which application file wins?",simple rules,hybrid,1.0,1.0,2,509,1,0,1.05,0.0005399
+q110,simple,mixed,"If spring.profiles.active is prod,live, which application file wins?",Jev,hybrid,1.0,1.0,2,509,2,0.44,1.58,0.0005536
+q110,simple,mixed,"If spring.profiles.active is prod,live, which application file wins?",LLM router (ours),hybrid,1.0,1.0,2,509,2,1.16,2.21,0.0006519
+q111,simple,mixed,"How do I name my own starter, and can it begin with spring-boot?",no router: hybrid,hybrid,1.0,1.0,2,524,1,0,1.08,0.0005421
+q111,simple,mixed,"How do I name my own starter, and can it begin with spring-boot?",no router: semantic,semantic,1.0,1.0,6,1466,0,0,0,0
+q111,simple,mixed,"How do I name my own starter, and can it begin with spring-boot?",no router: semantic + select,semantic + select,1.0,1.0,2,524,1,0,0.95,0.0004367
+q111,simple,mixed,"How do I name my own starter, and can it begin with spring-boot?",simple rules,expand,1.0,1.0,2,524,1,0,0.99,0.0005912
+q111,simple,mixed,"How do I name my own starter, and can it begin with spring-boot?",Jev,multi,1.0,1.0,2,524,3,1.59,2.89,0.0004813
+q111,simple,mixed,"How do I name my own starter, and can it begin with spring-boot?",LLM router (ours),multi,1.0,1.0,2,524,2,1.24,2.45,0.000479
+q113,simple,mixed,"When does Docker Compose support say that a container is ready, and how do I turn off that TCP check?",no router: hybrid,hybrid,1.0,1.0,1,293,1,0,0.89,0.0002697
+q113,simple,mixed,"When does Docker Compose support say that a container is ready, and how do I turn off that TCP check?",no router: semantic,semantic,1.0,1.0,6,526,0,0,0,0
+q113,simple,mixed,"When does Docker Compose support say that a container is ready, and how do I turn off that TCP check?",no router: semantic + select,semantic + select,1.0,1.0,1,293,1,0,0.92,0.0002494
+q113,simple,mixed,"When does Docker Compose support say that a container is ready, and how do I turn off that TCP check?",simple rules,semantic,1.0,1.0,6,526,0,0,0,0
+q113,simple,mixed,"When does Docker Compose support say that a container is ready, and how do I turn off that TCP check?",Jev,off_topic,0.0,0,0,0,1,0.42,0.42,1.39e-05
+q113,simple,mixed,"When does Docker Compose support say that a container is ready, and how do I turn off that TCP check?",LLM router (ours),multi,1.0,1.0,1,293,2,1.13,4.56,0.0002686
+q114,simple,mixed,Which job runs at startup if my Spring Batch app has more than one Job bean?,no router: hybrid,hybrid,1.0,1.0,3,254,1,0,1.02,0.0003873
+q114,simple,mixed,Which job runs at startup if my Spring Batch app has more than one Job bean?,no router: semantic,semantic,1.0,1.0,6,777,0,0,0,0
+q114,simple,mixed,Which job runs at startup if my Spring Batch app has more than one Job bean?,no router: semantic + select,semantic + select,1.0,1.0,3,254,1,0,0.96,0.0003244
+q114,simple,mixed,Which job runs at startup if my Spring Batch app has more than one Job bean?,simple rules,expand,1.0,1.0,3,254,1,0,0.94,0.0005073
+q114,simple,mixed,Which job runs at startup if my Spring Batch app has more than one Job bean?,Jev,hybrid,1.0,1.0,3,254,2,0.44,1.46,0.0004011
+q114,simple,mixed,Which job runs at startup if my Spring Batch app has more than one Job bean?,LLM router (ours),hybrid,1.0,1.0,3,254,2,1.52,2.54,0.0005008
+q116,simple,mixed,How do I switch off the default web security with a SecurityFilterChain?,no router: hybrid,hybrid,1.0,1.0,2,269,1,0,0.99,0.0004352
+q116,simple,mixed,How do I switch off the default web security with a SecurityFilterChain?,no router: semantic,semantic,1.0,1.0,6,752,0,0,0,0
+q116,simple,mixed,How do I switch off the default web security with a SecurityFilterChain?,no router: semantic + select,semantic + select,1.0,1.0,3,558,1,0,1.23,0.0003993
+q116,simple,mixed,How do I switch off the default web security with a SecurityFilterChain?,simple rules,hybrid,1.0,1.0,2,269,1,0,0.99,0.0004352
+q116,simple,mixed,How do I switch off the default web security with a SecurityFilterChain?,Jev,hybrid,1.0,1.0,2,269,2,0.39,1.38,0.000449
+q116,simple,mixed,How do I switch off the default web security with a SecurityFilterChain?,LLM router (ours),hybrid,1.0,1.0,2,269,2,0.95,1.94,0.0005478
+q117,simple,mixed,How do I validate method parameters with jakarta.validation annotations?,no router: hybrid,hybrid,1.0,1.0,3,764,1,0,0.94,0.0006132
+q117,simple,mixed,How do I validate method parameters with jakarta.validation annotations?,no router: semantic,semantic,1.0,1.0,6,1339,0,0,0,0
+q117,simple,mixed,How do I validate method parameters with jakarta.validation annotations?,no router: semantic + select,semantic + select,1.0,1.0,3,562,1,0,0.96,0.000622
+q117,simple,mixed,How do I validate method parameters with jakarta.validation annotations?,simple rules,hybrid,1.0,1.0,3,764,1,0,3.49,0.0006132
+q117,simple,mixed,How do I validate method parameters with jakarta.validation annotations?,Jev,hybrid,1.0,1.0,3,764,2,0.41,1.37,0.0006268
+q117,simple,mixed,How do I validate method parameters with jakarta.validation annotations?,LLM router (ours),hybrid,1.0,1.0,3,764,2,0.95,1.91,0.0007236
+q119,simple,mixed,Why is GET /projects/spring-boot.json not matched by my @GetMapping?,no router: hybrid,hybrid,1.0,1.0,1,355,1,0,1.03,0.0006859
+q119,simple,mixed,Why is GET /projects/spring-boot.json not matched by my @GetMapping?,no router: semantic,semantic,1.0,1.0,6,1666,0,0,0,0
+q119,simple,mixed,Why is GET /projects/spring-boot.json not matched by my @GetMapping?,no router: semantic + select,semantic + select,1.0,1.0,1,355,1,0,1.13,0.0006336
+q119,simple,mixed,Why is GET /projects/spring-boot.json not matched by my @GetMapping?,simple rules,hybrid,1.0,1.0,1,355,1,0,0.94,0.0006859
+q119,simple,mixed,Why is GET /projects/spring-boot.json not matched by my @GetMapping?,Jev,hybrid,1.0,1.0,1,355,2,0.41,1.44,0.0006998
+q119,simple,mixed,Why is GET /projects/spring-boot.json not matched by my @GetMapping?,LLM router (ours),hybrid,1.0,1.0,1,355,2,1.39,2.33,0.0007989
+q120,simple,mixed,How do I use JdbcClient in my own bean?,no router: hybrid,hybrid,1.0,1.0,3,761,1,0,0.99,0.0006113
+q120,simple,mixed,How do I use JdbcClient in my own bean?,no router: semantic,semantic,1.0,1.0,6,996,0,0,0,0
+q120,simple,mixed,How do I use JdbcClient in my own bean?,no router: semantic + select,semantic + select,1.0,1.0,1,147,1,0,1.0,0.0005187
+q120,simple,mixed,How do I use JdbcClient in my own bean?,simple rules,hybrid,1.0,1.0,3,761,1,0,0.87,0.0006113
+q120,simple,mixed,How do I use JdbcClient in my own bean?,Jev,hybrid,1.0,1.0,3,761,2,0.4,1.27,0.0006249
+q120,simple,mixed,How do I use JdbcClient in my own bean?,LLM router (ours),hybrid,1.0,1.0,3,761,2,1.01,1.88,0.0007229
+s01,simple,basic,how does the bean lifecycle work,no router: hybrid,hybrid,1.0,1.0,5,1355,1,0,0.98,0.0006354
+s01,simple,basic,how does the bean lifecycle work,no router: semantic,semantic,1.0,0.5,6,1331,0,0,0,0
+s01,simple,basic,how does the bean lifecycle work,no router: semantic + select,semantic + select,1.0,1.0,6,1603,1,0,0.99,0.0006419
+s01,simple,basic,how does the bean lifecycle work,simple rules,overview,1.0,1.0,5,1505,1,0,1.0,0.0005826
+s01,simple,basic,how does the bean lifecycle work,Jev,overview,1.0,1.0,6,1817,3,1.29,2.86,0.0006609
+s01,simple,basic,how does the bean lifecycle work,LLM router (ours),overview,1.0,1.0,6,1848,2,1.02,2.59,0.0007272
+s02,simple,basic,what is the difference between @Bean and @Service,no router: hybrid,hybrid,1.0,0.5,3,671,1,0,0.96,0.0006057
+s02,simple,basic,what is the difference between @Bean and @Service,no router: semantic,semantic,0.0,0,6,1237,0,0,0,0
+s02,simple,basic,what is the difference between @Bean and @Service,no router: semantic + select,semantic + select,0.0,0,4,787,1,0,1.04,0.0005187
+s02,simple,basic,what is the difference between @Bean and @Service,simple rules,multi,0.0,0,2,611,1,0,0.99,0.0002834
+s02,simple,basic,what is the difference between @Bean and @Service,Jev,multi,0.0,0,3,933,3,1.59,2.64,0.0005035
+s02,simple,basic,what is the difference between @Bean and @Service,LLM router (ours),multi,1.0,0.5,4,1000,2,1.27,2.27,0.0008666
+s03,simple,basic,what is the difference between @Service and @Repository,no router: hybrid,hybrid,1.0,1.0,2,626,1,0,0.96,0.0006011
+s03,simple,basic,what is the difference between @Service and @Repository,no router: semantic,semantic,1.0,1.0,6,992,0,0,0,0
+s03,simple,basic,what is the difference between @Service and @Repository,no router: semantic + select,semantic + select,1.0,1.0,1,295,1,0,1.1,0.0003628
+s03,simple,basic,what is the difference between @Service and @Repository,simple rules,multi,1.0,1.0,1,295,1,0,1.0,0.0002865
+s03,simple,basic,what is the difference between @Service and @Repository,Jev,multi,1.0,1.0,3,948,3,1.53,2.69,0.0005982
+s03,simple,basic,what is the difference between @Service and @Repository,LLM router (ours),multi,1.0,1.0,3,955,2,1.11,2.11,0.0008455
+s04,simple,basic,how to declare a service,no router: hybrid,hybrid,0.0,0,3,760,1,0,1.04,0.0006426
+s04,simple,basic,how to declare a service,no router: semantic,semantic,0.0,0,6,1043,0,0,0,0
+s04,simple,basic,how to declare a service,no router: semantic + select,semantic + select,0.0,0,3,643,1,0,1.01,0.0004608
+s04,simple,basic,how to declare a service,simple rules,semantic,0.0,0,6,1043,0,0,0,0
+s04,simple,basic,how to declare a service,Jev,semantic,0.0,0,6,1043,1,0.4,0.4,1.35e-05
+s04,simple,basic,how to declare a service,LLM router (ours),semantic,0.0,0,6,1043,1,1.08,1.08,0.0001045
+s05,simple,basic,what is dependency injection,no router: hybrid,hybrid,1.0,1.0,1,212,1,0,0.96,0.0005679
+s05,simple,basic,what is dependency injection,no router: semantic,semantic,1.0,1.0,6,1442,0,0,0,0
+s05,simple,basic,what is dependency injection,no router: semantic + select,semantic + select,1.0,1.0,2,536,1,0,0.95,0.0006398
+s05,simple,basic,what is dependency injection,simple rules,semantic,1.0,1.0,6,1442,0,0,0,0
+s05,simple,basic,what is dependency injection,Jev,overview,1.0,1.0,1,212,3,1.39,2.83,0.0006363
+s05,simple,basic,what is dependency injection,LLM router (ours),overview,1.0,1.0,3,717,2,1.05,2.0,0.0007135
+s06,simple,basic,what is the default scope of a bean,no router: hybrid,hybrid,1.0,1.0,3,778,1,0,1.09,0.0005648
+s06,simple,basic,what is the default scope of a bean,no router: semantic,semantic,1.0,1.0,6,989,0,0,0,0
+s06,simple,basic,what is the default scope of a bean,no router: semantic + select,semantic + select,1.0,1.0,4,1133,1,0,0.98,0.0004929
+s06,simple,basic,what is the default scope of a bean,simple rules,semantic,1.0,1.0,6,989,0,0,0,0
+s06,simple,basic,what is the default scope of a bean,Jev,lookup,1.0,0.5,5,957,1,0.42,0.42,1.36e-05
+s06,simple,basic,what is the default scope of a bean,LLM router (ours),lookup,1.0,1.0,5,1362,1,1.0,1.0,0.0001056
+s07,simple,basic,what does @Autowired do,no router: hybrid,hybrid,1.0,0.5,4,975,1,0,0.93,0.0007164
+s07,simple,basic,what does @Autowired do,no router: semantic,semantic,1.0,0.5,6,1725,0,0,0,0
+s07,simple,basic,what does @Autowired do,no router: semantic + select,semantic + select,1.0,1.0,4,873,1,0,1.04,0.0007062
+s07,simple,basic,what does @Autowired do,simple rules,lookup,1.0,1.0,5,1326,0,0,0,0
+s07,simple,basic,what does @Autowired do,Jev,lookup,1.0,1.0,5,1326,1,0.41,0.41,1.35e-05
+s07,simple,basic,what does @Autowired do,LLM router (ours),lookup,1.0,1.0,5,1326,1,0.96,0.96,0.0001045
+s08,simple,basic,what does @Transactional do,no router: hybrid,hybrid,1.0,1.0,3,919,1,0,1.04,0.0006786
+s08,simple,basic,what does @Transactional do,no router: semantic,semantic,1.0,1.0,6,1375,0,0,0,0
+s08,simple,basic,what does @Transactional do,no router: semantic + select,semantic + select,1.0,1.0,3,919,1,0,0.98,0.0006634
+s08,simple,basic,what does @Transactional do,simple rules,lookup,1.0,1.0,5,1221,0,0,0,0
+s08,simple,basic,what does @Transactional do,Jev,lookup,1.0,1.0,5,1221,1,0.44,0.44,1.35e-05
+s08,simple,basic,what does @Transactional do,LLM router (ours),hybrid,1.0,1.0,3,919,2,1.64,2.68,0.0007831
+s09,simple,name + need,How do I add configuration classes to an AnnotationConfigApplicationContext after creating it?,no router: hybrid,hybrid,1.0,1.0,3,555,1,0,1.16,0.0006823
+s09,simple,name + need,How do I add configuration classes to an AnnotationConfigApplicationContext after creating it?,no router: semantic,semantic,1.0,1.0,6,1198,0,0,0,0
+s09,simple,name + need,How do I add configuration classes to an AnnotationConfigApplicationContext after creating it?,no router: semantic + select,semantic + select,1.0,1.0,3,555,1,0,1.03,0.0006123
+s09,simple,name + need,How do I add configuration classes to an AnnotationConfigApplicationContext after creating it?,simple rules,hybrid,1.0,1.0,3,555,1,0,1.0,0.0006823
+s09,simple,name + need,How do I add configuration classes to an AnnotationConfigApplicationContext after creating it?,Jev,hybrid,1.0,1.0,3,555,2,0.4,1.33,0.0006962
+s09,simple,name + need,How do I add configuration classes to an AnnotationConfigApplicationContext after creating it?,LLM router (ours),hybrid,1.0,1.0,3,555,2,1.06,1.99,0.0007957
+s10,simple,name + need,How do I set constructor arguments with the c-namespace in XML?,no router: hybrid,hybrid,1.0,1.0,3,677,1,0,1.64,0.0005277
+s10,simple,name + need,How do I set constructor arguments with the c-namespace in XML?,no router: semantic,semantic,1.0,1.0,6,1364,0,0,0,0
+s10,simple,name + need,How do I set constructor arguments with the c-namespace in XML?,no router: semantic + select,semantic + select,1.0,1.0,3,677,1,0,0.99,0.0004866
+s10,simple,name + need,How do I set constructor arguments with the c-namespace in XML?,simple rules,semantic,1.0,1.0,6,1364,0,0,0,0
+s10,simple,name + need,How do I set constructor arguments with the c-namespace in XML?,Jev,hybrid,1.0,1.0,3,677,2,0.43,1.65,0.0005414
+s10,simple,name + need,How do I set constructor arguments with the c-namespace in XML?,LLM router (ours),hybrid,1.0,1.0,3,677,2,1.14,2.07,0.0006409
+s11,simple,everyday words,How do I split my XML bean definitions over several files?,no router: hybrid,hybrid,1.0,1.0,3,788,1,0,1.0,0.0005851
+s11,simple,everyday words,How do I split my XML bean definitions over several files?,no router: semantic,semantic,1.0,1.0,6,1740,0,0,0,0
+s11,simple,everyday words,How do I split my XML bean definitions over several files?,no router: semantic + select,semantic + select,1.0,1.0,4,972,1,0,0.93,0.0005652
+s11,simple,everyday words,How do I split my XML bean definitions over several files?,simple rules,expand,1.0,1.0,3,788,1,0,0.97,0.0006753
+s11,simple,everyday words,How do I split my XML bean definitions over several files?,Jev,semantic,1.0,1.0,6,1740,1,0.4,0.4,1.36e-05
+s11,simple,everyday words,How do I split my XML bean definitions over several files?,LLM router (ours),semantic,1.0,1.0,6,1740,1,1.06,1.06,0.0001104
+s12,simple,exact name,CustomAutowireConfigurer,no router: hybrid,hybrid,1.0,1.0,1,241,1,0,0.93,0.0006151
+s12,simple,exact name,CustomAutowireConfigurer,no router: semantic,semantic,1.0,1.0,6,1066,0,0,0,0
+s12,simple,exact name,CustomAutowireConfigurer,no router: semantic + select,semantic + select,1.0,1.0,1,241,1,0,1.07,0.0005245
+s12,simple,exact name,CustomAutowireConfigurer,simple rules,lookup,1.0,1.0,5,1084,0,0,0,0
+s12,simple,exact name,CustomAutowireConfigurer,Jev,lookup,1.0,1.0,5,1084,1,0.39,0.39,1.36e-05
+s12,simple,exact name,CustomAutowireConfigurer,LLM router (ours),lookup,1.0,1.0,5,1084,1,1.1,1.1,0.0001089
+s13,simple,everyday words,How do I get a new object every time I ask for the bean?,no router: hybrid,hybrid,1.0,1.0,4,1170,1,0,1.0,0.0005733
+s13,simple,everyday words,How do I get a new object every time I ask for the bean?,no router: semantic,semantic,1.0,1.0,6,1246,0,0,0,0
+s13,simple,everyday words,How do I get a new object every time I ask for the bean?,no router: semantic + select,semantic + select,1.0,1.0,4,827,1,0,1.18,0.0005151
+s13,simple,everyday words,How do I get a new object every time I ask for the bean?,simple rules,semantic,1.0,1.0,6,1246,0,0,0,0
+s13,simple,everyday words,How do I get a new object every time I ask for the bean?,Jev,expand,1.0,1.0,4,1112,3,1.46,2.42,0.0007481
+s13,simple,everyday words,How do I get a new object every time I ask for the bean?,LLM router (ours),expand,1.0,1.0,3,757,2,1.24,2.29,0.0007922
+s14,simple,everyday words,How does the container give a class its dependencies through the constructor?,no router: hybrid,hybrid,1.0,1.0,3,735,1,0,1.1,0.0007167
+s14,simple,everyday words,How does the container give a class its dependencies through the constructor?,no router: semantic,semantic,1.0,1.0,6,1552,0,0,0,0
+s14,simple,everyday words,How does the container give a class its dependencies through the constructor?,no router: semantic + select,semantic + select,1.0,1.0,3,735,1,0,0.94,0.000595
+s14,simple,everyday words,How does the container give a class its dependencies through the constructor?,simple rules,semantic,1.0,1.0,6,1552,0,0,0,0
+s14,simple,everyday words,How does the container give a class its dependencies through the constructor?,Jev,semantic,1.0,1.0,6,1552,1,0.38,0.38,1.37e-05
+s14,simple,everyday words,How does the container give a class its dependencies through the constructor?,LLM router (ours),semantic,1.0,1.0,6,1552,1,0.98,0.98,0.0001099
+s15,simple,everyday words,Can one bean have more than one name?,no router: hybrid,hybrid,1.0,0.333,3,768,1,0,0.96,0.0005317
+s15,simple,everyday words,Can one bean have more than one name?,no router: semantic,semantic,1.0,1.0,6,1185,0,0,0,0
+s15,simple,everyday words,Can one bean have more than one name?,no router: semantic + select,semantic + select,1.0,1.0,3,768,1,0,0.98,0.0004735
+s15,simple,everyday words,Can one bean have more than one name?,simple rules,semantic,1.0,1.0,6,1185,0,0,0,0
+s15,simple,everyday words,Can one bean have more than one name?,Jev,semantic,1.0,1.0,6,1185,1,0.4,0.4,1.36e-05
+s15,simple,everyday words,Can one bean have more than one name?,LLM router (ours),semantic,1.0,1.0,6,1185,1,1.01,1.01,0.0001069
+s16,simple,name + need,What does the ref element do in a bean definition?,no router: hybrid,hybrid,1.0,1.0,3,825,1,0,0.92,0.000609
+s16,simple,name + need,What does the ref element do in a bean definition?,no router: semantic,semantic,1.0,1.0,6,1301,0,0,0,0
+s16,simple,name + need,What does the ref element do in a bean definition?,no router: semantic + select,semantic + select,1.0,1.0,3,687,1,0,1.05,0.0005274
+s16,simple,name + need,What does the ref element do in a bean definition?,simple rules,semantic,1.0,1.0,6,1301,0,0,0,0
+s16,simple,name + need,What does the ref element do in a bean definition?,Jev,lookup,1.0,1.0,5,1044,1,0.4,0.4,1.36e-05
+s16,simple,name + need,What does the ref element do in a bean definition?,LLM router (ours),hybrid,1.0,1.0,3,825,2,0.98,1.9,0.0007126
+s17,simple,everyday words,How can a bean get access to the ApplicationContext or to its own name?,no router: hybrid,hybrid,1.0,1.0,3,735,1,0,1.11,0.0007003
+s17,simple,everyday words,How can a bean get access to the ApplicationContext or to its own name?,no router: semantic,semantic,1.0,1.0,6,1266,0,0,0,0
+s17,simple,everyday words,How can a bean get access to the ApplicationContext or to its own name?,no router: semantic + select,semantic + select,1.0,1.0,3,735,1,0,1.06,0.0005477
+s17,simple,everyday words,How can a bean get access to the ApplicationContext or to its own name?,simple rules,multi,1.0,1.0,3,735,1,0,0.86,0.0003117
+s17,simple,everyday words,How can a bean get access to the ApplicationContext or to its own name?,Jev,multi,1.0,1.0,3,735,3,1.49,2.65,0.0008172
+s17,simple,everyday words,How can a bean get access to the ApplicationContext or to its own name?,LLM router (ours),multi,1.0,1.0,3,735,2,1.09,2.04,0.0007278
+s18,simple,everyday words,"If one @Bean method is called twice from other @Bean methods, do I get two objects?",no router: hybrid,hybrid,1.0,1.0,4,1148,1,0,0.96,0.0006231
+s18,simple,everyday words,"If one @Bean method is called twice from other @Bean methods, do I get two objects?",no router: semantic,semantic,1.0,1.0,6,1117,0,0,0,0
+s18,simple,everyday words,"If one @Bean method is called twice from other @Bean methods, do I get two objects?",no router: semantic + select,semantic + select,1.0,1.0,3,819,1,0,1.06,0.0005871
+s18,simple,everyday words,"If one @Bean method is called twice from other @Bean methods, do I get two objects?",simple rules,hybrid,1.0,1.0,4,1148,1,0,1.02,0.0006231
+s18,simple,everyday words,"If one @Bean method is called twice from other @Bean methods, do I get two objects?",Jev,hybrid,1.0,1.0,4,1148,2,0.41,1.42,0.0006369
+s18,simple,everyday words,"If one @Bean method is called twice from other @Bean methods, do I get two objects?",LLM router (ours),hybrid,1.0,1.0,4,1148,2,1.11,2.12,0.0007395
+s19,simple,exact name,@Import annotation,no router: hybrid,hybrid,1.0,1.0,4,968,1,0,1.26,0.0004932
+s19,simple,exact name,@Import annotation,no router: semantic,semantic,1.0,1.0,6,949,0,0,0,0
+s19,simple,exact name,@Import annotation,no router: semantic + select,semantic + select,1.0,1.0,4,903,1,0,1.05,0.000608
+s19,simple,exact name,@Import annotation,simple rules,lookup,0.0,0,5,1159,0,0,0,0
+s19,simple,exact name,@Import annotation,Jev,lookup,0.0,0,5,1159,1,0.4,0.4,1.35e-05
+s19,simple,exact name,@Import annotation,LLM router (ours),lookup,0.0,0,5,1159,1,1.33,1.33,0.000103
+s20,simple,name + need,How do I listen with @EventListener only for events about one entity type?,no router: hybrid,hybrid,1.0,1.0,1,335,1,0,0.98,0.0006037
+s20,simple,name + need,How do I listen with @EventListener only for events about one entity type?,no router: semantic,semantic,1.0,1.0,6,1494,0,0,0,0
+s20,simple,name + need,How do I listen with @EventListener only for events about one entity type?,no router: semantic + select,semantic + select,1.0,1.0,2,657,1,0,1.34,0.000542
+s20,simple,name + need,How do I listen with @EventListener only for events about one entity type?,simple rules,hybrid,1.0,1.0,1,335,1,0,0.94,0.0006037
+s20,simple,name + need,How do I listen with @EventListener only for events about one entity type?,Jev,hybrid,1.0,1.0,1,335,2,0.39,1.37,0.0006175
+s20,simple,name + need,How do I listen with @EventListener only for events about one entity type?,LLM router (ours),hybrid,1.0,1.0,1,335,2,1.16,2.1,0.0007164
+s21,simple,name + need,How do I read the body of a ServerRequest as a Mono of String?,no router: hybrid,hybrid,1.0,1.0,1,359,1,0,1.0,0.0005224
+s21,simple,name + need,How do I read the body of a ServerRequest as a Mono of String?,no router: semantic,semantic,1.0,1.0,6,1314,0,0,0,0
+s21,simple,name + need,How do I read the body of a ServerRequest as a Mono of String?,no router: semantic + select,semantic + select,1.0,1.0,1,359,1,0,0.93,0.0005505
+s21,simple,name + need,How do I read the body of a ServerRequest as a Mono of String?,simple rules,hybrid,1.0,1.0,1,359,1,0,0.89,0.0005224
+s21,simple,name + need,How do I read the body of a ServerRequest as a Mono of String?,Jev,hybrid,1.0,1.0,1,359,2,0.41,1.52,0.0005362
+s21,simple,name + need,How do I read the body of a ServerRequest as a Mono of String?,LLM router (ours),hybrid,1.0,1.0,1,359,2,1.14,2.14,0.000637
+s22,simple,name + need,Which transaction manager must I use for global transactions?,no router: hybrid,hybrid,1.0,1.0,3,740,1,0,1.03,0.0005144
+s22,simple,name + need,Which transaction manager must I use for global transactions?,no router: semantic,semantic,1.0,1.0,6,902,0,0,0,0
+s22,simple,name + need,Which transaction manager must I use for global transactions?,no router: semantic + select,semantic + select,1.0,1.0,3,630,1,0,1.25,0.0005602
+s22,simple,name + need,Which transaction manager must I use for global transactions?,simple rules,semantic,1.0,1.0,6,902,0,0,0,0
+s22,simple,name + need,Which transaction manager must I use for global transactions?,Jev,lookup,1.0,1.0,5,699,1,0.41,0.41,1.36e-05
+s22,simple,name + need,Which transaction manager must I use for global transactions?,LLM router (ours),hybrid,1.0,1.0,3,740,2,1.13,2.16,0.0006226
+s23,simple,name + need,How do I add my own formatters in WebFlux?,no router: hybrid,hybrid,1.0,1.0,2,403,1,0,1.02,0.0004786
+s23,simple,name + need,How do I add my own formatters in WebFlux?,no router: semantic,semantic,1.0,0.5,6,801,0,0,0,0
+s23,simple,name + need,How do I add my own formatters in WebFlux?,no router: semantic + select,semantic + select,1.0,1.0,2,403,1,0,0.96,0.00039
+s23,simple,name + need,How do I add my own formatters in WebFlux?,simple rules,hybrid,1.0,1.0,2,403,1,0,1.06,0.0004786
+s23,simple,name + need,How do I add my own formatters in WebFlux?,Jev,semantic,1.0,0.5,6,801,1,0.4,0.4,1.37e-05
+s23,simple,name + need,How do I add my own formatters in WebFlux?,LLM router (ours),hybrid,1.0,1.0,2,403,2,1.63,2.69,0.0005904
+s24,simple,name + need,How do I commit a reactive transaction myself in code?,no router: hybrid,hybrid,1.0,1.0,3,744,1,0,1.07,0.0004759
+s24,simple,name + need,How do I commit a reactive transaction myself in code?,no router: semantic,semantic,1.0,0.5,6,1008,0,0,0,0
+s24,simple,name + need,How do I commit a reactive transaction myself in code?,no router: semantic + select,semantic + select,1.0,1.0,2,450,1,0,0.94,0.0004365
+s24,simple,name + need,How do I commit a reactive transaction myself in code?,simple rules,semantic,1.0,0.5,6,1008,0,0,0,0
+s24,simple,name + need,How do I commit a reactive transaction myself in code?,Jev,semantic,1.0,0.5,6,1008,1,0.38,0.38,1.36e-05
+s24,simple,name + need,How do I commit a reactive transaction myself in code?,LLM router (ours),hybrid,1.0,1.0,3,744,2,1.14,2.21,0.0005862
+s25,simple,name + need,Does verify() still work when a @MockitoSpyBean has a Spring AOP proxy?,no router: hybrid,hybrid,1.0,1.0,3,725,1,0,1.07,0.0007658
+s25,simple,name + need,Does verify() still work when a @MockitoSpyBean has a Spring AOP proxy?,no router: semantic,semantic,1.0,1.0,6,1717,0,0,0,0
+s25,simple,name + need,Does verify() still work when a @MockitoSpyBean has a Spring AOP proxy?,no router: semantic + select,semantic + select,1.0,1.0,3,725,1,0,0.96,0.0007658
+s25,simple,name + need,Does verify() still work when a @MockitoSpyBean has a Spring AOP proxy?,simple rules,hybrid,1.0,1.0,3,725,1,0,0.94,0.0007658
+s25,simple,name + need,Does verify() still work when a @MockitoSpyBean has a Spring AOP proxy?,Jev,hybrid,1.0,1.0,3,725,2,0.41,1.48,0.0007796
+s25,simple,name + need,Does verify() still work when a @MockitoSpyBean has a Spring AOP proxy?,LLM router (ours),hybrid,1.0,1.0,3,725,2,1.07,2.01,0.0008852
+s26,simple,name + need,What is the default timeout when MockMvcTester exchange() waits for an async request?,no router: hybrid,hybrid,1.0,1.0,2,234,1,0,0.91,0.0005448
+s26,simple,name + need,What is the default timeout when MockMvcTester exchange() waits for an async request?,no router: semantic,semantic,1.0,1.0,6,1092,0,0,0,0
+s26,simple,name + need,What is the default timeout when MockMvcTester exchange() waits for an async request?,no router: semantic + select,semantic + select,1.0,1.0,1,93,1,0,0.99,0.0004
+s26,simple,name + need,What is the default timeout when MockMvcTester exchange() waits for an async request?,simple rules,hybrid,1.0,1.0,2,234,1,0,1.02,0.0005448
+s26,simple,name + need,What is the default timeout when MockMvcTester exchange() waits for an async request?,Jev,lookup,0.0,0,5,946,1,0.46,0.46,1.38e-05
+s26,simple,name + need,What is the default timeout when MockMvcTester exchange() waits for an async request?,LLM router (ours),lookup,0.0,0,5,946,1,1.06,1.06,0.0001211
+s27,simple,everyday words,How do I read a list item in SpEL without an error if the list is null?,no router: hybrid,hybrid,1.0,1.0,2,471,1,0,1.02,0.0006456
+s27,simple,everyday words,How do I read a list item in SpEL without an error if the list is null?,no router: semantic,semantic,1.0,1.0,6,1089,0,0,0,0
+s27,simple,everyday words,How do I read a list item in SpEL without an error if the list is null?,no router: semantic + select,semantic + select,1.0,1.0,3,425,1,0,1.15,0.0005032
+s27,simple,everyday words,How do I read a list item in SpEL without an error if the list is null?,simple rules,hybrid,1.0,1.0,2,471,1,0,1.0,0.0006456
+s27,simple,everyday words,How do I read a list item in SpEL without an error if the list is null?,Jev,hybrid,1.0,1.0,3,629,2,0.38,1.53,0.0006612
+s27,simple,everyday words,How do I read a list item in SpEL without an error if the list is null?,LLM router (ours),hybrid,1.0,1.0,3,629,2,1.04,2.19,0.0007625
+s28,simple,name + need,How do I test an endless text/event-stream response with WebTestClient?,no router: hybrid,hybrid,1.0,1.0,2,307,1,0,1.38,0.0004193
+s28,simple,name + need,How do I test an endless text/event-stream response with WebTestClient?,no router: semantic,semantic,1.0,1.0,6,941,0,0,0,0
+s28,simple,name + need,How do I test an endless text/event-stream response with WebTestClient?,no router: semantic + select,semantic + select,1.0,1.0,2,307,1,0,0.98,0.0004357
+s28,simple,name + need,How do I test an endless text/event-stream response with WebTestClient?,simple rules,hybrid,1.0,1.0,2,307,1,0,0.92,0.0004193
+s28,simple,name + need,How do I test an endless text/event-stream response with WebTestClient?,Jev,hybrid,1.0,1.0,2,307,2,0.38,1.34,0.000433
+s28,simple,name + need,How do I test an endless text/event-stream response with WebTestClient?,LLM router (ours),hybrid,1.0,1.0,2,307,2,1.0,2.38,0.0005321
+s29,simple,everyday words,"In which year did Spring start, and why?",no router: hybrid,hybrid,1.0,1.0,1,317,1,0,0.98,0.0003723
+s29,simple,everyday words,"In which year did Spring start, and why?",no router: semantic,semantic,1.0,1.0,6,1229,0,0,0,0
+s29,simple,everyday words,"In which year did Spring start, and why?",no router: semantic + select,semantic + select,1.0,1.0,1,317,1,0,0.93,0.0004584
+s29,simple,everyday words,"In which year did Spring start, and why?",simple rules,semantic,1.0,1.0,6,1229,0,0,0,0
+s29,simple,everyday words,"In which year did Spring start, and why?",Jev,off_topic,0.0,0,0,0,1,0.43,0.43,1.36e-05
+s29,simple,everyday words,"In which year did Spring start, and why?",LLM router (ours),off_topic,0.0,0,0,0,1,1.03,1.03,0.0001089
+s30,simple,everyday words,How do I restrict which sites may open my reactive WebSocket?,no router: hybrid,hybrid,1.0,1.0,1,97,1,0,0.91,0.000365
+s30,simple,everyday words,How do I restrict which sites may open my reactive WebSocket?,no router: semantic,semantic,1.0,0.5,6,668,0,0,0,0
+s30,simple,everyday words,How do I restrict which sites may open my reactive WebSocket?,no router: semantic + select,semantic + select,1.0,1.0,2,365,1,0,0.91,0.0003944
+s30,simple,everyday words,How do I restrict which sites may open my reactive WebSocket?,simple rules,hybrid,1.0,1.0,1,97,1,0,0.86,0.000365
+s30,simple,everyday words,How do I restrict which sites may open my reactive WebSocket?,Jev,expand,1.0,1.0,2,365,3,1.59,2.54,0.0005572
+s30,simple,everyday words,How do I restrict which sites may open my reactive WebSocket?,LLM router (ours),expand,1.0,1.0,2,365,2,1.26,3.94,0.000639
+s31,simple,name + need,Which taglib line do I need for Spring's form tags in a JSP?,no router: hybrid,hybrid,1.0,1.0,1,117,1,0,1.03,0.0004841
+s31,simple,name + need,Which taglib line do I need for Spring's form tags in a JSP?,no router: semantic,semantic,1.0,1.0,6,862,0,0,0,0
+s31,simple,name + need,Which taglib line do I need for Spring's form tags in a JSP?,no router: semantic + select,semantic + select,1.0,1.0,1,117,1,0,0.96,0.0004402
+s31,simple,name + need,Which taglib line do I need for Spring's form tags in a JSP?,simple rules,semantic,1.0,1.0,6,862,0,0,0,0
+s31,simple,name + need,Which taglib line do I need for Spring's form tags in a JSP?,Jev,lookup,1.0,1.0,5,916,1,0.42,0.42,1.37e-05
+s31,simple,name + need,Which taglib line do I need for Spring's form tags in a JSP?,LLM router (ours),lookup,1.0,1.0,5,893,1,1.09,1.09,0.0001172
+s32,simple,everyday words,How do I turn XML back into a Java object?,no router: hybrid,hybrid,1.0,1.0,4,824,1,0,0.89,0.0004431
+s32,simple,everyday words,How do I turn XML back into a Java object?,no router: semantic,semantic,1.0,1.0,6,894,0,0,0,0
+s32,simple,everyday words,How do I turn XML back into a Java object?,no router: semantic + select,semantic + select,1.0,1.0,4,824,1,0,0.94,0.0005076
+s32,simple,everyday words,How do I turn XML back into a Java object?,simple rules,semantic,1.0,1.0,6,894,0,0,0,0
+s32,simple,everyday words,How do I turn XML back into a Java object?,Jev,semantic,1.0,1.0,6,894,1,0.42,0.42,1.36e-05
+s32,simple,everyday words,How do I turn XML back into a Java object?,LLM router (ours),expand,1.0,1.0,4,824,2,1.23,2.15,0.0007064
+s33,simple,exact name,WebTestClient,no router: hybrid,hybrid,1.0,1.0,6,516,1,0,0.94,0.0004305
+s33,simple,exact name,WebTestClient,no router: semantic,semantic,1.0,1.0,6,568,0,0,0,0
+s33,simple,exact name,WebTestClient,no router: semantic + select,semantic + select,1.0,1.0,6,537,1,0,1.27,0.0003373
+s33,simple,exact name,WebTestClient,simple rules,lookup,1.0,1.0,5,433,0,0,0,0
+s33,simple,exact name,WebTestClient,Jev,lookup,1.0,1.0,5,433,1,0.39,0.39,1.35e-05
+s33,simple,exact name,WebTestClient,LLM router (ours),lookup,1.0,1.0,5,433,1,1.22,1.22,0.0001049
+n01,simple,exact name,spring.liquibase.drop-first default value,no router: hybrid,hybrid,1.0,1.0,1,41,1,0,1.37,0.0001391
+n01,simple,exact name,spring.liquibase.drop-first default value,no router: semantic,semantic,1.0,1.0,6,239,0,0,0,0
+n01,simple,exact name,spring.liquibase.drop-first default value,no router: semantic + select,semantic + select,1.0,1.0,1,41,1,0,1.15,0.0001952
+n01,simple,exact name,spring.liquibase.drop-first default value,simple rules,lookup,1.0,1.0,5,201,0,0,0,0
+n01,simple,exact name,spring.liquibase.drop-first default value,Jev,lookup,1.0,1.0,5,201,0,0,0,0
+n01,simple,exact name,spring.liquibase.drop-first default value,LLM router (ours),lookup,1.0,1.0,5,201,0,0,0,0
+n02,simple,exact name,spring.devtools.restart.log-condition-evaluation-delta,no router: hybrid,hybrid,1.0,1.0,2,168,1,0,0.87,0.000241
+n02,simple,exact name,spring.devtools.restart.log-condition-evaluation-delta,no router: semantic,semantic,1.0,1.0,6,417,0,0,0,0
+n02,simple,exact name,spring.devtools.restart.log-condition-evaluation-delta,no router: semantic + select,semantic + select,1.0,1.0,2,168,1,0,0.91,0.0002639
+n02,simple,exact name,spring.devtools.restart.log-condition-evaluation-delta,simple rules,lookup,1.0,1.0,5,298,0,0,0,0
+n02,simple,exact name,spring.devtools.restart.log-condition-evaluation-delta,Jev,lookup,1.0,1.0,5,298,0,0,0,0
+n02,simple,exact name,spring.devtools.restart.log-condition-evaluation-delta,LLM router (ours),lookup,1.0,1.0,5,298,0,0,0,0
+n03,simple,name + need,How do I open the H2 console from another computer?,no router: hybrid,hybrid,1.0,1.0,2,221,1,0,0.87,0.0002425
+n03,simple,name + need,How do I open the H2 console from another computer?,no router: semantic,semantic,1.0,0.333,6,412,0,0,0,0
+n03,simple,name + need,How do I open the H2 console from another computer?,no router: semantic + select,semantic + select,1.0,1.0,3,260,1,0,0.88,0.0002028
+n03,simple,name + need,How do I open the H2 console from another computer?,simple rules,semantic,1.0,0.333,6,412,0,0,0,0
+n03,simple,name + need,How do I open the H2 console from another computer?,Jev,hybrid,1.0,1.0,3,275,2,0.39,1.5,0.000258
+n03,simple,name + need,How do I open the H2 console from another computer?,LLM router (ours),hybrid,1.0,1.0,2,221,2,0.95,1.82,0.0003517
+n04,simple,exact name,management.endpoint.caches.cache.time-to-live default,no router: hybrid,hybrid,1.0,1.0,1,54,1,0,1.0,0.0001582
+n04,simple,exact name,management.endpoint.caches.cache.time-to-live default,no router: semantic,semantic,1.0,1.0,6,324,0,0,0,0
+n04,simple,exact name,management.endpoint.caches.cache.time-to-live default,no router: semantic + select,semantic + select,1.0,1.0,1,54,1,0,1.01,0.0001574
+n04,simple,exact name,management.endpoint.caches.cache.time-to-live default,simple rules,lookup,1.0,1.0,5,350,0,0,0,0
+n04,simple,exact name,management.endpoint.caches.cache.time-to-live default,Jev,lookup,1.0,1.0,5,350,0,0,0,0
+n04,simple,exact name,management.endpoint.caches.cache.time-to-live default,LLM router (ours),lookup,1.0,1.0,5,350,0,0,0,0
+n05,simple,name + need,How can Jetty listen on a second port?,no router: hybrid,hybrid,1.0,1.0,1,107,1,0,0.92,0.0003425
+n05,simple,name + need,How can Jetty listen on a second port?,no router: semantic,semantic,1.0,1.0,6,509,0,0,0,0
+n05,simple,name + need,How can Jetty listen on a second port?,no router: semantic + select,semantic + select,1.0,1.0,1,107,1,0,0.94,0.0002707
+n05,simple,name + need,How can Jetty listen on a second port?,simple rules,semantic,1.0,1.0,6,509,0,0,0,0
+n05,simple,name + need,How can Jetty listen on a second port?,Jev,hybrid,1.0,1.0,1,107,2,0.4,1.4,0.0003561
+n05,simple,name + need,How can Jetty listen on a second port?,LLM router (ours),hybrid,1.0,1.0,1,107,2,1.01,1.93,0.000452
+n06,simple,everyday words,Does the name in my settings file have to match the Java field name exactly?,no router: hybrid,hybrid,0.0,0,0,0,1,0,0.94,0.0004107
+n06,simple,everyday words,Does the name in my settings file have to match the Java field name exactly?,no router: semantic,semantic,0.0,0,6,265,0,0,0,0
+n06,simple,everyday words,Does the name in my settings file have to match the Java field name exactly?,no router: semantic + select,semantic + select,0.0,0,0,0,1,0,1.18,0.0001248
+n06,simple,everyday words,Does the name in my settings file have to match the Java field name exactly?,simple rules,expand,0.0,0,0,0,1,0,1.1,0.0004497
+n06,simple,everyday words,Does the name in my settings file have to match the Java field name exactly?,Jev,semantic,0.0,0,6,265,1,0.43,0.43,1.37e-05
+n06,simple,everyday words,Does the name in my settings file have to match the Java field name exactly?,LLM router (ours),hybrid,0.0,0,0,0,2,1.15,2.09,0.0005229
+n07,simple,everyday words,What do I add to my project to write integration tests?,no router: hybrid,hybrid,0.0,0,3,539,1,0,0.92,0.0004759
+n07,simple,everyday words,What do I add to my project to write integration tests?,no router: semantic,semantic,1.0,1.0,6,1082,0,0,0,0
+n07,simple,everyday words,What do I add to my project to write integration tests?,no router: semantic + select,semantic + select,1.0,1.0,4,913,1,0,1.01,0.0004177
+n07,simple,everyday words,What do I add to my project to write integration tests?,simple rules,expand,0.0,0,3,539,1,0,1.3,0.000595
+n07,simple,everyday words,What do I add to my project to write integration tests?,Jev,semantic,1.0,1.0,6,1082,1,0.38,0.38,1.36e-05
+n07,simple,everyday words,What do I add to my project to write integration tests?,LLM router (ours),hybrid,0.0,0,3,539,2,1.0,1.92,0.0005845
+n08,simple,everyday words,Can I load only one part of my application in a test?,no router: hybrid,hybrid,1.0,1.0,2,647,1,0,0.94,0.0004884
+n08,simple,everyday words,Can I load only one part of my application in a test?,no router: semantic,semantic,1.0,1.0,6,949,0,0,0,0
+n08,simple,everyday words,Can I load only one part of my application in a test?,no router: semantic + select,semantic + select,1.0,1.0,3,696,1,0,1.01,0.0004719
+n08,simple,everyday words,Can I load only one part of my application in a test?,simple rules,expand,1.0,1.0,3,684,1,0,0.92,0.000568
+n08,simple,everyday words,Can I load only one part of my application in a test?,Jev,expand,1.0,1.0,3,890,3,1.84,2.86,0.0009116
+n08,simple,everyday words,Can I load only one part of my application in a test?,LLM router (ours),expand,1.0,1.0,3,890,2,1.33,2.35,0.0008658
+n09,simple,name + need,How do I convert a PKCS#1 private key so that I can use it for SSL?,no router: hybrid,hybrid,1.0,1.0,1,297,1,0,0.94,0.0002352
+n09,simple,name + need,How do I convert a PKCS#1 private key so that I can use it for SSL?,no router: semantic,semantic,1.0,0.5,6,566,0,0,0,0
+n09,simple,name + need,How do I convert a PKCS#1 private key so that I can use it for SSL?,no router: semantic + select,semantic + select,1.0,1.0,1,297,1,0,1.11,0.0001815
+n09,simple,name + need,How do I convert a PKCS#1 private key so that I can use it for SSL?,simple rules,semantic,1.0,0.5,6,566,0,0,0,0
+n09,simple,name + need,How do I convert a PKCS#1 private key so that I can use it for SSL?,Jev,off_topic,0.0,0,0,0,1,0.38,0.38,1.38e-05
+n09,simple,name + need,How do I convert a PKCS#1 private key so that I can use it for SSL?,LLM router (ours),expand,1.0,1.0,1,297,2,1.3,2.28,0.0004068
+n10,simple,name + need,How do I create my own span with ObservationRegistry?,no router: hybrid,hybrid,1.0,1.0,2,454,1,0,0.92,0.0004443
+n10,simple,name + need,How do I create my own span with ObservationRegistry?,no router: semantic,semantic,1.0,1.0,6,612,0,0,0,0
+n10,simple,name + need,How do I create my own span with ObservationRegistry?,no router: semantic + select,semantic + select,1.0,1.0,3,477,1,0,1.02,0.0003367
+n10,simple,name + need,How do I create my own span with ObservationRegistry?,simple rules,hybrid,1.0,1.0,2,454,1,0,1.02,0.0004443
+n10,simple,name + need,How do I create my own span with ObservationRegistry?,Jev,hybrid,1.0,1.0,2,454,2,0.42,1.34,0.000458
+n10,simple,name + need,How do I create my own span with ObservationRegistry?,LLM router (ours),hybrid,1.0,1.0,2,454,2,1.18,2.2,0.0005533
+n11,simple,everyday words,How do I keep user sessions when the server restarts?,no router: hybrid,hybrid,0.0,0,1,41,1,0,1.07,0.0001515
+n11,simple,everyday words,How do I keep user sessions when the server restarts?,no router: semantic,semantic,0.0,0,6,299,0,0,0,0
+n11,simple,everyday words,How do I keep user sessions when the server restarts?,no router: semantic + select,semantic + select,0.0,0,1,41,1,0,1.09,0.0001678
+n11,simple,everyday words,How do I keep user sessions when the server restarts?,simple rules,semantic,0.0,0,6,299,0,0,0,0
+n11,simple,everyday words,How do I keep user sessions when the server restarts?,Jev,expand,1.0,0.5,2,297,3,1.59,2.66,0.0002979
+n11,simple,everyday words,How do I keep user sessions when the server restarts?,LLM router (ours),expand,0.0,0,1,41,2,1.2,2.19,0.0003425
+n12,simple,everyday words,How do I make the app restart when I change a file outside the classpath?,no router: hybrid,hybrid,1.0,1.0,2,138,1,0,0.93,0.0004607
+n12,simple,everyday words,How do I make the app restart when I change a file outside the classpath?,no router: semantic,semantic,1.0,0.5,6,1123,0,0,0,0
+n12,simple,everyday words,How do I make the app restart when I change a file outside the classpath?,no router: semantic + select,semantic + select,1.0,1.0,2,138,1,0,1.43,0.0003949
+n12,simple,everyday words,How do I make the app restart when I change a file outside the classpath?,simple rules,semantic,1.0,0.5,6,1123,0,0,0,0
+n12,simple,everyday words,How do I make the app restart when I change a file outside the classpath?,Jev,expand,1.0,1.0,2,138,3,1.48,2.45,0.0006268
+n12,simple,everyday words,How do I make the app restart when I change a file outside the classpath?,LLM router (ours),expand,1.0,1.0,2,138,2,1.26,2.24,0.0006522
+n13,simple,everyday words,What should I use to call another REST service if my app is not reactive?,no router: hybrid,hybrid,1.0,1.0,3,319,1,0,1.03,0.0005271
+n13,simple,everyday words,What should I use to call another REST service if my app is not reactive?,no router: semantic,semantic,1.0,0.333,6,688,0,0,0,0
+n13,simple,everyday words,What should I use to call another REST service if my app is not reactive?,no router: semantic + select,semantic + select,1.0,1.0,3,508,1,0,1.13,0.0004113
+n13,simple,everyday words,What should I use to call another REST service if my app is not reactive?,simple rules,expand,1.0,1.0,3,319,1,0,1.02,0.0006171
+n13,simple,everyday words,What should I use to call another REST service if my app is not reactive?,Jev,expand,1.0,1.0,3,537,3,1.67,2.6,0.0005408
+n13,simple,everyday words,What should I use to call another REST service if my app is not reactive?,LLM router (ours),expand,1.0,1.0,3,319,2,1.15,2.14,0.0005657
+n14,simple,everyday words,What is the recommended way to give a class the other objects it needs?,no router: hybrid,hybrid,1.0,0.333,4,1037,1,0,0.99,0.0006653
+n14,simple,everyday words,What is the recommended way to give a class the other objects it needs?,no router: semantic,semantic,1.0,0.2,6,1576,0,0,0,0
+n14,simple,everyday words,What is the recommended way to give a class the other objects it needs?,no router: semantic + select,semantic + select,1.0,0.333,3,853,1,0,1.25,0.0006241
+n14,simple,everyday words,What is the recommended way to give a class the other objects it needs?,simple rules,semantic,1.0,0.2,6,1576,0,0,0,0
+n14,simple,everyday words,What is the recommended way to give a class the other objects it needs?,Jev,semantic,1.0,0.2,6,1576,1,0.44,0.44,1.37e-05
+n14,simple,everyday words,What is the recommended way to give a class the other objects it needs?,LLM router (ours),expand,1.0,0.333,3,853,2,1.18,2.25,0.0008514
+n15,simple,everyday words,Which build tool should I choose for a new project?,no router: hybrid,hybrid,1.0,1.0,3,336,1,0,0.94,0.000365
+n15,simple,everyday words,Which build tool should I choose for a new project?,no router: semantic,semantic,1.0,1.0,6,611,0,0,0,0
+n15,simple,everyday words,Which build tool should I choose for a new project?,no router: semantic + select,semantic + select,1.0,1.0,3,392,1,0,0.95,0.0003135
+n15,simple,everyday words,Which build tool should I choose for a new project?,simple rules,semantic,1.0,1.0,6,611,0,0,0,0
+n15,simple,everyday words,Which build tool should I choose for a new project?,Jev,semantic,1.0,1.0,6,611,1,0.37,0.37,1.36e-05
+n15,simple,everyday words,Which build tool should I choose for a new project?,LLM router (ours),off_topic,0.0,0,0,0,1,1.1,1.1,0.000109
+n16,simple,name + need,Where do I put my own GraalVM JSON hint files?,no router: hybrid,hybrid,1.0,1.0,2,369,1,0,1.06,0.0003595
+n16,simple,name + need,Where do I put my own GraalVM JSON hint files?,no router: semantic,semantic,1.0,1.0,6,1090,0,0,0,0
+n16,simple,name + need,Where do I put my own GraalVM JSON hint files?,no router: semantic + select,semantic + select,1.0,1.0,3,710,1,0,1.12,0.0003735
+n16,simple,name + need,Where do I put my own GraalVM JSON hint files?,simple rules,hybrid,1.0,1.0,2,369,1,0,0.95,0.0003595
+n16,simple,name + need,Where do I put my own GraalVM JSON hint files?,Jev,off_topic,0.0,0,0,0,1,0.37,0.37,1.37e-05
+n16,simple,name + need,Where do I put my own GraalVM JSON hint files?,LLM router (ours),hybrid,1.0,1.0,2,369,2,1.06,2.01,0.0004719
+n17,simple,exact name,spring.amqp.rabbitmq.address,no router: hybrid,hybrid,1.0,0.5,4,447,1,0,1.13,0.0002646
+n17,simple,exact name,spring.amqp.rabbitmq.address,no router: semantic,semantic,0.0,0,6,537,0,0,0,0
+n17,simple,exact name,spring.amqp.rabbitmq.address,no router: semantic + select,semantic + select,1.0,0.5,2,349,1,0,0.98,0.0002298
+n17,simple,exact name,spring.amqp.rabbitmq.address,simple rules,lookup,1.0,0.333,5,767,0,0,0,0
+n17,simple,exact name,spring.amqp.rabbitmq.address,Jev,lookup,1.0,0.333,5,767,0,0,0,0
+n17,simple,exact name,spring.amqp.rabbitmq.address,LLM router (ours),lookup,1.0,0.333,5,767,0,0,0,0
+n18,simple,exact name,ElasticsearchTemplate,no router: hybrid,hybrid,1.0,1.0,4,708,1,0,1.58,0.0002961
+n18,simple,exact name,ElasticsearchTemplate,no router: semantic,semantic,1.0,0.5,6,918,0,0,0,0
+n18,simple,exact name,ElasticsearchTemplate,no router: semantic + select,semantic + select,1.0,1.0,2,452,1,0,1.26,0.0002775
+n18,simple,exact name,ElasticsearchTemplate,simple rules,lookup,1.0,1.0,5,806,0,0,0,0
+n18,simple,exact name,ElasticsearchTemplate,Jev,lookup,1.0,1.0,5,806,1,0.41,0.41,1.35e-05
+n18,simple,exact name,ElasticsearchTemplate,LLM router (ours),lookup,1.0,1.0,5,806,1,0.97,0.97,0.0001056
+n19,simple,name + need,Which Java version and variable do I need for an AOT cache in a buildpack image?,no router: hybrid,hybrid,1.0,1.0,1,173,1,0,1.07,0.0005142
+n19,simple,name + need,Which Java version and variable do I need for an AOT cache in a buildpack image?,no router: semantic,semantic,1.0,1.0,6,911,0,0,0,0
+n19,simple,name + need,Which Java version and variable do I need for an AOT cache in a buildpack image?,no router: semantic + select,semantic + select,1.0,1.0,1,173,1,0,1.08,0.0004812
+n19,simple,name + need,Which Java version and variable do I need for an AOT cache in a buildpack image?,simple rules,semantic,1.0,1.0,6,911,0,0,0,0
+n19,simple,name + need,Which Java version and variable do I need for an AOT cache in a buildpack image?,Jev,multi,1.0,1.0,1,173,3,2.49,3.36,0.0003722
+n19,simple,name + need,Which Java version and variable do I need for an AOT cache in a buildpack image?,LLM router (ours),multi,1.0,1.0,1,173,2,1.82,2.79,0.0004066
+n20,simple,everyday words,Is there a web page where I can try my GraphQL queries?,no router: hybrid,hybrid,1.0,1.0,3,225,1,0,0.98,0.0002878
+n20,simple,everyday words,Is there a web page where I can try my GraphQL queries?,no router: semantic,semantic,1.0,1.0,6,335,0,0,0,0
+n20,simple,everyday words,Is there a web page where I can try my GraphQL queries?,no router: semantic + select,semantic + select,1.0,1.0,3,225,1,0,0.9,0.0001699
+n20,simple,everyday words,Is there a web page where I can try my GraphQL queries?,simple rules,hybrid,1.0,1.0,3,225,1,0,0.87,0.0002878
+n20,simple,everyday words,Is there a web page where I can try my GraphQL queries?,Jev,off_topic,0.0,0,0,0,1,0.39,0.39,1.37e-05
+n20,simple,everyday words,Is there a web page where I can try my GraphQL queries?,LLM router (ours),semantic,1.0,1.0,6,335,1,1.02,1.02,0.0001113
+n21,simple,name + need,How do I run with the AOT generated code on a normal JVM?,no router: hybrid,hybrid,1.0,1.0,3,760,1,0,1.92,0.0004879
+n21,simple,name + need,How do I run with the AOT generated code on a normal JVM?,no router: semantic,semantic,1.0,1.0,6,1199,0,0,0,0
+n21,simple,name + need,How do I run with the AOT generated code on a normal JVM?,no router: semantic + select,semantic + select,1.0,1.0,3,760,1,0,2.23,0.0004222
+n21,simple,name + need,How do I run with the AOT generated code on a normal JVM?,simple rules,semantic,1.0,1.0,6,1199,0,0,0,0
+n21,simple,name + need,How do I run with the AOT generated code on a normal JVM?,Jev,hybrid,1.0,1.0,3,760,2,0.44,1.53,0.0004993
+n21,simple,name + need,How do I run with the AOT generated code on a normal JVM?,LLM router (ours),hybrid,1.0,1.0,3,760,2,1.07,2.16,0.0005995
+n22,simple,everyday words,What are the two ways to add a servlet filter?,no router: hybrid,hybrid,1.0,1.0,3,439,1,0,1.11,0.0004345
+n22,simple,everyday words,What are the two ways to add a servlet filter?,no router: semantic,semantic,1.0,1.0,6,1102,0,0,0,0
+n22,simple,everyday words,What are the two ways to add a servlet filter?,no router: semantic + select,semantic + select,1.0,1.0,3,439,1,0,0.92,0.0003601
+n22,simple,everyday words,What are the two ways to add a servlet filter?,simple rules,semantic,1.0,1.0,6,1102,0,0,0,0
+n22,simple,everyday words,What are the two ways to add a servlet filter?,Jev,multi,1.0,1.0,3,439,3,1.87,2.89,0.0002989
+n22,simple,everyday words,What are the two ways to add a servlet filter?,LLM router (ours),multi,1.0,1.0,3,439,2,1.14,2.01,0.0004269
+n23,simple,everyday words,In which file do I list the auto-configuration classes of my own library?,no router: hybrid,hybrid,1.0,1.0,1,338,1,0,0.97,0.0004467
+n23,simple,everyday words,In which file do I list the auto-configuration classes of my own library?,no router: semantic,semantic,1.0,1.0,6,1186,0,0,0,0
+n23,simple,everyday words,In which file do I list the auto-configuration classes of my own library?,no router: semantic + select,semantic + select,1.0,1.0,1,338,1,0,1.22,0.0005087
+n23,simple,everyday words,In which file do I list the auto-configuration classes of my own library?,simple rules,expand,1.0,1.0,1,338,1,0,0.96,0.0005214
+n23,simple,everyday words,In which file do I list the auto-configuration classes of my own library?,Jev,semantic,1.0,1.0,6,1186,1,0.41,0.41,1.38e-05
+n23,simple,everyday words,In which file do I list the auto-configuration classes of my own library?,LLM router (ours),lookup,1.0,1.0,5,1049,1,1.78,1.78,0.000117
+n24,simple,everyday words,How do I test a page that only an admin may open?,no router: hybrid,hybrid,1.0,1.0,1,150,1,0,0.93,0.0006012
+n24,simple,everyday words,How do I test a page that only an admin may open?,no router: semantic,semantic,1.0,1.0,6,1104,0,0,0,0
+n24,simple,everyday words,How do I test a page that only an admin may open?,no router: semantic + select,semantic + select,1.0,1.0,1,150,1,0,0.97,0.0004764
+n24,simple,everyday words,How do I test a page that only an admin may open?,simple rules,semantic,1.0,1.0,6,1104,0,0,0,0
+n24,simple,everyday words,How do I test a page that only an admin may open?,Jev,semantic,1.0,1.0,6,1104,1,0.41,0.41,1.37e-05
+n24,simple,everyday words,How do I test a page that only an admin may open?,LLM router (ours),expand,1.0,1.0,1,150,2,1.31,2.24,0.0007618
+n25,simple,name + need,Where does Spring Boot look for a JMS ConnectionFactory in an application server?,no router: hybrid,hybrid,1.0,1.0,2,292,1,0,0.92,0.0004824
+n25,simple,name + need,Where does Spring Boot look for a JMS ConnectionFactory in an application server?,no router: semantic,semantic,1.0,1.0,6,769,0,0,0,0
+n25,simple,name + need,Where does Spring Boot look for a JMS ConnectionFactory in an application server?,no router: semantic + select,semantic + select,1.0,1.0,2,292,1,0,0.9,0.0004068
+n25,simple,name + need,Where does Spring Boot look for a JMS ConnectionFactory in an application server?,simple rules,hybrid,1.0,1.0,2,292,1,0,0.89,0.0004824
+n25,simple,name + need,Where does Spring Boot look for a JMS ConnectionFactory in an application server?,Jev,hybrid,1.0,1.0,2,292,2,0.43,1.35,0.0004962
+n25,simple,name + need,Where does Spring Boot look for a JMS ConnectionFactory in an application server?,LLM router (ours),hybrid,1.0,1.0,2,292,2,1.24,2.13,0.000597
+n26,simple,everyday words,How can my running program know its own version number?,no router: hybrid,hybrid,0.0,0,2,385,1,0,0.93,0.0002973
+n26,simple,everyday words,How can my running program know its own version number?,no router: semantic,semantic,0.0,0,6,321,0,0,0,0
+n26,simple,everyday words,How can my running program know its own version number?,no router: semantic + select,semantic + select,0.0,0,2,385,1,0,1.04,0.0002164
+n26,simple,everyday words,How can my running program know its own version number?,simple rules,expand,0.0,0,2,385,1,0,1.1,0.0003287
+n26,simple,everyday words,How can my running program know its own version number?,Jev,semantic,0.0,0,6,321,1,0.43,0.43,1.36e-05
+n26,simple,everyday words,How can my running program know its own version number?,LLM router (ours),expand,1.0,1.0,4,696,2,1.19,2.12,0.0005898
+n27,simple,exact name,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,no router: hybrid,hybrid,1.0,1.0,4,849,1,0,0.92,0.0004639
+n27,simple,exact name,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,no router: semantic,semantic,1.0,0.167,6,503,0,0,0,0
+n27,simple,exact name,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,no router: semantic + select,semantic + select,1.0,1.0,4,849,1,0,0.95,0.0002986
+n27,simple,exact name,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,simple rules,semantic,1.0,0.167,6,503,0,0,0,0
+n27,simple,exact name,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,Jev,lookup,1.0,1.0,5,1273,1,0.37,0.37,1.36e-05
+n27,simple,exact name,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,LLM router (ours),lookup,1.0,1.0,5,1273,1,1.01,1.01,0.0001218
+n28,simple,everyday words,How do I test against a directory server for user accounts without installing one?,no router: hybrid,hybrid,1.0,1.0,3,777,1,0,0.92,0.0003358
+n28,simple,everyday words,How do I test against a directory server for user accounts without installing one?,no router: semantic,semantic,1.0,1.0,6,903,0,0,0,0
+n28,simple,everyday words,How do I test against a directory server for user accounts without installing one?,no router: semantic + select,semantic + select,1.0,0.5,3,665,1,0,1.06,0.0002794
+n28,simple,everyday words,How do I test against a directory server for user accounts without installing one?,simple rules,semantic,1.0,1.0,6,903,0,0,0,0
+n28,simple,everyday words,How do I test against a directory server for user accounts without installing one?,Jev,expand,1.0,0.5,3,665,3,1.42,2.58,0.0004435
+n28,simple,everyday words,How do I test against a directory server for user accounts without installing one?,LLM router (ours),expand,1.0,0.5,3,665,2,1.24,2.35,0.0005286
+n29,simple,name + need,What does the Logstash log format do with MDC values?,no router: hybrid,hybrid,1.0,1.0,1,246,1,0,0.97,0.0004608
+n29,simple,name + need,What does the Logstash log format do with MDC values?,no router: semantic,semantic,1.0,1.0,6,1213,0,0,0,0
+n29,simple,name + need,What does the Logstash log format do with MDC values?,no router: semantic + select,semantic + select,1.0,1.0,1,246,1,0,0.95,0.0003816
+n29,simple,name + need,What does the Logstash log format do with MDC values?,simple rules,semantic,1.0,1.0,6,1213,0,0,0,0
+n29,simple,name + need,What does the Logstash log format do with MDC values?,Jev,off_topic,0.0,0,0,0,1,0.55,0.55,1.37e-05
+n29,simple,name + need,What does the Logstash log format do with MDC values?,LLM router (ours),hybrid,1.0,1.0,1,246,2,1.03,2.0,0.0005727
+n30,simple,name + need,How do I read application.properties values inside my Log4j2 configuration?,no router: hybrid,hybrid,1.0,1.0,1,176,1,0,1.01,0.0004878
+n30,simple,name + need,How do I read application.properties values inside my Log4j2 configuration?,no router: semantic,semantic,1.0,1.0,6,1062,0,0,0,0
+n30,simple,name + need,How do I read application.properties values inside my Log4j2 configuration?,no router: semantic + select,semantic + select,1.0,1.0,1,176,1,0,1.04,0.0004304
+n30,simple,name + need,How do I read application.properties values inside my Log4j2 configuration?,simple rules,hybrid,1.0,1.0,2,300,1,0,1.16,0.0004896
+n30,simple,name + need,How do I read application.properties values inside my Log4j2 configuration?,Jev,hybrid,1.0,1.0,1,176,2,0.44,1.45,0.0005015
+n30,simple,name + need,How do I read application.properties values inside my Log4j2 configuration?,LLM router (ours),hybrid,1.0,1.0,2,300,2,1.1,2.26,0.000604
+r08,complex,semantic,How do I change the port that the application runs on?,no router: hybrid,hybrid,1.0,1.0,2,161,1,0,1.04,0.0001792
+r08,complex,semantic,How do I change the port that the application runs on?,no router: semantic,semantic,1.0,0.5,6,471,0,0,0,0
+r08,complex,semantic,How do I change the port that the application runs on?,no router: semantic + select,semantic + select,1.0,1.0,3,213,1,0,0.99,0.0001824
+r08,complex,semantic,How do I change the port that the application runs on?,simple rules,semantic,1.0,0.5,6,471,0,0,0,0
+r08,complex,semantic,How do I change the port that the application runs on?,Jev,semantic,1.0,0.5,6,471,1,0.42,0.42,1.36e-05
+r08,complex,semantic,How do I change the port that the application runs on?,LLM router (ours),hybrid,1.0,1.0,2,161,2,1.15,2.19,0.0002897
+r15,complex,hybrid,How do I make @Scheduled tasks use more than one thread?,no router: hybrid,hybrid,1.0,1.0,4,1066,1,0,1.0,0.0005761
+r15,complex,hybrid,How do I make @Scheduled tasks use more than one thread?,no router: semantic,semantic,1.0,0.333,6,698,0,0,0,0
+r15,complex,hybrid,How do I make @Scheduled tasks use more than one thread?,no router: semantic + select,semantic + select,1.0,1.0,4,610,1,0,0.89,0.0003654
+r15,complex,hybrid,How do I make @Scheduled tasks use more than one thread?,simple rules,hybrid,1.0,1.0,4,1066,1,0,1.21,0.0005761
+r15,complex,hybrid,How do I make @Scheduled tasks use more than one thread?,Jev,hybrid,1.0,1.0,4,1066,2,0.47,1.59,0.0005898
+r15,complex,hybrid,How do I make @Scheduled tasks use more than one thread?,LLM router (ours),hybrid,1.0,1.0,4,1066,2,1.01,2.01,0.0006892
+r22,complex,multi,@RequestParam vs @PathVariable,no router: hybrid,hybrid,0.5,1.0,4,1169,1,0,1.09,0.0006324
+r22,complex,multi,@RequestParam vs @PathVariable,no router: semantic,semantic,1.0,0.5,6,1500,0,0,0,0
+r22,complex,multi,@RequestParam vs @PathVariable,no router: semantic + select,semantic + select,0.5,0.5,4,1324,1,0,1.03,0.0006708
+r22,complex,multi,@RequestParam vs @PathVariable,simple rules,multi,0.5,1.0,3,941,1,0,1.25,0.0002475
+r22,complex,multi,@RequestParam vs @PathVariable,Jev,multi,1.0,1.0,4,1351,3,1.43,2.63,0.0005858
+r22,complex,multi,@RequestParam vs @PathVariable,LLM router (ours),multi,0.5,0.333,4,1281,2,1.36,2.41,0.0006595
+r23,complex,multi,constructor injection vs setter injection,no router: hybrid,hybrid,1.0,1.0,4,1036,1,0,1.18,0.0006396
+r23,complex,multi,constructor injection vs setter injection,no router: semantic,semantic,1.0,1.0,6,1625,0,0,0,0
+r23,complex,multi,constructor injection vs setter injection,no router: semantic + select,semantic + select,1.0,1.0,4,1036,1,0,1.6,0.0006783
+r23,complex,multi,constructor injection vs setter injection,simple rules,multi,1.0,1.0,3,824,1,0,0.89,0.0002833
+r23,complex,multi,constructor injection vs setter injection,Jev,multi,1.0,1.0,4,1036,3,1.5,2.58,0.00053
+r23,complex,multi,constructor injection vs setter injection,LLM router (ours),multi,1.0,1.0,4,1036,2,1.22,2.3,0.0004671
+r24,complex,multi,@Controller vs @RestController,no router: hybrid,hybrid,1.0,0.5,5,872,1,0,1.14,0.0005316
+r24,complex,multi,@Controller vs @RestController,no router: semantic,semantic,1.0,0.5,6,1007,0,0,0,0
+r24,complex,multi,@Controller vs @RestController,no router: semantic + select,semantic + select,1.0,0.5,4,758,1,0,1.02,0.0005274
+r24,complex,multi,@Controller vs @RestController,simple rules,multi,1.0,0.5,4,668,1,0,0.94,0.0001785
+r24,complex,multi,@Controller vs @RestController,Jev,multi,1.0,0.5,4,668,3,1.39,2.33,0.0004328
+r24,complex,multi,@Controller vs @RestController,LLM router (ours),multi,1.0,0.5,5,845,2,1.51,2.45,0.0004959
+r25,complex,multi,What is the difference between singleton and prototype scope?,no router: hybrid,hybrid,1.0,1.0,3,972,1,0,1.35,0.0005934
+r25,complex,multi,What is the difference between singleton and prototype scope?,no router: semantic,semantic,1.0,0.5,6,1331,0,0,0,0
+r25,complex,multi,What is the difference between singleton and prototype scope?,no router: semantic + select,semantic + select,1.0,0.5,3,972,1,0,1.42,0.0004659
+r25,complex,multi,What is the difference between singleton and prototype scope?,simple rules,multi,1.0,1.0,3,972,1,0,1.05,0.0002865
+r25,complex,multi,What is the difference between singleton and prototype scope?,Jev,multi,1.0,0.5,3,972,3,1.47,2.5,0.0003559
+r25,complex,multi,What is the difference between singleton and prototype scope?,LLM router (ours),multi,1.0,1.0,3,972,2,1.11,2.6,0.000463
+r26,complex,multi,"Compare RestClient, WebClient and RestTemplate",no router: hybrid,hybrid,1.0,0.5,6,678,1,0,1.25,0.0004221
+r26,complex,multi,"Compare RestClient, WebClient and RestTemplate",no router: semantic,semantic,0.667,0.333,6,360,0,0,0,0
+r26,complex,multi,"Compare RestClient, WebClient and RestTemplate",no router: semantic + select,semantic + select,1.0,0.5,6,678,1,0,1.55,0.0003467
+r26,complex,multi,"Compare RestClient, WebClient and RestTemplate",simple rules,multi,0.333,0.5,3,242,1,0,1.04,0.0001787
+r26,complex,multi,"Compare RestClient, WebClient and RestTemplate",Jev,multi,0.667,0.5,7,879,3,1.63,2.66,0.0004377
+r26,complex,multi,"Compare RestClient, WebClient and RestTemplate",LLM router (ours),multi,1.0,0.5,7,711,2,1.32,2.41,0.0005728
+r27,complex,multi,"How do I enable caching, and how do I clear the cache every hour?",no router: hybrid,hybrid,0.5,1.0,4,1162,1,0,1.12,0.0003309
+r27,complex,multi,"How do I enable caching, and how do I clear the cache every hour?",no router: semantic,semantic,0.0,0,6,309,0,0,0,0
+r27,complex,multi,"How do I enable caching, and how do I clear the cache every hour?",no router: semantic + select,semantic + select,0.0,0,6,295,1,0,1.14,0.0001699
+r27,complex,multi,"How do I enable caching, and how do I clear the cache every hour?",simple rules,semantic,0.0,0,6,309,0,0,0,0
+r27,complex,multi,"How do I enable caching, and how do I clear the cache every hour?",Jev,multi,0.0,0,0,0,3,1.45,3.15,0.0001288
+r27,complex,multi,"How do I enable caching, and how do I clear the cache every hour?",LLM router (ours),multi,0.5,1.0,3,656,2,1.33,2.51,0.0007041
+r28,complex,multi,What are @Primary and @Qualifier and when do I use each one?,no router: hybrid,hybrid,1.0,1.0,3,825,1,0,1.25,0.0006804
+r28,complex,multi,What are @Primary and @Qualifier and when do I use each one?,no router: semantic,semantic,1.0,1.0,6,1680,0,0,0,0
+r28,complex,multi,What are @Primary and @Qualifier and when do I use each one?,no router: semantic + select,semantic + select,1.0,1.0,3,825,1,0,1.11,0.0006907
+r28,complex,multi,What are @Primary and @Qualifier and when do I use each one?,simple rules,multi,1.0,1.0,3,825,1,0,0.85,0.0003006
+r28,complex,multi,What are @Primary and @Qualifier and when do I use each one?,Jev,multi,1.0,1.0,3,828,3,1.64,2.92,0.0005951
+r28,complex,multi,What are @Primary and @Qualifier and when do I use each one?,LLM router (ours),multi,1.0,1.0,3,828,2,1.31,2.59,0.0006681
+r29,complex,overview,explain how auto-configuration works,no router: hybrid,hybrid,1.0,1.0,4,572,1,0,0.93,0.0003862
+r29,complex,overview,explain how auto-configuration works,no router: semantic,semantic,1.0,1.0,6,981,0,0,0,0
+r29,complex,overview,explain how auto-configuration works,no router: semantic + select,semantic + select,1.0,1.0,4,572,1,0,1.12,0.0004683
+r29,complex,overview,explain how auto-configuration works,simple rules,overview,1.0,1.0,5,842,1,0,1.52,0.0004205
+r29,complex,overview,explain how auto-configuration works,Jev,overview,1.0,1.0,4,802,3,1.45,2.39,0.0005701
+r29,complex,overview,explain how auto-configuration works,LLM router (ours),overview,1.0,1.0,5,910,2,1.23,2.33,0.0005209
+r30,complex,overview,How does a request travel through DispatcherServlet?,no router: hybrid,hybrid,1.0,1.0,3,786,1,0,0.88,0.0005747
+r30,complex,overview,How does a request travel through DispatcherServlet?,no router: semantic,semantic,1.0,1.0,6,1077,0,0,0,0
+r30,complex,overview,How does a request travel through DispatcherServlet?,no router: semantic + select,semantic + select,1.0,1.0,3,942,1,0,1.23,0.0004997
+r30,complex,overview,How does a request travel through DispatcherServlet?,simple rules,hybrid,1.0,1.0,3,786,1,0,0.88,0.0005747
+r30,complex,overview,How does a request travel through DispatcherServlet?,Jev,overview,1.0,1.0,3,942,3,1.43,2.48,0.0003712
+r30,complex,overview,How does a request travel through DispatcherServlet?,LLM router (ours),overview,1.0,1.0,4,1058,2,1.22,2.66,0.0003919
+r31,complex,overview,Explain aspect oriented programming in Spring,no router: hybrid,hybrid,1.0,1.0,4,682,1,0,1.04,0.0005766
+r31,complex,overview,Explain aspect oriented programming in Spring,no router: semantic,semantic,1.0,1.0,6,1425,0,0,0,0
+r31,complex,overview,Explain aspect oriented programming in Spring,no router: semantic + select,semantic + select,1.0,1.0,5,1351,1,0,0.97,0.0005491
+r31,complex,overview,Explain aspect oriented programming in Spring,simple rules,overview,1.0,1.0,4,682,1,0,1.11,0.0004885
+r31,complex,overview,Explain aspect oriented programming in Spring,Jev,overview,1.0,1.0,5,937,3,1.53,2.72,0.000538
+r31,complex,overview,Explain aspect oriented programming in Spring,LLM router (ours),overview,1.0,1.0,5,1255,2,1.3,2.57,0.0005343
+r32,complex,overview,Give me an introduction to the IoC container,no router: hybrid,hybrid,1.0,1.0,4,695,1,0,1.01,0.0004752
+r32,complex,overview,Give me an introduction to the IoC container,no router: semantic,semantic,1.0,1.0,6,1072,0,0,0,0
+r32,complex,overview,Give me an introduction to the IoC container,no router: semantic + select,semantic + select,1.0,1.0,4,887,1,0,0.9,0.000463
+r32,complex,overview,Give me an introduction to the IoC container,simple rules,overview,1.0,1.0,3,675,1,0,1.12,0.0001882
+r32,complex,overview,Give me an introduction to the IoC container,Jev,overview,1.0,1.0,3,675,3,1.34,2.46,0.0002335
+r32,complex,overview,Give me an introduction to the IoC container,LLM router (ours),overview,1.0,1.0,3,675,2,1.19,2.09,0.0003012
+r33,complex,overview,How does transaction management work in Spring?,no router: hybrid,hybrid,1.0,0.5,5,1103,1,0,1.04,0.0005858
+r33,complex,overview,How does transaction management work in Spring?,no router: semantic,semantic,1.0,0.333,6,1444,0,0,0,0
+r33,complex,overview,How does transaction management work in Spring?,no router: semantic + select,semantic + select,1.0,0.5,5,1103,1,0,0.95,0.0005761
+r33,complex,overview,How does transaction management work in Spring?,simple rules,overview,1.0,1.0,8,1882,1,0,1.03,0.0005925
+r33,complex,overview,How does transaction management work in Spring?,Jev,overview,1.0,0.333,7,1587,3,1.49,2.78,0.0005716
+r33,complex,overview,How does transaction management work in Spring?,LLM router (ours),overview,1.0,1.0,5,1307,2,1.22,2.38,0.0004478
+r34,complex,overview,Explain externalized configuration and which source wins,no router: hybrid,hybrid,1.0,1.0,5,1560,1,0,1.33,0.0005193
+r34,complex,overview,Explain externalized configuration and which source wins,no router: semantic,semantic,1.0,1.0,6,1709,0,0,0,0
+r34,complex,overview,Explain externalized configuration and which source wins,no router: semantic + select,semantic + select,1.0,1.0,6,1889,1,0,1.18,0.000643
+r34,complex,overview,Explain externalized configuration and which source wins,simple rules,overview,1.0,1.0,7,2034,1,0,1.28,0.0005967
+r34,complex,overview,Explain externalized configuration and which source wins,Jev,overview,1.0,1.0,5,1404,3,1.31,2.34,0.0006156
+r34,complex,overview,Explain externalized configuration and which source wins,LLM router (ours),overview,1.0,1.0,9,2685,2,1.58,2.78,0.0006975
+r35,complex,overview,How do bean scopes work?,no router: hybrid,hybrid,1.0,1.0,5,698,1,0,1.01,0.0005331
+r35,complex,overview,How do bean scopes work?,no router: semantic,semantic,1.0,1.0,6,1027,0,0,0,0
+r35,complex,overview,How do bean scopes work?,no router: semantic + select,semantic + select,1.0,1.0,5,980,1,0,1.88,0.0004758
+r35,complex,overview,How do bean scopes work?,simple rules,semantic,1.0,1.0,6,1027,0,0,0,0
+r35,complex,overview,How do bean scopes work?,Jev,overview,1.0,1.0,5,698,3,1.4,2.53,0.0005399
+r35,complex,overview,How do bean scopes work?,LLM router (ours),overview,1.0,1.0,5,1209,2,1.04,1.97,0.0006419
+r36,complex,expand,"my page shows old data after I update it, it seems to be remembered somewhere",no router: hybrid,hybrid,0.0,0,4,269,1,0,0.98,0.000192
+r36,complex,expand,"my page shows old data after I update it, it seems to be remembered somewhere",no router: semantic,semantic,0.0,0,6,344,0,0,0,0
+r36,complex,expand,"my page shows old data after I update it, it seems to be remembered somewhere",no router: semantic + select,semantic + select,0.0,0,3,183,1,0,0.91,0.0001611
+r36,complex,expand,"my page shows old data after I update it, it seems to be remembered somewhere",simple rules,expand,0.0,0,0,0,1,0,0.94,0.0002489
+r36,complex,expand,"my page shows old data after I update it, it seems to be remembered somewhere",Jev,expand,1.0,0.5,5,1423,3,1.48,2.47,0.0006131
+r36,complex,expand,"my page shows old data after I update it, it seems to be remembered somewhere",LLM router (ours),expand,0.0,0,4,1100,2,1.36,2.38,0.0004933
+r37,complex,expand,two of my classes implement the same interface and now the app does not start,no router: hybrid,hybrid,0.0,0,3,592,1,0,0.93,0.000534
+r37,complex,expand,two of my classes implement the same interface and now the app does not start,no router: semantic,semantic,0.0,0,6,1158,0,0,0,0
+r37,complex,expand,two of my classes implement the same interface and now the app does not start,no router: semantic + select,semantic + select,0.0,0,2,471,1,0,0.97,0.0004439
+r37,complex,expand,two of my classes implement the same interface and now the app does not start,simple rules,expand,0.0,0,0,0,1,0,0.94,0.0006287
+r37,complex,expand,two of my classes implement the same interface and now the app does not start,Jev,expand,1.0,0.5,4,1107,3,1.71,2.69,0.000806
+r37,complex,expand,two of my classes implement the same interface and now the app does not start,LLM router (ours),expand,1.0,0.5,4,1107,2,1.26,2.64,0.0008548
+r38,complex,expand,when I call a method of the same class the transaction does not start,no router: hybrid,hybrid,1.0,1.0,2,585,1,0,1.02,0.0006552
+r38,complex,expand,when I call a method of the same class the transaction does not start,no router: semantic,semantic,1.0,1.0,6,1325,0,0,0,0
+r38,complex,expand,when I call a method of the same class the transaction does not start,no router: semantic + select,semantic + select,1.0,1.0,2,585,1,0,0.95,0.0006773
+r38,complex,expand,when I call a method of the same class the transaction does not start,simple rules,semantic,1.0,1.0,6,1325,0,0,0,0
+r38,complex,expand,when I call a method of the same class the transaction does not start,Jev,expand,1.0,1.0,4,1265,3,1.69,2.96,0.0009191
+r38,complex,expand,when I call a method of the same class the transaction does not start,LLM router (ours),expand,1.0,1.0,4,1265,2,1.57,2.53,0.0009748
+r39,complex,expand,the browser says my frontend is not allowed to call my api,no router: hybrid,hybrid,0.0,0,4,682,1,0,1.08,0.0003801
+r39,complex,expand,the browser says my frontend is not allowed to call my api,no router: semantic,semantic,1.0,1.0,6,679,0,0,0,0
+r39,complex,expand,the browser says my frontend is not allowed to call my api,no router: semantic + select,semantic + select,1.0,0.167,6,700,1,0,0.91,0.0002877
+r39,complex,expand,the browser says my frontend is not allowed to call my api,simple rules,expand,0.0,0,4,682,1,0,1.42,0.0004562
+r39,complex,expand,the browser says my frontend is not allowed to call my api,Jev,expand,1.0,0.333,5,1152,3,1.48,2.61,0.0005961
+r39,complex,expand,the browser says my frontend is not allowed to call my api,LLM router (ours),expand,1.0,1.0,7,1751,2,1.76,2.77,0.0006864
+r40,complex,expand,my application takes too long to start,no router: hybrid,hybrid,1.0,1.0,3,950,1,0,0.92,0.000343
+r40,complex,expand,my application takes too long to start,no router: semantic,semantic,1.0,0.2,6,582,0,0,0,0
+r40,complex,expand,my application takes too long to start,no router: semantic + select,semantic + select,1.0,0.5,4,479,1,0,0.91,0.0002311
+r40,complex,expand,my application takes too long to start,simple rules,expand,1.0,1.0,4,1019,1,0,1.07,0.0003692
+r40,complex,expand,my application takes too long to start,Jev,expand,1.0,1.0,3,682,3,1.51,2.48,0.0005899
+r40,complex,expand,my application takes too long to start,LLM router (ours),expand,1.0,1.0,4,722,2,1.48,2.48,0.0006705
+r41,complex,expand,I changed the code but I must restart everything by hand each time,no router: hybrid,hybrid,1.0,1.0,5,1011,1,0,1.03,0.0003901
+r41,complex,expand,I changed the code but I must restart everything by hand each time,no router: semantic,semantic,1.0,1.0,6,958,0,0,0,0
+r41,complex,expand,I changed the code but I must restart everything by hand each time,no router: semantic + select,semantic + select,1.0,1.0,3,791,1,0,1.01,0.0003208
+r41,complex,expand,I changed the code but I must restart everything by hand each time,simple rules,semantic,1.0,1.0,6,958,0,0,0,0
+r41,complex,expand,I changed the code but I must restart everything by hand each time,Jev,expand,1.0,1.0,5,1305,3,1.76,2.76,0.0006062
+r41,complex,expand,I changed the code but I must restart everything by hand each time,LLM router (ours),expand,1.0,1.0,4,992,2,1.22,2.47,0.0006427
+r42,complex,expand,I want to see from outside if my application is still alive,no router: hybrid,hybrid,0.0,0,5,402,1,0,0.95,0.000211
+r42,complex,expand,I want to see from outside if my application is still alive,no router: semantic,semantic,0.0,0,6,431,0,0,0,0
+r42,complex,expand,I want to see from outside if my application is still alive,no router: semantic + select,semantic + select,0.0,0,5,552,1,0,0.99,0.0002454
+r42,complex,expand,I want to see from outside if my application is still alive,simple rules,expand,0.0,0,5,496,1,0,0.9,0.0003316
+r42,complex,expand,I want to see from outside if my application is still alive,Jev,expand,1.0,1.0,5,1078,3,1.48,2.61,0.0006278
+r42,complex,expand,I want to see from outside if my application is still alive,LLM router (ours),expand,1.0,1.0,5,812,2,1.27,2.39,0.0005893
+r50,complex,multi,Should I use a filter or an interceptor in Spring MVC?,no router: hybrid,hybrid,1.0,1.0,2,404,1,0,1.02,0.000285
+r50,complex,multi,Should I use a filter or an interceptor in Spring MVC?,no router: semantic,semantic,1.0,1.0,6,862,0,0,0,0
+r50,complex,multi,Should I use a filter or an interceptor in Spring MVC?,no router: semantic + select,semantic + select,1.0,1.0,3,685,1,0,0.97,0.0004356
+r50,complex,multi,Should I use a filter or an interceptor in Spring MVC?,simple rules,multi,1.0,1.0,3,471,1,0,0.89,0.0001312
+r50,complex,multi,Should I use a filter or an interceptor in Spring MVC?,Jev,multi,1.0,1.0,3,685,3,2.34,3.35,0.0004887
+r50,complex,multi,Should I use a filter or an interceptor in Spring MVC?,LLM router (ours),multi,1.0,1.0,3,685,2,1.51,2.46,0.0006484
+r51,complex,multi,REQUIRED vs REQUIRES_NEW propagation,no router: hybrid,hybrid,1.0,1.0,2,516,1,0,1.23,0.0005329
+r51,complex,multi,REQUIRED vs REQUIRES_NEW propagation,no router: semantic,semantic,1.0,1.0,6,1421,0,0,0,0
+r51,complex,multi,REQUIRED vs REQUIRES_NEW propagation,no router: semantic + select,semantic + select,1.0,1.0,2,516,1,0,1.08,0.0005485
+r51,complex,multi,REQUIRED vs REQUIRES_NEW propagation,simple rules,multi,1.0,1.0,4,1189,1,0,0.92,0.0002529
+r51,complex,multi,REQUIRED vs REQUIRES_NEW propagation,Jev,multi,1.0,1.0,2,516,3,1.58,2.46,0.0003646
+r51,complex,multi,REQUIRED vs REQUIRES_NEW propagation,LLM router (ours),multi,1.0,1.0,3,862,2,1.22,2.26,0.0004566
+r52,complex,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",no router: hybrid,hybrid,1.0,1.0,4,788,1,0,1.11,0.0004336
+r52,complex,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",no router: semantic,semantic,1.0,0.5,6,1064,0,0,0,0
+r52,complex,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",no router: semantic + select,semantic + select,1.0,0.5,4,788,1,0,0.98,0.0004795
+r52,complex,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",simple rules,multi,1.0,1.0,5,1096,1,0,0.88,0.0002496
+r52,complex,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",Jev,multi,0.5,1.0,4,992,3,1.36,2.34,0.0004457
+r52,complex,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",LLM router (ours),multi,0.5,1.0,4,992,2,1.32,2.26,0.0004669
+r53,complex,multi,How do I change the server port and how do I set the context path?,no router: hybrid,hybrid,1.0,1.0,3,199,1,0,0.97,0.0002751
+r53,complex,multi,How do I change the server port and how do I set the context path?,no router: semantic,semantic,1.0,1.0,6,357,0,0,0,0
+r53,complex,multi,How do I change the server port and how do I set the context path?,no router: semantic + select,semantic + select,1.0,1.0,3,199,1,0,1.05,0.0002385
+r53,complex,multi,How do I change the server port and how do I set the context path?,simple rules,semantic,1.0,1.0,6,357,0,0,0,0
+r53,complex,multi,How do I change the server port and how do I set the context path?,Jev,multi,1.0,1.0,3,222,3,1.65,2.6,0.0003991
+r53,complex,multi,How do I change the server port and how do I set the context path?,LLM router (ours),multi,1.0,1.0,3,338,2,1.06,2.15,0.0004821
+r54,complex,multi,before advice vs around advice,no router: hybrid,hybrid,0.5,1.0,5,1438,1,0,1.0,0.0006288
+r54,complex,multi,before advice vs around advice,no router: semantic,semantic,1.0,1.0,6,1409,0,0,0,0
+r54,complex,multi,before advice vs around advice,no router: semantic + select,semantic + select,0.5,1.0,4,1123,1,0,0.97,0.0006054
+r54,complex,multi,before advice vs around advice,simple rules,multi,0.5,1.0,4,1183,1,0,1.19,0.0002815
+r54,complex,multi,before advice vs around advice,Jev,multi,0.5,0.333,4,1123,3,1.45,2.46,0.0005035
+r54,complex,multi,before advice vs around advice,LLM router (ours),multi,0.5,0.333,4,1123,2,1.85,3.28,0.0005575
+r55,complex,overview,Give me an overview of logging in Spring Boot,no router: hybrid,hybrid,1.0,0.5,5,1299,1,0,0.94,0.0005652
+r55,complex,overview,Give me an overview of logging in Spring Boot,no router: semantic,semantic,1.0,0.5,6,1560,0,0,0,0
+r55,complex,overview,Give me an overview of logging in Spring Boot,no router: semantic + select,semantic + select,1.0,0.5,6,1827,1,0,1.03,0.0005559
+r55,complex,overview,Give me an overview of logging in Spring Boot,simple rules,overview,1.0,1.0,5,1475,1,0,0.97,0.0005151
+r55,complex,overview,Give me an overview of logging in Spring Boot,Jev,overview,1.0,1.0,5,1475,3,1.48,2.45,0.000698
+r55,complex,overview,Give me an overview of logging in Spring Boot,LLM router (ours),overview,1.0,1.0,7,2123,2,1.09,2.08,0.0006312
+r56,complex,overview,How do profiles work?,no router: hybrid,hybrid,1.0,1.0,5,1277,1,0,1.01,0.0003714
+r56,complex,overview,How do profiles work?,no router: semantic,semantic,0.0,0,6,475,0,0,0,0
+r56,complex,overview,How do profiles work?,no router: semantic + select,semantic + select,1.0,1.0,6,1657,1,0,1.02,0.0003852
+r56,complex,overview,How do profiles work?,simple rules,semantic,0.0,0,6,475,0,0,0,0
+r56,complex,overview,How do profiles work?,Jev,overview,1.0,1.0,7,1459,3,1.47,2.49,0.0003431
+r56,complex,overview,How do profiles work?,LLM router (ours),overview,1.0,1.0,7,1633,2,0.99,1.93,0.0004056
+r57,complex,overview,Explain how errors are handled in Spring MVC,no router: hybrid,hybrid,1.0,1.0,5,1305,1,0,1.39,0.0004986
+r57,complex,overview,Explain how errors are handled in Spring MVC,no router: semantic,semantic,1.0,1.0,6,1477,0,0,0,0
+r57,complex,overview,Explain how errors are handled in Spring MVC,no router: semantic + select,semantic + select,1.0,1.0,6,1469,1,0,1.0,0.0006149
+r57,complex,overview,Explain how errors are handled in Spring MVC,simple rules,overview,1.0,1.0,5,1490,1,0,1.38,0.0005659
+r57,complex,overview,Explain how errors are handled in Spring MVC,Jev,overview,1.0,1.0,5,1490,3,1.42,2.8,0.000611
+r57,complex,overview,Explain how errors are handled in Spring MVC,LLM router (ours),overview,1.0,1.0,7,1975,2,0.98,2.0,0.0006745
+r58,complex,overview,How does caching work in Spring?,no router: hybrid,hybrid,1.0,1.0,4,1085,1,0,0.96,0.000457
+r58,complex,overview,How does caching work in Spring?,no router: semantic,semantic,1.0,1.0,6,1319,0,0,0,0
+r58,complex,overview,How does caching work in Spring?,no router: semantic + select,semantic + select,1.0,1.0,4,1100,1,0,1.31,0.0004731
+r58,complex,overview,How does caching work in Spring?,simple rules,overview,1.0,1.0,5,1170,1,0,0.94,0.0005215
+r58,complex,overview,How does caching work in Spring?,Jev,overview,1.0,1.0,5,1196,3,1.42,2.6,0.0004904
+r58,complex,overview,How does caching work in Spring?,LLM router (ours),overview,1.0,1.0,5,1385,2,1.32,2.49,0.000678
+r59,complex,overview,Explain what Actuator is and what it offers,no router: hybrid,hybrid,1.0,1.0,3,658,1,0,1.24,0.0003208
+r59,complex,overview,Explain what Actuator is and what it offers,no router: semantic,semantic,1.0,1.0,6,620,0,0,0,0
+r59,complex,overview,Explain what Actuator is and what it offers,no router: semantic + select,semantic + select,1.0,1.0,3,658,1,0,0.87,0.0003246
+r59,complex,overview,Explain what Actuator is and what it offers,simple rules,overview,1.0,1.0,3,658,1,0,0.97,0.0005169
+r59,complex,overview,Explain what Actuator is and what it offers,Jev,overview,1.0,1.0,3,525,3,2.35,3.28,0.0003108
+r59,complex,overview,Explain what Actuator is and what it offers,LLM router (ours),overview,1.0,1.0,3,658,2,1.15,2.07,0.0006126
+r60,complex,expand,two of my classes need each other and now the app refuses to start,no router: hybrid,hybrid,0.0,0,1,121,1,0,1.06,0.0004327
+r60,complex,expand,two of my classes need each other and now the app refuses to start,no router: semantic,semantic,0.0,0,6,748,0,0,0,0
+r60,complex,expand,two of my classes need each other and now the app refuses to start,no router: semantic + select,semantic + select,0.0,0,2,172,1,0,0.97,0.0004365
+r60,complex,expand,two of my classes need each other and now the app refuses to start,simple rules,expand,0.0,0,2,172,1,0,1.06,0.0005204
+r60,complex,expand,two of my classes need each other and now the app refuses to start,Jev,expand,1.0,0.5,3,490,3,2.03,2.99,0.0007517
+r60,complex,expand,two of my classes need each other and now the app refuses to start,LLM router (ours),expand,1.0,0.333,4,801,2,1.19,2.3,0.0007573
+r61,complex,expand,users lose their running requests every time I deploy a new version,no router: hybrid,hybrid,0.0,0,0,0,1,0,0.88,0.0002515
+r61,complex,expand,users lose their running requests every time I deploy a new version,no router: semantic,semantic,0.0,0,6,129,0,0,0,0
+r61,complex,expand,users lose their running requests every time I deploy a new version,no router: semantic + select,semantic + select,0.0,0,1,50,1,0,1.23,8.91e-05
+r61,complex,expand,users lose their running requests every time I deploy a new version,simple rules,semantic,0.0,0,6,129,0,0,0,0
+r61,complex,expand,users lose their running requests every time I deploy a new version,Jev,expand,1.0,1.0,7,950,3,1.58,2.64,0.0004488
+r61,complex,expand,users lose their running requests every time I deploy a new version,LLM router (ours),expand,1.0,1.0,4,334,2,1.26,2.17,0.0004949
+r62,complex,expand,visitors see an ugly white error page and I want my own,no router: hybrid,hybrid,1.0,0.5,4,1179,1,0,1.03,0.0005331
+r62,complex,expand,visitors see an ugly white error page and I want my own,no router: semantic,semantic,1.0,0.2,6,1037,0,0,0,0
+r62,complex,expand,visitors see an ugly white error page and I want my own,no router: semantic + select,semantic + select,1.0,0.5,4,991,1,0,0.96,0.0003622
+r62,complex,expand,visitors see an ugly white error page and I want my own,simple rules,expand,1.0,0.5,4,1218,1,0,0.94,0.0006426
+r62,complex,expand,visitors see an ugly white error page and I want my own,Jev,expand,1.0,0.5,4,991,3,1.47,2.5,0.0006024
+r62,complex,expand,visitors see an ugly white error page and I want my own,LLM router (ours),expand,1.0,0.5,3,937,2,2.46,3.46,0.0006892
+r63,complex,expand,the user has to wait until my method has finished sending an email,no router: hybrid,hybrid,0.0,0,0,0,1,0,1.42,0.0004545
+r63,complex,expand,the user has to wait until my method has finished sending an email,no router: semantic,semantic,0.0,0,6,933,0,0,0,0
+r63,complex,expand,the user has to wait until my method has finished sending an email,no router: semantic + select,semantic + select,0.0,0,0,0,1,0,0.95,0.0004041
+r63,complex,expand,the user has to wait until my method has finished sending an email,simple rules,expand,0.0,0,0,0,1,0,0.91,0.0005285
+r63,complex,expand,the user has to wait until my method has finished sending an email,Jev,expand,1.0,1.0,3,771,3,1.48,2.45,0.0006611
+r63,complex,expand,the user has to wait until my method has finished sending an email,LLM router (ours),expand,1.0,1.0,3,643,2,1.34,2.39,0.0006802
+r64,complex,expand,my database password is written in plain text in the settings file,no router: hybrid,hybrid,0.0,0,1,334,1,0,0.99,0.0002068
+r64,complex,expand,my database password is written in plain text in the settings file,no router: semantic,semantic,0.0,0,6,221,0,0,0,0
+r64,complex,expand,my database password is written in plain text in the settings file,no router: semantic + select,semantic + select,0.0,0,0,0,1,0,1.48,0.0001242
+r64,complex,expand,my database password is written in plain text in the settings file,simple rules,expand,0.0,0,1,334,1,0,0.96,0.0002303
+r64,complex,expand,my database password is written in plain text in the settings file,Jev,expand,1.0,1.0,3,780,3,1.58,3.25,0.0003626
+r64,complex,expand,my database password is written in plain text in the settings file,LLM router (ours),expand,1.0,1.0,3,578,2,1.18,2.06,0.0004051
+r65,complex,expand,my tests are slow because every test starts the whole application,no router: hybrid,hybrid,0.0,0,3,940,1,0,1.04,0.0007328
+r65,complex,expand,my tests are slow because every test starts the whole application,no router: semantic,semantic,0.0,0,6,965,0,0,0,0
+r65,complex,expand,my tests are slow because every test starts the whole application,no router: semantic + select,semantic + select,0.0,0,3,900,1,0,1.2,0.0004785
+r65,complex,expand,my tests are slow because every test starts the whole application,simple rules,expand,1.0,0.25,4,1265,1,0,1.01,0.0008081
+r65,complex,expand,my tests are slow because every test starts the whole application,Jev,expand,1.0,0.25,5,1446,3,1.66,2.7,0.0009409
+r65,complex,expand,my tests are slow because every test starts the whole application,LLM router (ours),expand,0.0,0,5,1512,2,1.79,2.86,0.0009975
+r66,complex,semantic,How do I show my own text instead of the Spring logo at the start?,no router: hybrid,hybrid,1.0,1.0,4,749,1,0,0.84,0.0003544
+r66,complex,semantic,How do I show my own text instead of the Spring logo at the start?,no router: semantic,semantic,1.0,0.25,6,790,0,0,0,0
+r66,complex,semantic,How do I show my own text instead of the Spring logo at the start?,no router: semantic + select,semantic + select,1.0,1.0,3,688,1,0,0.92,0.0003177
+r66,complex,semantic,How do I show my own text instead of the Spring logo at the start?,simple rules,expand,1.0,1.0,4,749,1,0,0.93,0.0003979
+r66,complex,semantic,How do I show my own text instead of the Spring logo at the start?,Jev,expand,1.0,1.0,4,749,3,1.44,2.35,0.0004223
+r66,complex,semantic,How do I show my own text instead of the Spring logo at the start?,LLM router (ours),hybrid,1.0,1.0,4,749,2,1.08,1.92,0.0004654

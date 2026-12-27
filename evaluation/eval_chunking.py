@@ -88,8 +88,8 @@ def build(name, sections, properties):
 
 
 def vectors(chunks, saved):
-    """All of them are made on this computer. The ones in data/ come from another one, and the small model gives
-    slightly different numbers there (similarity 0.96 to 0.98), so it would not be a fair comparison."""
+    """All of them are made again here. The small model gives slightly different numbers for the same text when it is computed
+    together with other texts (similarity about 0.98), so the saved ones in data/ would not be a fair comparison."""
     new = [c["text"] for c in chunks if c["text"] not in saved]
     if new:
         saved.update(zip(new, embed_documents(new, MODEL, CACHE)))
