@@ -137,7 +137,7 @@ on the free plan Google may use them to improve its products.
 | `src/router.py` | the router: one rule, then Jev (with the OpenCode Go plan) or one LLM call |
 | `src/retrieval.py` | the search methods and the six strategies |
 | `src/pipeline.py` | the complete system, built with LangGraph |
-| `app.py`, `src/route_view.py` | the page, and its map: which path a question took, why, and what happened at every step |
+| `app.py`, `src/route_view.py` | the chat, and the diagram next to it: the way of every question, and what went in and out of each box |
 | `src/gemini.py` | all the calls to Gemini, with waiting and cost |
 | `src/load_docs.py`, `load_framework.py`, `get_properties.py`, `chunking.py` | download the documentation and cut it into chunks |
 | `src/embedder.py` | embeddings: a small free model on the processor, or a bigger one with the OpenCode Go plan |

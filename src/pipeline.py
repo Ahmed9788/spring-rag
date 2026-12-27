@@ -95,9 +95,9 @@ def detail(name, state, new):
     if name == "select":
         return {"before": state["found"], "kept": new["found"], "enough": "status" not in new}
     if name == "generate":
-        return {"passages": state["found"], "wrote": "status" not in new}
+        return {"passages": state["found"], "wrote": "status" not in new, "draft": new["raw_answer"]}
     if name == "verify":
-        return {"skipped": True} if state["status"] else {"skipped": False, "checked": len(split_statements(state["answer"])),
+        return {"skipped": True} if state["status"] else {"skipped": False, "sentences": split_statements(state["answer"]),
                                                            "removed": new["removed"], "supported": new["status"] == "answered"}
     if name == "correct":
         return {"searches": new["searches"], "found": new["found"]}
