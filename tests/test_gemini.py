@@ -1,4 +1,4 @@
-"""Tests of the calls to Gemini with a small fake server."""
+"""Tests of the calls to the LLM with a small fake server."""
 import io
 import json
 import sys
@@ -19,6 +19,13 @@ def good(text='{"n": 5}'):
     return 200, {"candidates": [{"content": {"parts": [{"text": text}]}}], "usageMetadata": {"promptTokenCount": 1000, "candidatesTokenCount": 100}}
 
 
+@pytest.fixture(autouse=True)
+def use_gemini(monkeypatch):
+    """The keys in the .env of this computer must not change the tests."""
+    monkeypatch.setattr(gemini, "PROVIDER", "gemini")
+    monkeypatch.setattr(gemini, "LLM", "gemini-3.1-flash-lite")
+
+
 @pytest.fixture
 def google(monkeypatch, tmp_path):
     replies, seen = [], []
@@ -26,7 +33,7 @@ def google(monkeypatch, tmp_path):
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            seen.append((self.path, body, self.headers["x-goog-api-key"]))
+            seen.append((self.path, body, self.headers["x-goog-api-key"] or self.headers["Authorization"]))
             code, reply = replies.pop(0)
             self.send_response(code)
             self.end_headers()
@@ -108,3 +115,33 @@ def test_saved_answers_are_not_paid_twice(google, monkeypatch, tmp_path):
     google[0].append(good())
     assert gemini.ask("s", "u", SCHEMA) == gemini.ask("s", "u", SCHEMA)
     assert len(google[1]) == 1
+
+
+@pytest.fixture
+def opencode(google, monkeypatch):
+    monkeypatch.setattr(gemini, "PROVIDER", "opencode")
+    monkeypatch.setattr(gemini, "LLM", "deepseek-v4.1-flash")
+    monkeypatch.setattr(gemini, "OPENCODE_URL", gemini.URL)
+    monkeypatch.setenv("OPENCODE_API_KEY", "oc")
+    return google
+
+
+def deepseek(text):
+    return 200, {"choices": [{"message": {"content": text}}], "usage": {"prompt_tokens": 1000, "completion_tokens": 100}}
+
+
+def test_opencode_answer_cost_and_retry(opencode):
+    opencode[0].extend([deepseek('{"n": '), deepseek('{"n": 5}')])
+    before = gemini.usage["dollars"]
+    assert gemini.ask("s", "u", SCHEMA, 100) == {"n": 5}
+    assert gemini.usage["dollars"] - before == pytest.approx((2000 * 0.12 + 200 * 0.48) / 1e6)
+    (_, first, key), (_, second, _) = opencode[1]
+    assert key == "Bearer oc" and first["response_format"]["json_schema"]["schema"] == SCHEMA
+    assert [first["max_tokens"], second["max_tokens"]] == [100, 200]
+
+
+def test_opencode_free_limit_stops_at_once(opencode):
+    opencode[0].append((429, {"error": {"type": "FreeUsageLimitError"}}))
+    with pytest.raises(UserError, match="free OpenCode limit"):
+        gemini.ask("s", "u", SCHEMA)
+    assert len(opencode[1]) == 1
