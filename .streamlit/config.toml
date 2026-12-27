@@ -1,2 +1,19 @@
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#0b63b5"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5fa"
+textColor = "#16243a"
+borderColor = "#c3cddb"
+baseRadius = "6px"
+font = "Overpass:https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap"
+headingFont = "Overpass:https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap"
+codeFont = "Overpass Mono:https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;600&display=swap"
+headingFontSizes = ["2.1rem", "1.6rem", "1.35rem"]
+headingFontWeights = [800, 700, 700]

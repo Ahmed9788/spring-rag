@@ -192,3 +192,14 @@ def test_unusable_search_words_do_not_stop_the_answer(bot, monkeypatch):
     bot.fake.update(strategy="hybrid", useful=[], enough=False)
     r = bot.ask("What is the maximum number of beans in one ApplicationContext?")
     assert r["status"] == "no_evidence" and r["corrected"]
+
+
+def test_the_page_gets_the_details_of_every_step(bot):
+    bot.fake.update(strategy="hybrid", useful=[2, 1])
+    seen = []
+    r = bot.ask("how do I change the port", watch=lambda state: seen.append(state["trace"][-1]["name"]))
+    assert seen == steps(r) == [t["name"] for t in r["trace"]] == ["guard", "route", "retrieve", "select", "generate", "verify", "remember"]
+    select = r["trace"][3]
+    assert sum(t["calls"] for t in r["trace"]) == r["calls"]
+    assert select["kept"] == [select["before"][1], select["before"][0]] and select["enough"]
+    assert bot.ask("server.port")["trace"][1]["by"] == "rule"           # a new question starts a new trace

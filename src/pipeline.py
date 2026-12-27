@@ -63,6 +63,9 @@ class State(TypedDict, total=False):
     sources: list
     status: str             # answered, chat, no_evidence, off_topic, blocked
     steps: list             # [name, seconds]
+    by: str                 # who chose the strategy: rule, jev or llm
+    sure: dict              # {strategy: probability}, only from Jev
+    trace: list             # for the page: one dict for each step, with what it did (see detail)
 
 
 def split_statements(answer):
@@ -79,6 +82,26 @@ def split_statements(answer):
 
 def numbered(texts):
     return "\n\n".join(f"[{n}] {t}" for n, t in enumerate(texts, 1))
+
+
+def detail(name, state, new):
+    """What a step did, in data. The page makes text from it."""
+    if name == "guard":
+        return {"length": len(state["question"].strip()), "blocked": bool(new["status"])}
+    if name == "route":
+        return {k: new[k] for k in ("strategy", "searches", "reason", "by", "sure", "query")} | {"asked": state["query"]}
+    if name == "retrieve":
+        return {"found": new["found"]}
+    if name == "select":
+        return {"before": state["found"], "kept": new["found"], "enough": "status" not in new}
+    if name == "generate":
+        return {"passages": state["found"], "wrote": "status" not in new}
+    if name == "verify":
+        return {"skipped": True} if state["status"] else {"skipped": False, "checked": len(split_statements(state["answer"])),
+                                                           "removed": new["removed"], "supported": new["status"] == "answered"}
+    if name == "correct":
+        return {"searches": new["searches"], "found": new["found"]}
+    return {}
 
 
 class Pipeline:
@@ -105,10 +128,14 @@ class Pipeline:
     @staticmethod
     def timed(name, function):
         def run(state):
-            t = time.perf_counter()
+            t, calls = time.perf_counter(), gemini.log.get()
+            calls = [] if calls is None else calls
+            done = len(calls)
             new = function(state) or {}
-            before = [] if name == "guard" else state["steps"]
-            new["steps"] = before + [[name, round(time.perf_counter() - t, 2)]]
+            seconds, first = round(time.perf_counter() - t, 2), name == "guard"
+            new["steps"] = ([] if first else state["steps"]) + [[name, seconds]]
+            new["trace"] = ([] if first else state["trace"]) + [{"name": name, "seconds": seconds, "calls": len(calls) - done,
+                                                                "dollars": sum(d for _, d in calls[done:]), **detail(name, state, new)}]
             return new
         return run
 
@@ -119,7 +146,7 @@ class Pipeline:
     def guard(self, state):
         q = state["question"].strip()
         clean = {"query": q, "strategy": "", "reason": "", "searches": [], "found": [], "corrected": False, "answer": "",
-                 "raw_answer": "", "removed": [], "sources": [], "status": ""}
+                 "raw_answer": "", "removed": [], "sources": [], "status": "", "by": "", "sure": {}}
         if INJECTION.search(q):
             clean.update(status="blocked", answer=BLOCKED)
         elif len(q) > MAX_QUESTION or not q:
@@ -128,7 +155,8 @@ class Pipeline:
 
     def route(self, state):
         r = router.route(state["query"], state.get("history", [])[-KEEP_TURNS:], self.search_engine.properties)
-        new = {"query": r["question"], "strategy": r["strategy"], "searches": r["searches"], "reason": r["reason"]}
+        new = {"query": r["question"], "strategy": r["strategy"], "searches": r["searches"], "reason": r["reason"],
+               "by": r["by"], "sure": r["sure"]}
         if r["strategy"] == "off_topic":
             new.update(status="off_topic", answer=OFF_TOPIC)
         return new
@@ -228,12 +256,17 @@ class Pipeline:
             return {}
         return {"history": (state.get("history", []) + [[state["query"], state["answer"]]])[-KEEP_TURNS:]}
 
-    def ask(self, question, chat="default"):
-        """chat = the name of the conversation; each one has its own memory."""
+    def ask(self, question, chat="default", watch=None):
+        """chat = the name of the conversation; each one has its own memory.
+        watch(state) is called after every step, so the page can show the progress."""
         gemini.SESSION = str(chat)          # OpenCode Go asks for one session id for each conversation
         mine = []
         gemini.log.set(mine)
-        r = self.graph.invoke({"question": question}, {"configurable": {"thread_id": chat}})
+        states = self.graph.stream({"question": question}, {"configurable": {"thread_id": chat}}, stream_mode="values")
+        next(states)                        # the state before the first step, with the values of the last question
+        for r in states:
+            if watch:
+                watch(r)
         return {**r, "calls": len(mine), "dollars": round(sum(d for _, d in mine), 6),
                 "model_seconds": round(sum(s for s, _ in mine), 2)}
 

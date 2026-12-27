@@ -112,7 +112,8 @@ def conversation(history):
 def route(question, history, properties):
     name = rule(question, properties)
     if name:
-        return {"question": question, "strategy": "lookup", "searches": [name], "reason": "exact property name (rule, no LLM)"}
+        return {"question": question, "strategy": "lookup", "searches": [name], "reason": "exact property name (rule, no LLM)",
+                "by": "rule", "sure": {}}
     if ROUTER == "jev":
         try:
             return route_jev(question, history, properties)
@@ -127,7 +128,8 @@ def route_jev(question, history, properties):
         question = r["clear_question"].strip()[:500] or question
         name = rule(question, properties)
         if name:
-            return {"question": question, "strategy": "lookup", "searches": [name], "reason": "exact property name (rule)"}
+            return {"question": question, "strategy": "lookup", "searches": [name], "reason": "exact property name (rule)",
+                    "by": "rule", "sure": {}}
     r = gemini.choose(question, JEV_TASK + CONTEXT + JEV_EXAMPLES, STRATEGIES)
     strategy, sure = r["choice"], r["probabilities"]
     if strategy == "off_topic" and sure["off_topic"] < OFF_TOPIC_FROM:
@@ -135,7 +137,8 @@ def route_jev(question, history, properties):
     searches = exact_name(question) if strategy == "lookup" else []
     if strategy in ("multi", "overview", "expand"):
         searches = write_searches(strategy, question)
-    return {"question": question, "strategy": strategy, "searches": searches, "reason": f"chosen by Jev, {sure.get(strategy, 0):.0%} sure"}
+    return {"question": question, "strategy": strategy, "searches": searches, "reason": f"chosen by Jev, {sure.get(strategy, 0):.0%} sure",
+            "by": "jev", "sure": sure}
 
 
 def route_llm(question, history):
@@ -145,4 +148,5 @@ def route_llm(question, history):
         r["strategy"] = "hybrid"
     r["question"] = r["question"].strip()[:500] or question
     r["searches"] = [s.strip()[:300] for s in r["searches"] if s.strip()][:4]
+    r.update(by="llm", sure={})
     return r
