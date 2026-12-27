@@ -1,8 +1,11 @@
-"""Text -> numbers (embeddings), with a small free model that runs on the processor of this computer.
-No Ollama, no GPU and no daily limit. The model is downloaded once (about 130 MB) to data/models."""
+"""Text -> numbers (embeddings). EMBEDDER in config.py chooses the model:
+a small free one on the processor of this computer (downloaded once, about 130 MB, to data/models),
+or a bigger one on a server, with the OpenCode Go plan."""
 import hashlib
+import json
 import os
 import time
+from urllib.request import Request
 
 import numpy as np
 
@@ -12,11 +15,34 @@ from config import DATA, EMBEDDER, UserError
 PREFIX = {"nomic-ai/nomic-embed-text-v1.5-Q": ("search_document: ", "search_query: "),
           "BAAI/bge-small-en-v1.5": ("", "Represent this sentence for searching relevant passages: "),
           "snowflake/snowflake-arctic-embed-s": ("", "Represent this sentence for searching relevant passages: ")}
+# On a server, paid by the OpenCode Go plan
+REMOTE = {"qwen3-embedding-8b": ("", "Instruct: Given a question, retrieve documentation passages that answer it\nQuery:"),
+          "text-embedding-3-small": ("", ""),
+          "gemini-embedding-2": ("title: none | text: ", "task: question answering | query: ")}
+PREFIX.update(REMOTE)
+KEEP = {"qwen3-embedding-8b": 1024}      # only the first numbers of each vector: as good as all 4096, and a file of 27 MB, not 108
 _models = {}
-_vectors = {}           # model -> {name of the text: vector}
+_asked = {}             # (model, question) -> vector
+_vectors = {}           # (model, folder) -> {name of the text: vector}
+
+
+class RemoteModel:
+    def __init__(self, name):
+        self.name = name
+
+    def embed(self, texts, batch_size):
+        import gemini
+        for i in range(0, len(texts), 50):
+            body = json.dumps({"model": self.name, "input": texts[i:i + 50]}).encode()
+            r = gemini.send(Request("https://opencode.ai/inference/go/openai/v1/embeddings", body,
+                                    {"Content-Type": "application/json", "User-Agent": "rag-client/1.0",
+                                     "Authorization": f"Bearer {os.environ.get('OPENCODE_API_KEY', '')}"}), "OpenCode")
+            yield from (d["embedding"] for d in sorted(r["data"], key=lambda d: d["index"]))
 
 
 def load_model(name):
+    if name in REMOTE:
+        return RemoteModel(name)
     if name not in _models:
         os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
         try:
@@ -29,21 +55,33 @@ def load_model(name):
 
 
 def embed(texts, model=EMBEDDER):
-    v = np.array(list(load_model(model).embed(texts, batch_size=16)), dtype=np.float32)
+    v = np.array(list(load_model(model).embed(texts, batch_size=16)), dtype=np.float32)[:, :KEEP.get(model)]
     return v / np.linalg.norm(v, axis=1, keepdims=True)
 
 
 def embed_question(text, model=EMBEDDER):
-    return embed([PREFIX[model][1] + text], model)[0]
+    if (model, text) not in _asked:
+        prepare_questions([text], model)
+    return _asked[model, text]
 
 
-def embed_documents(texts, model=EMBEDDER):
-    """Every 100 vectors are saved in data/, so a stopped run continues where it was."""
+def prepare_questions(texts, model=EMBEDDER):
+    """All the searches of one question in one call. One by one, a server needs about a second for each."""
+    if len(_asked) > 1000:
+        _asked.clear()
+    new = [t for t in dict.fromkeys(texts) if (model, t) not in _asked]
+    if new:
+        _asked.update(zip([(model, t) for t in new], embed([PREFIX[model][1] + t for t in new], model)))
+
+
+def embed_documents(texts, model=EMBEDDER, folder=None):
+    """Every 100 vectors are saved in the folder (data/), so a stopped run continues where it was."""
     texts = [PREFIX[model][0] + t for t in texts]
     names = [hashlib.sha256(t.encode()).hexdigest() for t in texts]
-    short = model.split("/")[-1]
-    file_names, file_vectors = DATA / f"vectors_{short}.txt", DATA / f"vectors_{short}.f32"
-    have = _vectors.setdefault(model, {})
+    short, folder = model.split("/")[-1], folder or DATA
+    file_names, file_vectors = folder / f"vectors_{short}.txt", folder / f"vectors_{short}.f32"
+    folder.mkdir(parents=True, exist_ok=True)
+    have = _vectors.setdefault((model, folder), {})
     if not have and file_names.exists() and file_vectors.exists() and file_vectors.stat().st_size:
         old = file_names.read_text().split()
         size = embed(["test"], model).shape[1]

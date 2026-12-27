@@ -5,7 +5,7 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 
 from config import EMBEDDER
-from embedder import embed_documents, embed_question
+from embedder import embed_documents, embed_question, prepare_questions
 
 STOP = set("a an the of to in for on and or is are be by with as it this that from at if not no can will do does "
            "how what when which why i my me you your should".split())
@@ -35,13 +35,14 @@ def fuse(lists, k):
 
 
 class Search:
-    def __init__(self, chunks, model=EMBEDDER):
+    def __init__(self, chunks, model=EMBEDDER, vectors=None):
         self.chunks, self.model = chunks, model
         self.bm25 = BM25Okapi([tokenize(c["text"]) for c in chunks])
         self.properties = {c["section_id"][len("property."):].lower(): i for i, c in enumerate(chunks)
                            if c["section_id"].startswith("property.")}
         self.page = [c["chunk_id"].split("#")[0] for c in chunks]
-        self.vectors = embed_documents([c["text"] for c in chunks], model)      # the text starts with the title
+        # the text starts with the title
+        self.vectors = embed_documents([c["text"] for c in chunks], model) if vectors is None else vectors
 
     # ---------- the search methods ----------
     def keyword(self, text, k=10):
@@ -57,6 +58,7 @@ class Search:
 
     # ---------- the strategies ----------
     def run(self, strategy, question, searches):
+        prepare_questions([question] + searches, self.model)
         return getattr(self, "run_" + strategy)(question, searches or [question])
 
     def run_lookup(self, question, searches):

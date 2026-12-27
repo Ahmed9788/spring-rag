@@ -1,0 +1,76 @@
+﻿method,search,set,questions,text chunks,median tokens,MRR,in the first 5,coverage
+section 350,keyword,dev,41,3772,201,0.601,0.707,0.719
+section 350,keyword,test,79,3772,201,0.676,0.747,0.752
+section 350,keyword,framework,33,3772,201,0.635,0.818,0.5
+section 350,keyword,new,30,3772,201,0.549,0.7,0.795
+section 350,keyword,all except dev,142,3772,201,0.64,0.754,0.755
+section 350,semantic,dev,41,3772,201,0.696,0.854,0.964
+section 350,semantic,test,79,3772,201,0.805,0.899,0.955
+section 350,semantic,framework,33,3772,201,0.864,0.939,0.5
+section 350,semantic,new,30,3772,201,0.712,0.8,0.881
+section 350,semantic,all except dev,142,3772,201,0.799,0.887,0.919
+section 350,hybrid,dev,41,3772,201,0.68,0.854,0.913
+section 350,hybrid,test,79,3772,201,0.757,0.873,0.926
+section 350,hybrid,framework,33,3772,201,0.807,0.879,0.75
+section 350,hybrid,new,30,3772,201,0.672,0.767,0.828
+section 350,hybrid,all except dev,142,3772,201,0.751,0.852,0.894
+section 200,keyword,dev,41,5495,155,0.57,0.707,0.713
+section 200,keyword,test,79,5495,155,0.669,0.747,0.739
+section 200,keyword,framework,33,5495,155,0.662,0.818,0.271
+section 200,keyword,new,30,5495,155,0.531,0.7,0.771
+section 200,keyword,all except dev,142,5495,155,0.638,0.754,0.731
+section 200,semantic,dev,41,5495,155,0.752,0.878,0.925
+section 200,semantic,test,79,5495,155,0.82,0.949,0.941
+section 200,semantic,framework,33,5495,155,0.842,0.939,0.659
+section 200,semantic,new,30,5495,155,0.725,0.867,0.865
+section 200,semantic,all except dev,142,5495,155,0.805,0.93,0.911
+section 200,hybrid,dev,41,5495,155,0.731,0.878,0.892
+section 200,hybrid,test,79,5495,155,0.767,0.873,0.915
+section 200,hybrid,framework,33,5495,155,0.825,0.909,0.659
+section 200,hybrid,new,30,5495,155,0.676,0.8,0.822
+section 200,hybrid,all except dev,142,5495,155,0.761,0.866,0.881
+section 500,keyword,dev,41,3218,202,0.586,0.707,0.732
+section 500,keyword,test,79,3218,202,0.679,0.747,0.798
+section 500,keyword,framework,33,3218,202,0.664,0.848,0.5
+section 500,keyword,new,30,3218,202,0.551,0.733,0.8
+section 500,keyword,all except dev,142,3218,202,0.648,0.768,0.788
+section 500,semantic,dev,41,3218,202,0.67,0.829,1.0
+section 500,semantic,test,79,3218,202,0.819,0.899,0.984
+section 500,semantic,framework,33,3218,202,0.894,0.939,0.5
+section 500,semantic,new,30,3218,202,0.72,0.8,0.9
+section 500,semantic,all except dev,142,3218,202,0.815,0.887,0.945
+section 500,hybrid,dev,41,3218,202,0.677,0.878,0.939
+section 500,hybrid,test,79,3218,202,0.747,0.848,0.959
+section 500,hybrid,framework,33,3218,202,0.838,0.879,0.5
+section 500,hybrid,new,30,3218,202,0.676,0.767,0.833
+section 500,hybrid,all except dev,142,3218,202,0.753,0.838,0.909
+fixed 350,keyword,dev,41,2466,350,0.625,0.732,0.716
+fixed 350,keyword,test,79,2466,350,0.642,0.734,0.736
+fixed 350,keyword,framework,33,2466,350,0.694,0.848,0.399
+fixed 350,keyword,new,30,2466,350,0.421,0.6,0.652
+fixed 350,keyword,all except dev,142,2466,350,0.608,0.732,0.702
+fixed 350,semantic,dev,41,2466,350,0.561,0.78,0.883
+fixed 350,semantic,test,79,2466,350,0.671,0.797,0.841
+fixed 350,semantic,framework,33,2466,350,0.855,0.939,0.5
+fixed 350,semantic,new,30,2466,350,0.505,0.667,0.804
+fixed 350,semantic,all except dev,142,2466,350,0.679,0.803,0.819
+fixed 350,hybrid,dev,41,2466,350,0.69,0.878,0.91
+fixed 350,hybrid,test,79,2466,350,0.732,0.823,0.853
+fixed 350,hybrid,framework,33,2466,350,0.825,0.879,0.5
+fixed 350,hybrid,new,30,2466,350,0.496,0.7,0.762
+fixed 350,hybrid,all except dev,142,2466,350,0.704,0.81,0.816
+overlap 350,keyword,dev,41,2733,350,0.565,0.707,0.724
+overlap 350,keyword,test,79,2733,350,0.657,0.785,0.754
+overlap 350,keyword,framework,33,2733,350,0.717,0.848,0.432
+overlap 350,keyword,new,30,2733,350,0.476,0.6,0.639
+overlap 350,keyword,all except dev,142,2733,350,0.633,0.761,0.712
+overlap 350,semantic,dev,41,2733,350,0.636,0.829,0.846
+overlap 350,semantic,test,79,2733,350,0.684,0.823,0.859
+overlap 350,semantic,framework,33,2733,350,0.897,0.939,0.5
+overlap 350,semantic,new,30,2733,350,0.51,0.7,0.803
+overlap 350,semantic,all except dev,142,2733,350,0.697,0.824,0.832
+overlap 350,hybrid,dev,41,2733,350,0.649,0.78,0.812
+overlap 350,hybrid,test,79,2733,350,0.72,0.835,0.891
+overlap 350,hybrid,framework,33,2733,350,0.853,0.879,0.682
+overlap 350,hybrid,new,30,2733,350,0.512,0.7,0.721
+overlap 350,hybrid,all except dev,142,2733,350,0.707,0.817,0.838

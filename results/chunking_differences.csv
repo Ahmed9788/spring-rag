@@ -1,0 +1,17 @@
+﻿compared with,search,measure,difference,95% low,95% high,clear
+section 200,semantic,MRR,0.002,-0.031,0.035,False
+section 200,semantic,coverage,0.032,-0.004,0.071,False
+section 200,hybrid,MRR,-0.006,-0.028,0.016,False
+section 200,hybrid,coverage,0.014,-0.021,0.047,False
+section 500,semantic,MRR,0.003,-0.01,0.016,False
+section 500,semantic,coverage,-0.005,-0.037,0.025,False
+section 500,hybrid,MRR,-0.015,-0.034,0.002,False
+section 500,hybrid,coverage,-0.017,-0.045,0.006,False
+fixed 350,semantic,MRR,0.138,0.074,0.202,True
+fixed 350,semantic,coverage,0.161,0.088,0.235,True
+fixed 350,hybrid,MRR,0.075,0.022,0.131,True
+fixed 350,hybrid,coverage,0.106,0.049,0.165,True
+overlap 350,semantic,MRR,0.13,0.072,0.188,True
+overlap 350,semantic,coverage,0.108,0.048,0.171,True
+overlap 350,hybrid,MRR,0.045,-0.004,0.095,False
+overlap 350,hybrid,coverage,0.074,0.012,0.136,True

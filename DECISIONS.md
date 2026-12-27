@@ -1,6 +1,6 @@
 # Decisions and reasons
 
-Version 4, on Gemini. Status: **final** = proven or no real alternative. **to test** = first choice, still needs numbers.
+Version 5, on DeepSeek (or Gemini). Status: **final** = proven or no real alternative. **to test** = first choice, still needs numbers.
 The local version with its measurements is in [docs/decisions_version1.md](docs/decisions_version1.md).
 
 ## Data
@@ -16,15 +16,15 @@ The local version with its measurements is in [docs/decisions_version1.md](docs/
 | 7 | Never cut a code example, unless it is bigger than the limit | Half an example is useless to the reader and to the LLM | - | final |
 | 8 | Add the Spring Framework 7.1.1 reference docs (1578 sections) | A real user asked basic questions about @Service, @Bean and the bean lifecycle. The Spring Boot docs expect the reader to know them, so the system refused or gave a misleading answer | 4 of 4 such questions failed. Our test questions came only from the Boot docs, so they never showed this | to test |
 | 9 | Keep only Java examples from the Framework docs | Each example is there twice, in Java and in Kotlin | - | final |
-| 10 | 350 tokens per chunk | Best average on the dev questions of version 1 | MRR 200 = 0.645, 350 = 0.661, 500 = 0.651, measured with the old embeddings and only Spring Boot. Not measured again | to test |
+| 10 | 350 tokens per chunk, cut by section | Clearly better than cutting at a fixed size; 200 and 500 show no clear difference | 183 questions, 5 methods, 3 embedding models. Hybrid MRR on 142 of them, with qwen3: ours 0.751, fixed 0.704, overlap 0.707, see `results/chunking_findings.md` | final |
 
 ## Models
 
 | # | Decision | Reason | Evidence | Status |
 |---|---|---|---|---|
-| 11 | Gemini API for routing, answers and checks; no Ollama and no GPU | Decision of the team. No 8 GB GPU and no 6 GB of downloads. Only the small embedding model (130 MB) is local | It needs internet, and the questions are sent to Google | final |
+| 11 | DeepSeek V4.1 Flash through the OpenCode Go plan for the site; Gemini stays as an option (`LLM_PROVIDER` in `.env`) | Decision of the team. Cheaper than Gemini ($0.15 / $0.60 for 1 million tokens) and there is already a plan | Works on 10 check questions; quality is not graded yet. Go is meant for coding agents, so the site stays private | to test |
 | 12 | `gemini-3.1-flash-lite` | The cheapest model that a new key can use: $0.25 / $1.50 for 1 million tokens (input / output) | `gemini-2.5-flash-lite` costs $0.10 / $0.40, but only projects that already used it have access. `gemini-3.1-flash-lite` can be shut down from May 7, 2027; `GEMINI_MODEL` in `.env` changes the model | final |
-| 13 | Embeddings with `nomic-embed-text-v1.5` (small version) on the laptop's processor, through the package fastembed | `gemini-embedding-2` was tried first: on the free plan it made about 100 pieces a minute, and people report 1000 a day, so 6554 pieces would need about a week. A local model is free and has no limit | The full version of the same model gave MRR 0.771 on 79 test questions in version 1. `evaluation/eval_embeddings.py` compares it with bge-small and arctic-embed-s on the larger collection | to test |
+| 13 | Embeddings with `qwen3-embedding-8b` through the Go plan (1024 of its 4096 numbers); `nomic-embed-text-v1.5` on the computer if there is no plan | The bigger model finds the right chunk more often, and found the RestClient timeout settings that nomic missed | 142 questions, semantic MRR: nomic 0.668, text-embedding-3-small 0.768, qwen3 0.799. It costs about 0.9 s for each question | final |
 | 14 | Every LLM answer is JSON with a schema | The first version searched for "NOT FOUND" in free text and showed a refusal as an answer | Tests in `tests/test_pipeline.py` | final |
 | 15 | Every vector is saved at once; the evaluation saves every answer | The free plan has daily limits, so a run must continue where it stopped | Tested with a fake server that stops after 200 calls | final |
 

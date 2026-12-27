@@ -1,0 +1,13 @@
+﻿model,search,set,questions,MRR,coverage
+nomic (local),semantic,dev,41,0.588,0.708
+nomic (local),semantic,all except dev,142,0.668,0.814
+text-embedding-3-small,semantic,dev,41,0.667,0.901
+text-embedding-3-small,semantic,all except dev,142,0.768,0.917
+qwen3-embedding-8b,semantic,dev,41,0.696,0.964
+qwen3-embedding-8b,semantic,all except dev,142,0.799,0.919
+nomic (local),hybrid,dev,41,0.632,0.73
+nomic (local),hybrid,all except dev,142,0.698,0.82
+text-embedding-3-small,hybrid,dev,41,0.637,0.835
+text-embedding-3-small,hybrid,all except dev,142,0.733,0.853
+qwen3-embedding-8b,hybrid,dev,41,0.68,0.913
+qwen3-embedding-8b,hybrid,all except dev,142,0.751,0.894

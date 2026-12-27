@@ -122,6 +122,7 @@ def opencode(google, monkeypatch):
     monkeypatch.setattr(gemini, "PROVIDER", "opencode")
     monkeypatch.setattr(gemini, "LLM", "deepseek-v4.1-flash")
     monkeypatch.setattr(gemini, "OPENCODE_URL", gemini.URL)
+    monkeypatch.setitem(gemini.PRICES, "deepseek-v4.1-flash", (0.12, 0.48))
     monkeypatch.setenv("OPENCODE_API_KEY", "oc")
     return google
 

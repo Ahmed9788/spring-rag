@@ -113,7 +113,7 @@ All the commands need the environment: `.venv\Scripts\activate` on Windows, `sou
 | Use another Gemini model | `GEMINI_MODEL=` in `.env` |
 | Change the strategies or the router | `src/router.py` (when) and `src/retrieval.py` (how) |
 | Use a newer Spring version | change the versions in `src/config.py`, delete `data/sections.jsonl` and `data/properties.jsonl`, run `python src/build_data.py` and then `python src/pipeline.py`. Only new text gets new embeddings |
-| Measure everything again | `run_evaluation.bat`, or the three files in `evaluation/`: `eval_embeddings.py`, `eval_router.py`, `eval_final.py`. This uses many Gemini calls; if the free limit ends, run it again the next day and it continues |
+| Measure everything again | `run_evaluation.bat`, or the files in `evaluation/`: `eval_chunking.py`, `eval_models.py`, `eval_embeddings.py`, `eval_router.py`, `eval_final.py`. This uses many Gemini calls; if the free limit ends, run it again the next day and it continues |
 | Save the conversations in `chat_log.jsonl` | `SAVE_CHATS=1` in `.env` |
 
 The key is only in `.env` (or in Secrets), and Git ignores it. Never write it in the code. Questions are sent to Google;
@@ -128,7 +128,7 @@ on the free plan Google may use them to improve its products.
 | `src/pipeline.py` | the complete system, built with LangGraph |
 | `src/gemini.py` | all the calls to Gemini, with waiting and cost |
 | `src/load_docs.py`, `load_framework.py`, `get_properties.py`, `chunking.py` | download the documentation and cut it into chunks |
-| `src/embedder.py` | embeddings with a small free model on the processor |
+| `src/embedder.py` | embeddings: a small free model on the processor, or a bigger one with the OpenCode Go plan |
 | `app.py` | the Streamlit page |
 | `evaluation/`, `results/` | the measurements; `run_evaluation.bat` repeats them |
 | `questions/` | the test questions |

@@ -31,6 +31,7 @@ def difference(a, b, name):
     means = d[np.random.default_rng(0).integers(0, len(d), (10000, len(d)))].mean(1)
     low, high = np.percentile(means, [2.5, 97.5])
     say(f"{name}: {d.mean():+.3f}  (95% interval {low:+.3f} to {high:+.3f})")
+    return d.mean(), low, high
 
 
 def run(main, report):
@@ -54,3 +55,15 @@ def save(name, rows):
     with open(ROOT / "results" / name, "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    save_csv(name.replace(".jsonl", ".csv"), rows)
+
+
+def save_csv(name, rows):
+    """One line per row. {"adaptive": {"calls": 4}} becomes the column "adaptive calls"."""
+    flat = [{(f"{k} {k2}" if isinstance(v, dict) else k): v2 for k, v in r.items()
+             for k2, v2 in (v.items() if isinstance(v, dict) else [("", v)])} for r in rows]
+    (ROOT / "results").mkdir(exist_ok=True)
+    with open(ROOT / "results" / name, "w", encoding="utf-8-sig", newline="") as f:       # utf-8-sig: Excel shows it correctly
+        w = csv.DictWriter(f, list(dict.fromkeys(k for r in flat for k in r)))
+        w.writeheader()
+        w.writerows(flat)

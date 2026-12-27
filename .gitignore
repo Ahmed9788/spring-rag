@@ -7,6 +7,7 @@ __pycache__/
 .pytest_cache/
 data/raw/
 data/models/
+data/eval_cache/
 data/chunks.jsonl
 data/gemini_cache.jsonl
 chat_log.jsonl

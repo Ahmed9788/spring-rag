@@ -35,12 +35,14 @@ if PROVIDER == "opencode":
     LLM = os.environ.get("OPENCODE_MODEL", "deepseek-v4.1-flash-free")
 else:
     LLM = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")    # the cheapest one that a new key can use
-EMBEDDER = os.environ.get("EMBEDDER", "nomic-ai/nomic-embed-text-v1.5-Q")    # runs on this computer, free
+LOCAL_EMBEDDER = "nomic-ai/nomic-embed-text-v1.5-Q"     # runs on this computer, free
 # US dollars for 1 million tokens (input, output), December 2026
 PRICES = {"gemini-2.5-flash-lite": (0.10, 0.40), "gemini-3.1-flash-lite": (0.25, 1.50),
           "gemini-3.5-flash-lite": (0.30, 2.50),
           "deepseek-v4.1-flash": (0.12, 0.48), "deepseek-v4.1-flash-free": (0, 0)}
-# OPENCODE_GO=1 uses the Go subscription and not the balance. Go is meant for coding agents: only for small checks
+# OPENCODE_GO=1 uses the Go subscription and not the balance. Go is meant for coding agents: keep the app private
 OPENCODE_GO = os.environ.get("OPENCODE_GO") == "1"
 if OPENCODE_GO:
     PRICES["deepseek-v4.1-flash"] = (0.15, 0.60)
+# The bigger model finds the right chunk more often (results/chunking_findings.md), but it needs the Go plan
+EMBEDDER = os.environ.get("EMBEDDER", "qwen3-embedding-8b" if OPENCODE_GO else LOCAL_EMBEDDER)

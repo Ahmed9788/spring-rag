@@ -18,7 +18,7 @@ import gemini
 import router
 from chunking import MAX_TOKENS, chunk_section, read_jsonl
 from config import PROPERTIES_FILE, SECTIONS_FILE, UserError
-from retrieval import Search, fuse
+from retrieval import Search, fuse, prepare_questions
 
 MAX_CHARS = 1800            # per passage
 MAX_QUESTION = 500          # letters
@@ -176,6 +176,7 @@ class Pipeline:
                        f"Question: {state['query']}\nAlready tried: {state['searches'] or [state['query']]}", WORDS, 300)
         searches = [s for s in r["searches"] if s.strip()][:3]
         engine = self.search_engine
+        prepare_questions([state["query"]] + searches, engine.model)
         found = fuse([engine.hybrid(s, 20) for s in [state["query"]] + searches], 18)
         return {"corrected": True, "searches": searches, "status": "", "answer": "", "removed": [], "strategy": state["strategy"],
                 "found": list(dict.fromkeys(state["found"][:4] + found))[:20]}
@@ -226,6 +227,7 @@ class Pipeline:
 
     def ask(self, question, chat="default"):
         """chat = the name of the conversation; each one has its own memory."""
+        gemini.SESSION = str(chat)          # OpenCode Go asks for one session id for each conversation
         before = dict(gemini.usage)
         r = self.graph.invoke({"question": question}, {"configurable": {"thread_id": chat}})
         return {**r, "calls": gemini.usage["calls"] - before["calls"], "dollars": round(gemini.usage["dollars"] - before["dollars"], 6)}

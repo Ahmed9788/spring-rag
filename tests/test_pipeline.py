@@ -36,6 +36,8 @@ def bot(monkeypatch):
     monkeypatch.setattr(gemini, "ask", ask)
     monkeypatch.setattr(retrieval, "embed_documents", lambda texts, model: np.eye(8, dtype=np.float32)[[len(t) % 8 for t in texts]])
     monkeypatch.setattr(retrieval, "embed_question", lambda text, model: np.eye(8, dtype=np.float32)[len(text) % 8])
+    for module in (retrieval, p):
+        monkeypatch.setattr(module, "prepare_questions", lambda texts, model: None)
     bot = p.Pipeline()
     bot.fake = fake
     return bot
