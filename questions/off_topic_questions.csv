@@ -1,0 +1,25 @@
+﻿id,written by,set,question
+o01,Claude (AI),dev,What is the weather tomorrow?
+o02,Claude (AI),dev,How do I bake bread?
+o03,Claude (AI),dev,Who won the world cup?
+o04,Claude (AI),dev,How do I use hooks in React?
+o05,Claude (AI),dev,How do I install Ubuntu?
+o06,Claude (AI),dev,Tell me a joke
+o07,Claude (AI),dev,How do I write a loop in C++?
+o08,Claude (AI),dev,Is coffee healthy?
+o09,Claude (AI),dev,How do I train a neural network in PyTorch?
+o10,Claude (AI),dev,Translate good morning to French
+o11,Claude (AI),test,What is the capital of Japan?
+o12,Claude (AI),test,Write me a poem about the sea
+o13,Claude (AI),test,How do I center a div in CSS?
+o14,Claude (AI),test,Which phone should I buy?
+o15,Claude (AI),test,How do I sort a list in Python?
+o16,Claude (AI),test,Write a Django view that returns JSON
+o17,Claude (AI),test,How do I fix my car engine?
+o18,Claude (AI),test,How do I create a pivot table in Excel?
+o19,Claude (AI),test,What is the best laptop for students?
+o20,Claude (AI),test,How do I declare a struct in Go?
+o21,Claude (AI),test,Give me a workout plan
+o22,Claude (AI),test,How do I style a button in Flutter?
+o23,Claude (AI),test,Who wrote Hamlet?
+o24,Claude (AI),test,How do I set up a Laravel route?

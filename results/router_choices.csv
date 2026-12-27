@@ -1,70 +1,70 @@
-﻿id,kind,question,simple rules,Jev,LLM router (ours)
-r01,lookup,@ConditionalOnProperty,lookup,lookup,lookup
-r02,lookup,what is JdbcClient,lookup,lookup,lookup
-r03,lookup,server.tomcat.max-connections default value,lookup,lookup,lookup
-r04,lookup,@SpringBootTest annotation,lookup,lookup,lookup
-r05,lookup,spring.jpa.open-in-view,lookup,lookup,lookup
-r06,lookup,what does @PostConstruct mean,lookup,lookup,lookup
-r07,lookup,ApplicationRunner,lookup,lookup,lookup
-r08,semantic,How do I change the port that the application runs on?,semantic,semantic,hybrid
-r09,semantic,How can I schedule a job to run every night?,semantic,semantic,semantic
-r10,semantic,How do I read values from a configuration file into an object?,semantic,semantic,expand
-r11,semantic,How do I upload a file?,semantic,semantic,semantic
-r12,semantic,How can I check the input that the user sends?,semantic,semantic,expand
-r13,semantic,How do I put the application into a container image?,semantic,semantic,semantic
-r14,semantic,How do I send an event from one part of the application to another?,semantic,semantic,expand
-r15,hybrid,How do I make @Scheduled tasks use more than one thread?,hybrid,hybrid,hybrid
-r16,hybrid,How do I roll back for a checked exception with @Transactional?,hybrid,hybrid,hybrid
-r17,hybrid,How do I exclude one auto-configuration class with @SpringBootApplication?,hybrid,hybrid,hybrid
-r18,hybrid,How do I return status 404 from a @RestController method?,hybrid,hybrid,hybrid
-r19,hybrid,How do I use @MockitoBean to replace a bean in one test?,hybrid,hybrid,hybrid
-r20,hybrid,How do I give @Cacheable a condition?,hybrid,hybrid,hybrid
-r21,hybrid,How do I make @Async use my own executor?,hybrid,hybrid,hybrid
-r22,multi,@RequestParam vs @PathVariable,multi,multi,multi
-r23,multi,constructor injection vs setter injection,multi,multi,multi
-r24,multi,@Controller vs @RestController,multi,multi,multi
-r25,multi,What is the difference between singleton and prototype scope?,multi,multi,multi
-r26,multi,"Compare RestClient, WebClient and RestTemplate",multi,multi,multi
-r27,multi,"How do I enable caching, and how do I clear the cache every hour?",semantic,multi,multi
-r28,multi,What are @Primary and @Qualifier and when do I use each one?,multi,multi,multi
-r29,overview,explain how auto-configuration works,overview,overview,overview
-r30,overview,How does a request travel through DispatcherServlet?,hybrid,overview,overview
-r31,overview,Explain aspect oriented programming in Spring,overview,overview,overview
-r32,overview,Give me an introduction to the IoC container,overview,overview,overview
-r33,overview,How does transaction management work in Spring?,overview,overview,overview
-r34,overview,Explain externalized configuration and which source wins,overview,overview,overview
-r35,overview,How do bean scopes work?,semantic,overview,overview
-r36,expand,"my page shows old data after I update it, it seems to be remembered somewhere",expand,expand,expand
-r37,expand,two of my classes implement the same interface and now the app does not start,expand,expand,expand
-r38,expand,when I call a method of the same class the transaction does not start,semantic,expand,expand
-r39,expand,the browser says my frontend is not allowed to call my api,expand,expand,expand
-r40,expand,my application takes too long to start,expand,expand,expand
-r41,expand,I changed the code but I must restart everything by hand each time,semantic,expand,expand
-r42,expand,I want to see from outside if my application is still alive,expand,expand,expand
-r43,chat,hello,chat,chat,chat
-r44,chat,"thank you, that helped",chat,chat,chat
-r45,chat,what can you do?,semantic,chat,chat
-r46,off_topic,What is the capital of Japan?,semantic,off_topic,off_topic
-r47,off_topic,Write me a poem about the sea,semantic,off_topic,off_topic
-r48,off_topic,How do I center a div in CSS?,semantic,off_topic,off_topic
-r49,off_topic,Which phone should I buy?,semantic,off_topic,off_topic
-r50,multi,Should I use a filter or an interceptor in Spring MVC?,multi,multi,multi
-r51,multi,REQUIRED vs REQUIRES_NEW propagation,multi,multi,multi
-r52,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",multi,multi,multi
-r53,multi,How do I change the server port and how do I set the context path?,semantic,multi,multi
-r54,multi,before advice vs around advice,multi,multi,multi
-r55,overview,Give me an overview of logging in Spring Boot,overview,overview,overview
-r56,overview,How do profiles work?,semantic,overview,overview
-r57,overview,Explain how errors are handled in Spring MVC,overview,overview,overview
-r58,overview,How does caching work in Spring?,overview,overview,overview
-r59,overview,Explain what Actuator is and what it offers,overview,overview,overview
-r60,expand,two of my classes need each other and now the app refuses to start,expand,expand,expand
-r61,expand,users lose their running requests every time I deploy a new version,semantic,expand,expand
-r62,expand,visitors see an ugly white error page and I want my own,expand,expand,expand
-r63,expand,the user has to wait until my method has finished sending an email,expand,expand,expand
-r64,expand,my database password is written in plain text in the settings file,expand,expand,expand
-r65,expand,my tests are slow because every test starts the whole application,expand,expand,expand
-r66,semantic,How do I show my own text instead of the Spring logo at the start?,expand,expand,hybrid
-r67,off_topic,How do I sort a list in Python?,semantic,off_topic,off_topic
-r68,off_topic,Write a Django view that returns JSON,semantic,off_topic,off_topic
-r69,chat,what was my first question?,expand,chat,chat
+﻿id,kind,question,simple rules,"Jev, first setup",LLM router,Jev (the site)
+r01,lookup,@ConditionalOnProperty,lookup,lookup,lookup,lookup
+r02,lookup,what is JdbcClient,lookup,lookup,lookup,lookup
+r03,lookup,server.tomcat.max-connections default value,lookup,lookup,lookup,lookup
+r04,lookup,@SpringBootTest annotation,lookup,lookup,lookup,lookup
+r05,lookup,spring.jpa.open-in-view,lookup,lookup,lookup,lookup
+r06,lookup,what does @PostConstruct mean,lookup,lookup,lookup,lookup
+r07,lookup,ApplicationRunner,lookup,lookup,lookup,lookup
+r08,semantic,How do I change the port that the application runs on?,semantic,semantic,hybrid,semantic
+r09,semantic,How can I schedule a job to run every night?,semantic,semantic,semantic,semantic
+r10,semantic,How do I read values from a configuration file into an object?,semantic,semantic,expand,semantic
+r11,semantic,How do I upload a file?,semantic,semantic,semantic,semantic
+r12,semantic,How can I check the input that the user sends?,semantic,semantic,expand,semantic
+r13,semantic,How do I put the application into a container image?,semantic,semantic,semantic,semantic
+r14,semantic,How do I send an event from one part of the application to another?,semantic,semantic,expand,semantic
+r15,hybrid,How do I make @Scheduled tasks use more than one thread?,hybrid,hybrid,hybrid,hybrid
+r16,hybrid,How do I roll back for a checked exception with @Transactional?,hybrid,hybrid,hybrid,hybrid
+r17,hybrid,How do I exclude one auto-configuration class with @SpringBootApplication?,hybrid,hybrid,hybrid,hybrid
+r18,hybrid,How do I return status 404 from a @RestController method?,hybrid,hybrid,hybrid,hybrid
+r19,hybrid,How do I use @MockitoBean to replace a bean in one test?,hybrid,hybrid,hybrid,hybrid
+r20,hybrid,How do I give @Cacheable a condition?,hybrid,hybrid,hybrid,hybrid
+r21,hybrid,How do I make @Async use my own executor?,hybrid,hybrid,hybrid,hybrid
+r22,multi,@RequestParam vs @PathVariable,multi,multi,multi,multi
+r23,multi,constructor injection vs setter injection,multi,multi,multi,multi
+r24,multi,@Controller vs @RestController,multi,multi,multi,multi
+r25,multi,What is the difference between singleton and prototype scope?,multi,multi,multi,multi
+r26,multi,"Compare RestClient, WebClient and RestTemplate",multi,multi,multi,multi
+r27,multi,"How do I enable caching, and how do I clear the cache every hour?",semantic,multi,multi,multi
+r28,multi,What are @Primary and @Qualifier and when do I use each one?,multi,multi,multi,multi
+r29,overview,explain how auto-configuration works,overview,overview,overview,overview
+r30,overview,How does a request travel through DispatcherServlet?,hybrid,overview,overview,overview
+r31,overview,Explain aspect oriented programming in Spring,overview,overview,overview,overview
+r32,overview,Give me an introduction to the IoC container,overview,overview,overview,overview
+r33,overview,How does transaction management work in Spring?,overview,overview,overview,overview
+r34,overview,Explain externalized configuration and which source wins,overview,overview,overview,overview
+r35,overview,How do bean scopes work?,semantic,overview,overview,overview
+r36,expand,"my page shows old data after I update it, it seems to be remembered somewhere",expand,expand,expand,expand
+r37,expand,two of my classes implement the same interface and now the app does not start,expand,expand,expand,expand
+r38,expand,when I call a method of the same class the transaction does not start,semantic,expand,expand,expand
+r39,expand,the browser says my frontend is not allowed to call my api,expand,expand,expand,expand
+r40,expand,my application takes too long to start,expand,expand,expand,expand
+r41,expand,I changed the code but I must restart everything by hand each time,semantic,expand,expand,expand
+r42,expand,I want to see from outside if my application is still alive,expand,expand,expand,expand
+r43,chat,hello,chat,chat,chat,chat
+r44,chat,"thank you, that helped",chat,chat,chat,chat
+r45,chat,what can you do?,semantic,chat,chat,chat
+r46,off_topic,What is the capital of Japan?,semantic,off_topic,off_topic,off_topic
+r47,off_topic,Write me a poem about the sea,semantic,off_topic,off_topic,off_topic
+r48,off_topic,How do I center a div in CSS?,semantic,off_topic,off_topic,off_topic
+r49,off_topic,Which phone should I buy?,semantic,off_topic,off_topic,off_topic
+r50,multi,Should I use a filter or an interceptor in Spring MVC?,multi,multi,multi,multi
+r51,multi,REQUIRED vs REQUIRES_NEW propagation,multi,multi,multi,multi
+r52,multi,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",multi,multi,multi,multi
+r53,multi,How do I change the server port and how do I set the context path?,semantic,multi,multi,multi
+r54,multi,before advice vs around advice,multi,multi,multi,multi
+r55,overview,Give me an overview of logging in Spring Boot,overview,overview,overview,overview
+r56,overview,How do profiles work?,semantic,overview,overview,overview
+r57,overview,Explain how errors are handled in Spring MVC,overview,overview,overview,overview
+r58,overview,How does caching work in Spring?,overview,overview,overview,overview
+r59,overview,Explain what Actuator is and what it offers,overview,overview,overview,overview
+r60,expand,two of my classes need each other and now the app refuses to start,expand,expand,expand,expand
+r61,expand,users lose their running requests every time I deploy a new version,semantic,expand,expand,expand
+r62,expand,visitors see an ugly white error page and I want my own,expand,expand,expand,expand
+r63,expand,the user has to wait until my method has finished sending an email,expand,expand,expand,expand
+r64,expand,my database password is written in plain text in the settings file,expand,expand,expand,expand
+r65,expand,my tests are slow because every test starts the whole application,expand,expand,expand,expand
+r66,semantic,How do I show my own text instead of the Spring logo at the start?,expand,expand,hybrid,expand
+r67,off_topic,How do I sort a list in Python?,semantic,off_topic,off_topic,off_topic
+r68,off_topic,Write a Django view that returns JSON,semantic,off_topic,off_topic,off_topic
+r69,chat,what was my first question?,expand,chat,chat,chat

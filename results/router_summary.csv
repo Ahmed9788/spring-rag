@@ -1,31 +1,36 @@
-﻿questions,router,count,right sections found,MRR,passages,tokens,LLM calls,seconds routing,seconds with selection,dollars for 1000
-simple,no router: hybrid,142,0.923,0.892,2.387,477.472,1.0,0.0,1.017,0.424
-simple,no router: semantic,142,0.937,0.789,6.0,881.577,0.0,0.0,0.0,0.0
-simple,no router: semantic + select,142,0.951,0.917,2.486,473.141,1.0,0.0,1.049,0.37
-simple,simple rules,142,0.923,0.832,4.437,726.401,0.359,0.0,0.379,0.163
-simple,Jev,142,0.88,0.815,3.958,684.535,1.514,0.645,1.076,0.222
-simple,LLM router (ours),142,0.937,0.893,3.704,691.641,1.479,1.025,1.673,0.391
-complex,no router: hybrid,40,0.738,0.713,3.55,770.5,1.0,0.0,1.068,0.457
-complex,no router: semantic,40,0.742,0.566,6.0,964.5,0.0,0.0,0.0,0.0
-complex,no router: semantic + select,40,0.75,0.642,3.7,775.475,1.0,0.0,1.091,0.425
-complex,simple rules,40,0.708,0.681,4.075,803.925,0.8,0.0,0.835,0.328
-complex,Jev,40,0.942,0.806,4.2,954.7,2.925,1.506,2.569,0.518
-complex,LLM router (ours),40,0.9,0.85,4.375,1043.3,2.0,1.32,2.401,0.589
-multi,no router: hybrid,12,0.875,0.917,3.75,838.25,1.0,0.0,1.143,0.499
-multi,no router: semantic,12,0.889,0.694,6.0,1077.083,0.0,0.0,0.0,0.0
-multi,no router: semantic + select,12,0.833,0.708,3.833,766.583,1.0,0.0,1.16,0.488
-multi,simple rules,12,0.778,0.833,3.917,756.417,0.833,0.0,0.825,0.199
-multi,Jev,12,0.806,0.736,3.417,772.667,3.0,1.574,2.665,0.439
-multi,LLM router (ours),12,0.833,0.805,3.833,860.75,2.0,1.343,2.473,0.553
-overview,no router: hybrid,12,1.0,0.917,4.333,976.667,1.0,0.0,1.065,0.489
-overview,no router: semantic,12,0.917,0.819,6.0,1182.167,0.0,0.0,0.0,0.0
-overview,no router: semantic + select,12,1.0,0.917,4.75,1202.917,1.0,0.0,1.122,0.502
-overview,simple rules,12,0.917,0.917,5.0,1099.667,0.833,0.0,0.933,0.415
-overview,Jev,12,1.0,0.944,4.75,1099.167,3.0,1.508,2.61,0.491
-overview,LLM router (ours),12,1.0,1.0,5.417,1406.083,2.0,1.193,2.279,0.545
-expand,no router: hybrid,13,0.308,0.269,2.692,543.462,1.0,0.0,1.025,0.409
-expand,no router: semantic,13,0.385,0.262,6.0,731.538,0.0,0.0,0.0,0.0
-expand,no router: semantic + select,13,0.385,0.244,2.692,451.846,1.0,0.0,1.034,0.328
-expand,simple rules,13,0.385,0.288,3.231,584.462,0.769,0.0,0.781,0.366
-expand,Jev,13,1.0,0.737,4.308,1033.846,3.0,1.608,2.701,0.656
-expand,LLM router (ours),13,0.846,0.718,4.154,965.692,2.0,1.472,2.531,0.687
+﻿questions,router,count,refused,right sections found,MRR,passages,tokens,model calls,seconds routing,seconds with selection,dollars for 1000
+simple,no router: hybrid,142,0,0.915,0.89,2.373,468.683,1.0,0.0,1.25,0.425
+simple,no router: semantic,142,0,0.923,0.786,6.0,878.732,0.0,0.0,0.0,0.0
+simple,no router: semantic + select,142,0,0.951,0.917,2.479,464.148,1.0,0.0,1.442,0.375
+simple,simple rules,142,0,0.915,0.831,4.423,723.866,0.359,0.0,0.483,0.163
+simple,"Jev, first setup",142,10,0.88,0.815,3.958,683.88,1.514,0.645,1.127,0.222
+simple,LLM router,142,2,0.937,0.893,3.697,687.979,1.479,1.025,1.809,0.39
+simple,Jev (the site),142,0,0.937,0.872,4.19,711.655,1.542,0.643,1.171,0.227
+complex,no router: hybrid,40,0,0.738,0.7,3.55,768.725,1.0,0.0,1.121,0.46
+complex,no router: semantic,40,0,0.742,0.583,6.0,967.675,0.0,0.0,0.0,0.0
+complex,no router: semantic + select,40,0,0.738,0.642,3.65,774.65,1.0,0.0,1.163,0.426
+complex,simple rules,40,0,0.708,0.681,4.05,796.625,0.8,0.0,0.843,0.328
+complex,"Jev, first setup",40,0,0.942,0.806,4.15,946.125,2.925,1.506,2.709,0.518
+complex,LLM router,40,0,0.912,0.85,4.4,1038.625,2.0,1.32,2.541,0.591
+complex,Jev (the site),40,0,0.942,0.806,4.15,942.225,2.925,1.515,2.717,0.519
+multi,no router: hybrid,12,0,0.875,0.875,3.75,838.25,1.0,0.0,1.314,0.505
+multi,no router: semantic,12,0,0.889,0.694,6.0,1077.667,0.0,0.0,0.0,0.0
+multi,no router: semantic + select,12,0,0.792,0.708,3.833,780.5,1.0,0.0,1.204,0.49
+multi,simple rules,12,0,0.778,0.833,3.917,757.0,0.833,0.0,0.866,0.2
+multi,"Jev, first setup",12,0,0.806,0.736,3.417,786.5,3.0,1.574,2.801,0.44
+multi,LLM router,12,0,0.875,0.805,3.917,875.833,2.0,1.343,2.463,0.554
+multi,Jev (the site),12,0,0.806,0.736,3.417,786.5,3.0,1.546,2.773,0.441
+overview,no router: hybrid,12,0,1.0,0.917,4.333,976.667,1.0,0.0,1.065,0.489
+overview,no router: semantic,12,0,0.917,0.819,6.0,1182.167,0.0,0.0,0.0,0.0
+overview,no router: semantic + select,12,0,1.0,0.917,4.75,1202.917,1.0,0.0,1.122,0.502
+overview,simple rules,12,0,0.917,0.917,5.0,1099.667,0.833,0.0,0.933,0.415
+overview,"Jev, first setup",12,0,1.0,0.944,4.75,1099.167,3.0,1.508,2.768,0.492
+overview,LLM router,12,0,1.0,1.0,5.333,1376.833,2.0,1.193,2.277,0.546
+overview,Jev (the site),12,0,1.0,0.944,4.75,1086.167,3.0,1.529,2.754,0.492
+expand,no router: hybrid,13,0,0.308,0.269,2.692,543.462,1.0,0.0,1.025,0.409
+expand,no router: semantic,13,0,0.385,0.262,6.0,731.538,0.0,0.0,0.0,0.0
+expand,no router: semantic + select,13,0,0.385,0.244,2.692,451.846,1.0,0.0,1.034,0.328
+expand,simple rules,13,0,0.385,0.288,3.231,584.462,0.769,0.0,0.781,0.366
+expand,"Jev, first setup",13,0,1.0,0.737,4.231,1017.692,3.0,1.608,2.864,0.655
+expand,LLM router,13,0,0.846,0.718,4.231,969.846,2.0,1.472,2.965,0.69
+expand,Jev (the site),13,0,1.0,0.737,4.231,1017.692,3.0,1.634,2.918,0.656

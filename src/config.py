@@ -46,3 +46,6 @@ if OPENCODE_GO:
     PRICES["deepseek-v4.1-flash"] = (0.15, 0.60)
 # The bigger model finds the right chunk more often (results/chunking_findings.md), but it needs the Go plan
 EMBEDDER = os.environ.get("EMBEDDER", "qwen3-embedding-8b" if OPENCODE_GO else LOCAL_EMBEDDER)
+# Who chooses the search strategy: "jev" (a small decision model in the Go plan) or "llm" (one call to the LLM above)
+ROUTER = os.environ.get("ROUTER", "jev" if OPENCODE_GO else "llm")
+JEV = "jev-1.16"

@@ -1,0 +1,11 @@
+﻿measure,difference,95% low,95% high,clear
+"all with an answer, correct: adaptive - standard",0.071,0.022,0.121,True
+"all with an answer, wrong: adaptive - standard",-0.016,-0.038,0.0,False
+"all with an answer, correct, second grader: adaptive - standard",0.093,0.044,0.148,True
+"simple, correct: adaptive - standard",0.028,-0.014,0.07,False
+"simple, wrong: adaptive - standard",0.0,0.0,0.0,False
+"simple, correct, second grader: adaptive - standard",0.035,-0.007,0.085,False
+"complex, correct: adaptive - standard",0.225,0.075,0.375,True
+"complex, wrong: adaptive - standard",-0.075,-0.175,0.0,False
+"complex, correct, second grader: adaptive - standard",0.3,0.15,0.45,True
+"no answer, refused: adaptive - standard",0.0,0.0,0.0,False

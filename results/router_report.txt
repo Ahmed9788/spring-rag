@@ -1,79 +1,106 @@
+=== 0. Setup of Jev, on the dev questions
+without context, refuse from 0.00: refuses 4 of 41 real and 10 of 10 off topic
+without context, refuse from 0.60: refuses 3 of 41 real and 10 of 10 off topic
+without context, refuse from 0.80: refuses 1 of 41 real and 10 of 10 off topic
+without context, refuse from 0.90: refuses 1 of 41 real and 10 of 10 off topic
+without context, refuse from 0.95: refuses 1 of 41 real and 9 of 10 off topic
+with context, refuse from 0.00: refuses 1 of 41 real and 10 of 10 off topic
+with context, refuse from 0.60: refuses 0 of 41 real and 10 of 10 off topic
+with context, refuse from 0.80: refuses 0 of 41 real and 10 of 10 off topic
+with context, refuse from 0.90: refuses 0 of 41 real and 10 of 10 off topic
+with context, refuse from 0.95: refuses 0 of 41 real and 10 of 10 off topic
+
 === 1. Choice, 69 questions
 simple rules         correct 52 of 69
-Jev                  correct 68 of 69
+Jev, first setup     correct 68 of 69
       r66 How do I show my own text instead of the Spring logo at the start?: expected semantic, chose expand
-LLM router (ours)    correct 64 of 69
+LLM router           correct 64 of 69
       r08 How do I change the port that the application runs on?: expected semantic, chose hybrid
       r10 How do I read values from a configuration file into an object?: expected semantic, chose expand
       r12 How can I check the input that the user sends?: expected semantic, chose expand
       r14 How do I send an event from one part of the application to another?: expected semantic, chose expand
       r66 How do I show my own text instead of the Spring logo at the start?: expected semantic, chose hybrid
-labelled right choice: LLM router (ours) - simple rules: +0.174  (95% interval +0.058 to +0.290)
-labelled right choice: LLM router (ours) - Jev: -0.058  (95% interval -0.116 to -0.014)
+Jev (the site)       correct 68 of 69
+      r66 How do I show my own text instead of the Spring logo at the start?: expected semantic, chose expand
+labelled right choice: Jev (the site) - simple rules: +0.232  (95% interval +0.145 to +0.333)
+labelled right choice: Jev (the site) - Jev, first setup: +0.000  (95% interval +0.000 to +0.000)
+labelled right choice: Jev (the site) - LLM router: +0.058  (95% interval +0.014 to +0.116)
+Jev, first setup: refuses 14 of 14 off-topic questions
+LLM router: refuses 14 of 14 off-topic questions
+Jev (the site): refuses 14 of 14 off-topic questions
 
 === 2. Search, simple (142 questions)
-no router: hybrid             right sections 0.923   MRR 0.892   tokens   477   calls 1.0   routing 0.00 s, with selection 1.02 s   $0.42 for 1000
-no router: semantic           right sections 0.937   MRR 0.789   tokens   882   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000
-no router: semantic + select  right sections 0.951   MRR 0.917   tokens   473   calls 1.0   routing 0.00 s, with selection 1.05 s   $0.37 for 1000
-simple rules                  right sections 0.923   MRR 0.832   tokens   726   calls 0.4   routing 0.00 s, with selection 0.38 s   $0.16 for 1000
-Jev                           right sections 0.880   MRR 0.815   tokens   685   calls 1.5   routing 0.64 s, with selection 1.08 s   $0.22 for 1000
-LLM router (ours)             right sections 0.937   MRR 0.893   tokens   692   calls 1.5   routing 1.02 s, with selection 1.67 s   $0.39 for 1000
-simple   right sections found: LLM router (ours) - no router: hybrid: +0.014  (95% interval -0.028 to +0.056)
-simple   right sections found: LLM router (ours) - no router: semantic: +0.000  (95% interval -0.049 to +0.049)
-simple   right sections found: LLM router (ours) - no router: semantic + select: -0.014  (95% interval -0.056 to +0.028)
-simple   right sections found: LLM router (ours) - simple rules: +0.014  (95% interval -0.021 to +0.056)
-simple   right sections found: LLM router (ours) - Jev: +0.056  (95% interval +0.007 to +0.113)
-simple   right sections found: no router: semantic + select - no router: hybrid: +0.028  (95% interval -0.014 to +0.070)
-simple   MRR: LLM router (ours) - no router: hybrid: +0.001  (95% interval -0.046 to +0.047)
-simple   MRR: LLM router (ours) - no router: semantic: +0.104  (95% interval +0.044 to +0.164)
-simple   MRR: LLM router (ours) - no router: semantic + select: -0.024  (95% interval -0.067 to +0.020)
-simple   MRR: LLM router (ours) - simple rules: +0.061  (95% interval +0.010 to +0.112)
-simple   MRR: LLM router (ours) - Jev: +0.078  (95% interval +0.026 to +0.134)
-simple   MRR: no router: semantic + select - no router: hybrid: +0.025  (95% interval -0.015 to +0.066)
+no router: hybrid             right sections 0.915   MRR 0.890   tokens   469   calls 1.0   routing 0.00 s, with selection 1.25 s   $0.42 for 1000   refused 0
+no router: semantic           right sections 0.923   MRR 0.786   tokens   879   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000   refused 0
+no router: semantic + select  right sections 0.951   MRR 0.917   tokens   464   calls 1.0   routing 0.00 s, with selection 1.44 s   $0.38 for 1000   refused 0
+simple rules                  right sections 0.915   MRR 0.831   tokens   724   calls 0.4   routing 0.00 s, with selection 0.48 s   $0.16 for 1000   refused 0
+Jev, first setup              right sections 0.880   MRR 0.815   tokens   684   calls 1.5   routing 0.64 s, with selection 1.13 s   $0.22 for 1000   refused 10
+LLM router                    right sections 0.937   MRR 0.893   tokens   688   calls 1.5   routing 1.02 s, with selection 1.81 s   $0.39 for 1000   refused 2
+Jev (the site)                right sections 0.937   MRR 0.872   tokens   712   calls 1.5   routing 0.64 s, with selection 1.17 s   $0.23 for 1000   refused 0
+simple   right sections found: Jev (the site) - no router: hybrid: +0.021  (95% interval -0.021 to +0.070)
+simple   right sections found: Jev (the site) - no router: semantic: +0.014  (95% interval -0.028 to +0.056)
+simple   right sections found: Jev (the site) - no router: semantic + select: -0.014  (95% interval -0.056 to +0.021)
+simple   right sections found: Jev (the site) - simple rules: +0.021  (95% interval -0.014 to +0.056)
+simple   right sections found: Jev (the site) - Jev, first setup: +0.056  (95% interval +0.014 to +0.106)
+simple   right sections found: Jev (the site) - LLM router: +0.000  (95% interval -0.035 to +0.035)
+simple   right sections found: no router: semantic + select - no router: hybrid: +0.035  (95% interval -0.007 to +0.078)
+simple   MRR: Jev (the site) - no router: hybrid: -0.018  (95% interval -0.068 to +0.032)
+simple   MRR: Jev (the site) - no router: semantic: +0.085  (95% interval +0.032 to +0.139)
+simple   MRR: Jev (the site) - no router: semantic + select: -0.046  (95% interval -0.090 to -0.001)
+simple   MRR: Jev (the site) - simple rules: +0.040  (95% interval -0.009 to +0.091)
+simple   MRR: Jev (the site) - Jev, first setup: +0.056  (95% interval +0.014 to +0.102)
+simple   MRR: Jev (the site) - LLM router: -0.021  (95% interval -0.060 to +0.016)
+simple   MRR: no router: semantic + select - no router: hybrid: +0.028  (95% interval -0.013 to +0.070)
 
 === 2. Search, complex (40 questions)
-no router: hybrid             right sections 0.738   MRR 0.713   tokens   770   calls 1.0   routing 0.00 s, with selection 1.07 s   $0.46 for 1000
-no router: semantic           right sections 0.742   MRR 0.566   tokens   964   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000
-no router: semantic + select  right sections 0.750   MRR 0.642   tokens   775   calls 1.0   routing 0.00 s, with selection 1.09 s   $0.43 for 1000
-simple rules                  right sections 0.708   MRR 0.681   tokens   804   calls 0.8   routing 0.00 s, with selection 0.83 s   $0.33 for 1000
-Jev                           right sections 0.942   MRR 0.806   tokens   955   calls 2.9   routing 1.51 s, with selection 2.57 s   $0.52 for 1000
-LLM router (ours)             right sections 0.900   MRR 0.850   tokens  1043   calls 2.0   routing 1.32 s, with selection 2.40 s   $0.59 for 1000
-complex  right sections found: LLM router (ours) - no router: hybrid: +0.163  (95% interval +0.050 to +0.287)
-complex  right sections found: LLM router (ours) - no router: semantic: +0.158  (95% interval +0.033 to +0.296)
-complex  right sections found: LLM router (ours) - no router: semantic + select: +0.150  (95% interval +0.037 to +0.275)
-complex  right sections found: LLM router (ours) - simple rules: +0.192  (95% interval +0.050 to +0.342)
-complex  right sections found: LLM router (ours) - Jev: -0.042  (95% interval -0.129 to +0.029)
-complex  right sections found: no router: semantic + select - no router: hybrid: +0.013  (95% interval -0.037 to +0.075)
-complex  MRR: LLM router (ours) - no router: hybrid: +0.137  (95% interval +0.021 to +0.262)
-complex  MRR: LLM router (ours) - no router: semantic: +0.284  (95% interval +0.158 to +0.414)
-complex  MRR: LLM router (ours) - no router: semantic + select: +0.208  (95% interval +0.092 to +0.333)
-complex  MRR: LLM router (ours) - simple rules: +0.169  (95% interval +0.040 to +0.308)
-complex  MRR: LLM router (ours) - Jev: +0.044  (95% interval -0.040 to +0.131)
-complex  MRR: no router: semantic + select - no router: hybrid: -0.071  (95% interval -0.138 to -0.013)
+no router: hybrid             right sections 0.738   MRR 0.700   tokens   769   calls 1.0   routing 0.00 s, with selection 1.12 s   $0.46 for 1000   refused 0
+no router: semantic           right sections 0.742   MRR 0.583   tokens   968   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000   refused 0
+no router: semantic + select  right sections 0.738   MRR 0.642   tokens   775   calls 1.0   routing 0.00 s, with selection 1.16 s   $0.43 for 1000   refused 0
+simple rules                  right sections 0.708   MRR 0.681   tokens   797   calls 0.8   routing 0.00 s, with selection 0.84 s   $0.33 for 1000   refused 0
+Jev, first setup              right sections 0.942   MRR 0.806   tokens   946   calls 2.9   routing 1.51 s, with selection 2.71 s   $0.52 for 1000   refused 0
+LLM router                    right sections 0.912   MRR 0.850   tokens  1039   calls 2.0   routing 1.32 s, with selection 2.54 s   $0.59 for 1000   refused 0
+Jev (the site)                right sections 0.942   MRR 0.806   tokens   942   calls 2.9   routing 1.51 s, with selection 2.72 s   $0.52 for 1000   refused 0
+complex  right sections found: Jev (the site) - no router: hybrid: +0.204  (95% interval +0.071 to +0.350)
+complex  right sections found: Jev (the site) - no router: semantic: +0.200  (95% interval +0.075 to +0.338)
+complex  right sections found: Jev (the site) - no router: semantic + select: +0.204  (95% interval +0.083 to +0.342)
+complex  right sections found: Jev (the site) - simple rules: +0.233  (95% interval +0.108 to +0.375)
+complex  right sections found: Jev (the site) - Jev, first setup: +0.000  (95% interval +0.000 to +0.000)
+complex  right sections found: Jev (the site) - LLM router: +0.029  (95% interval -0.058 to +0.125)
+complex  right sections found: no router: semantic + select - no router: hybrid: +0.000  (95% interval -0.050 to +0.062)
+complex  MRR: Jev (the site) - no router: hybrid: +0.106  (95% interval -0.017 to +0.231)
+complex  MRR: Jev (the site) - no router: semantic: +0.223  (95% interval +0.099 to +0.352)
+complex  MRR: Jev (the site) - no router: semantic + select: +0.165  (95% interval +0.056 to +0.281)
+complex  MRR: Jev (the site) - simple rules: +0.125  (95% interval +0.008 to +0.250)
+complex  MRR: Jev (the site) - Jev, first setup: +0.000  (95% interval +0.000 to +0.000)
+complex  MRR: Jev (the site) - LLM router: -0.044  (95% interval -0.131 to +0.040)
+complex  MRR: no router: semantic + select - no router: hybrid: -0.058  (95% interval -0.125 to -0.004)
 
 === 2. Search, multi (12 questions)
-no router: hybrid             right sections 0.875   MRR 0.917   tokens   838   calls 1.0   routing 0.00 s, with selection 1.14 s   $0.50 for 1000
-no router: semantic           right sections 0.889   MRR 0.694   tokens  1077   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000
-no router: semantic + select  right sections 0.833   MRR 0.708   tokens   767   calls 1.0   routing 0.00 s, with selection 1.16 s   $0.49 for 1000
-simple rules                  right sections 0.778   MRR 0.833   tokens   756   calls 0.8   routing 0.00 s, with selection 0.83 s   $0.20 for 1000
-Jev                           right sections 0.806   MRR 0.736   tokens   773   calls 3.0   routing 1.57 s, with selection 2.67 s   $0.44 for 1000
-LLM router (ours)             right sections 0.833   MRR 0.805   tokens   861   calls 2.0   routing 1.34 s, with selection 2.47 s   $0.55 for 1000
+no router: hybrid             right sections 0.875   MRR 0.875   tokens   838   calls 1.0   routing 0.00 s, with selection 1.31 s   $0.51 for 1000   refused 0
+no router: semantic           right sections 0.889   MRR 0.694   tokens  1078   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000   refused 0
+no router: semantic + select  right sections 0.792   MRR 0.708   tokens   780   calls 1.0   routing 0.00 s, with selection 1.20 s   $0.49 for 1000   refused 0
+simple rules                  right sections 0.778   MRR 0.833   tokens   757   calls 0.8   routing 0.00 s, with selection 0.87 s   $0.20 for 1000   refused 0
+Jev, first setup              right sections 0.806   MRR 0.736   tokens   786   calls 3.0   routing 1.57 s, with selection 2.80 s   $0.44 for 1000   refused 0
+LLM router                    right sections 0.875   MRR 0.805   tokens   876   calls 2.0   routing 1.34 s, with selection 2.46 s   $0.55 for 1000   refused 0
+Jev (the site)                right sections 0.806   MRR 0.736   tokens   786   calls 3.0   routing 1.55 s, with selection 2.77 s   $0.44 for 1000   refused 0
 
 === 2. Search, overview (12 questions)
-no router: hybrid             right sections 1.000   MRR 0.917   tokens   977   calls 1.0   routing 0.00 s, with selection 1.06 s   $0.49 for 1000
-no router: semantic           right sections 0.917   MRR 0.819   tokens  1182   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000
-no router: semantic + select  right sections 1.000   MRR 0.917   tokens  1203   calls 1.0   routing 0.00 s, with selection 1.12 s   $0.50 for 1000
-simple rules                  right sections 0.917   MRR 0.917   tokens  1100   calls 0.8   routing 0.00 s, with selection 0.93 s   $0.42 for 1000
-Jev                           right sections 1.000   MRR 0.944   tokens  1099   calls 3.0   routing 1.51 s, with selection 2.61 s   $0.49 for 1000
-LLM router (ours)             right sections 1.000   MRR 1.000   tokens  1406   calls 2.0   routing 1.19 s, with selection 2.28 s   $0.54 for 1000
+no router: hybrid             right sections 1.000   MRR 0.917   tokens   977   calls 1.0   routing 0.00 s, with selection 1.06 s   $0.49 for 1000   refused 0
+no router: semantic           right sections 0.917   MRR 0.819   tokens  1182   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000   refused 0
+no router: semantic + select  right sections 1.000   MRR 0.917   tokens  1203   calls 1.0   routing 0.00 s, with selection 1.12 s   $0.50 for 1000   refused 0
+simple rules                  right sections 0.917   MRR 0.917   tokens  1100   calls 0.8   routing 0.00 s, with selection 0.93 s   $0.42 for 1000   refused 0
+Jev, first setup              right sections 1.000   MRR 0.944   tokens  1099   calls 3.0   routing 1.51 s, with selection 2.77 s   $0.49 for 1000   refused 0
+LLM router                    right sections 1.000   MRR 1.000   tokens  1377   calls 2.0   routing 1.19 s, with selection 2.28 s   $0.55 for 1000   refused 0
+Jev (the site)                right sections 1.000   MRR 0.944   tokens  1086   calls 3.0   routing 1.53 s, with selection 2.75 s   $0.49 for 1000   refused 0
 
 === 2. Search, expand (13 questions)
-no router: hybrid             right sections 0.308   MRR 0.269   tokens   543   calls 1.0   routing 0.00 s, with selection 1.03 s   $0.41 for 1000
-no router: semantic           right sections 0.385   MRR 0.262   tokens   732   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000
-no router: semantic + select  right sections 0.385   MRR 0.244   tokens   452   calls 1.0   routing 0.00 s, with selection 1.03 s   $0.33 for 1000
-simple rules                  right sections 0.385   MRR 0.288   tokens   584   calls 0.8   routing 0.00 s, with selection 0.78 s   $0.37 for 1000
-Jev                           right sections 1.000   MRR 0.737   tokens  1034   calls 3.0   routing 1.61 s, with selection 2.70 s   $0.66 for 1000
-LLM router (ours)             right sections 0.846   MRR 0.718   tokens   966   calls 2.0   routing 1.47 s, with selection 2.53 s   $0.69 for 1000
+no router: hybrid             right sections 0.308   MRR 0.269   tokens   543   calls 1.0   routing 0.00 s, with selection 1.03 s   $0.41 for 1000   refused 0
+no router: semantic           right sections 0.385   MRR 0.262   tokens   732   calls 0.0   routing 0.00 s, with selection 0.00 s   $0.00 for 1000   refused 0
+no router: semantic + select  right sections 0.385   MRR 0.244   tokens   452   calls 1.0   routing 0.00 s, with selection 1.03 s   $0.33 for 1000   refused 0
+simple rules                  right sections 0.385   MRR 0.288   tokens   584   calls 0.8   routing 0.00 s, with selection 0.78 s   $0.37 for 1000   refused 0
+Jev, first setup              right sections 1.000   MRR 0.737   tokens  1018   calls 3.0   routing 1.61 s, with selection 2.86 s   $0.66 for 1000   refused 0
+LLM router                    right sections 0.846   MRR 0.718   tokens   970   calls 2.0   routing 1.47 s, with selection 2.97 s   $0.69 for 1000   refused 0
+Jev (the site)                right sections 1.000   MRR 0.737   tokens  1018   calls 3.0   routing 1.63 s, with selection 2.92 s   $0.66 for 1000   refused 0
 
-Spent about $0.32 on the paid plan (1011 calls)
+Spent about $0.39 on the paid plan (1826 calls)
 RESULT: finished

@@ -34,6 +34,7 @@ def bot(monkeypatch):
         return {"searches": ["a", "b", "c"]} if kind == "searches" else {"answer": "Hello!"}
 
     monkeypatch.setattr(gemini, "ask", ask)
+    monkeypatch.setattr(router, "ROUTER", "llm")            # the .env of this computer must not change the tests
     monkeypatch.setattr(retrieval, "embed_documents", lambda texts, model: np.eye(8, dtype=np.float32)[[len(t) % 8 for t in texts]])
     monkeypatch.setattr(retrieval, "embed_question", lambda text, model: np.eye(8, dtype=np.float32)[len(text) % 8])
     for module in (retrieval, p):
@@ -127,3 +128,67 @@ def test_memory_is_separate_per_chat(bot):
     bot.ask("how do I change the port", "a")
     assert len(bot.ask("and then?", "a")["history"]) == 2
     assert len(bot.ask("and then?", "b")["history"]) == 1
+
+
+@pytest.fixture
+def jev(monkeypatch):
+    """Fake Jev and LLM. jev["sure"] = the probabilities"""
+    fake = {"sure": {}, "asked": [], "chosen_for": [], "clear": ""}
+
+    def choose(text, instructions, options):
+        fake["chosen_for"].append(text)
+        sure = {**dict.fromkeys(options, 0), **fake["sure"]}
+        return {"choice": max(sure, key=sure.get), "probabilities": sure}
+
+    def ask(system, user, schema, max_tokens=0):
+        kind = next(iter(schema["properties"]))
+        fake["asked"].append(kind)
+        return {"searches": ["a", "b"], "clear_question": fake["clear"], "question": "from the LLM", "strategy": "hybrid", "reason": ""}
+
+    monkeypatch.setattr(router, "ROUTER", "jev")
+    monkeypatch.setattr(gemini, "choose", choose)
+    monkeypatch.setattr(gemini, "ask", ask)
+    return fake
+
+
+def test_jev_chooses_and_the_llm_writes_only_if_needed(jev):
+    jev["sure"] = {"hybrid": 0.9}
+    r = router.route("How do I give @Cacheable a condition?", [], {})
+    assert r["strategy"] == "hybrid" and r["searches"] == [] and jev["asked"] == []
+    jev["sure"] = {"expand": 0.9}
+    r = router.route("my page shows old data", [], {})
+    assert r["strategy"] == "expand" and r["searches"] == ["a", "b"] and jev["asked"] == ["searches"]
+
+
+def test_jev_must_be_sure_to_refuse(jev):
+    jev["sure"] = {"off_topic": 0.7, "chat": 0.2, "semantic": 0.1}
+    assert router.route("What does the Logstash format do?", [], {})["strategy"] == "semantic"
+    jev["sure"] = {"off_topic": 0.95}
+    assert router.route("How do I cook rice?", [], {})["strategy"] == "off_topic"
+
+
+def test_jev_gets_a_follow_up_question_in_a_clear_form(jev):
+    jev.update(sure={"hybrid": 1}, clear="How do I change server.port?")
+    r = router.route("how do I change it?", [["what is server.port", "The port."]], {})
+    assert jev["chosen_for"] == ["How do I change server.port?"] and r["question"] == "How do I change server.port?"
+
+
+def test_the_llm_routes_if_jev_fails(jev, monkeypatch):
+    def broken(*_):
+        raise p.UserError("Jev error 503")
+    monkeypatch.setattr(gemini, "choose", broken)
+    assert router.route("How do I give @Cacheable a condition?", [], {})["question"] == "from the LLM"
+
+
+def test_unusable_search_words_do_not_stop_the_answer(bot, monkeypatch):
+    """A real case: the LLM repeated "spring bean definition count limit" without an end."""
+    normal = gemini.ask
+
+    def ask(system, user, schema, max_tokens=0):
+        if schema is p.WORDS:
+            raise p.UserError("The LLM did not give a usable answer.")
+        return normal(system, user, schema, max_tokens)
+    monkeypatch.setattr(gemini, "ask", ask)
+    bot.fake.update(strategy="hybrid", useful=[], enough=False)
+    r = bot.ask("What is the maximum number of beans in one ApplicationContext?")
+    assert r["status"] == "no_evidence" and r["corrected"]

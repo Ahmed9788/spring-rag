@@ -5,15 +5,18 @@ import json
 import os
 import time
 import uuid
+from contextvars import ContextVar
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from config import LLM, OPENCODE_GO, PRICES, PROVIDER, UserError
+from config import JEV, LLM, OPENCODE_GO, PRICES, PROVIDER, UserError
 
 URL = os.environ.get("GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta/models")
 OPENCODE_URL = f"https://opencode.ai/inference/{'go/' if OPENCODE_GO else ''}openai/v1/chat/completions"
+JEV_URL = "https://opencode.ai/inference/go/systemone/v1/systemone"
 SESSION = str(uuid.uuid4())           # Go asks for a stable session id
 usage = {"calls": 0, "input": 0, "output": 0, "dollars": 0.0}
+log = ContextVar("log", default=None)     # a list here gets (seconds, dollars) of every call of one question
 FIRST_WAIT = 12         # seconds
 CACHE = None            # the evaluation sets a file here, so it can stop and continue without paying twice
 _cached = {}
@@ -72,12 +75,18 @@ def wait_time(text):
     return 20
 
 
-def count(model, tokens_in, tokens_out):
+def count(model, tokens_in, tokens_out, seconds=0.0):
     price = PRICES.get(model, (0, 0))
+    note(seconds, (tokens_in * price[0] + tokens_out * price[1]) / 1e6)
     usage["calls"] += 1
     usage["input"] += tokens_in
     usage["output"] += tokens_out
-    usage["dollars"] += (tokens_in * price[0] + tokens_out * price[1]) / 1e6
+
+
+def note(seconds, dollars):
+    usage["dollars"] += dollars
+    if log.get() is not None:
+        log.get().append((seconds, dollars))
 
 
 def ask_gemini(system, user, schema, max_tokens):
@@ -116,16 +125,53 @@ def ask_opencode(system, user, schema, max_tokens):
     return text, u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
 
 
-def ask(system, user, schema, max_tokens=1500):
-    """One question to the LLM. The answer is always JSON in the form of `schema`."""
-    name = hashlib.sha256(json.dumps([LLM, system, user, schema]).encode()).hexdigest()
+def load_cache():
     if CACHE and not _cached and CACHE.exists():
         for line in open(CACHE, encoding="utf-8"):
             r = json.loads(line)
             _cached[r["name"]] = r
+
+
+def save_cache(r):
+    if CACHE:
+        _cached[r["name"]] = r
+        with open(CACHE, "a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def choose(text, instructions, options):
+    """One question to Jev, a small model that can only choose. options: {name: description}.
+    Returns {"choice": name, "probabilities": {name: 0 to 1}}."""
+    body = {"model": JEV, "state": text, "questions": {"strategy": {"type": "choice", "criteria": options, "instructions": instructions}}}
+    name = hashlib.sha256(json.dumps(body).encode()).hexdigest()
+    load_cache()
+    if not CACHE or name not in _cached:
+        t = time.perf_counter()
+        r = send(Request(JEV_URL, json.dumps(body).encode(),
+                         {"Content-Type": "application/json", "User-Agent": "rag-client/1.0",
+                          "Authorization": f"Bearer {os.environ.get('OPENCODE_API_KEY', '')}"}), "Jev", tries=2)
+        try:
+            answer = r["answers"]["strategy"]
+            answer["choice"], answer["probabilities"]["off_topic"]
+        except (KeyError, TypeError):
+            raise UserError("Jev did not give a usable answer.") from None
+        cost = ((r.get("usage") or {}).get("opencode") or {}).get("list_cost", 0)
+        saved = {"name": name, "answer": answer, "in": 0, "out": 0, "cost": cost, "seconds": round(time.perf_counter() - t, 2)}
+        save_cache(saved)
+    else:
+        saved = _cached[name]
+    usage["calls"] += 1
+    note(saved["seconds"], saved["cost"])
+    return saved["answer"]
+
+
+def ask(system, user, schema, max_tokens=1500):
+    """One question to the LLM. The answer is always JSON in the form of `schema`."""
+    name = hashlib.sha256(json.dumps([LLM, system, user, schema]).encode()).hexdigest()
+    load_cache()
     if CACHE and name in _cached:
         r = _cached[name]
-        count(LLM, r["in"], r["out"])
+        count(LLM, r["in"], r["out"], r["seconds"])
         return r["answer"]
 
     t = time.perf_counter()
@@ -143,12 +189,9 @@ def ask(system, user, schema, max_tokens=1500):
     else:
         count(LLM, tokens_in, tokens_out)
         raise UserError("The LLM did not give a usable answer. Please ask again.")
-    count(LLM, tokens_in, tokens_out)
-    if CACHE:
-        r = {"name": name, "answer": answer, "in": tokens_in, "out": tokens_out, "seconds": round(time.perf_counter() - t, 2)}
-        _cached[name] = r
-        with open(CACHE, "a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    seconds = round(time.perf_counter() - t, 2)
+    count(LLM, tokens_in, tokens_out, seconds)
+    save_cache({"name": name, "answer": answer, "in": tokens_in, "out": tokens_out, "seconds": seconds})
     return answer
 
 

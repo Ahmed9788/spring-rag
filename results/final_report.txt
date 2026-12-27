@@ -1,0 +1,50 @@
+deepseek-v4.1-flash, 6584 chunks, 225 questions, grader glm-5.3-flash
+
+The two graders agree on 342 of 353 answers (97%)
+
+=== all with an answer (182 questions)
+standard  {'correct': 157, 'partly': 9, 'wrong': 5, 'refused': 11}   second grader: 155 correct   1.0 calls, 1.6 s in models, $0.23 for 1000
+adaptive  {'correct': 170, 'partly': 10, 'wrong': 2, 'refused': 0}   second grader: 172 correct   4.0 calls, 4.6 s in models, $0.72 for 1000
+all with an answer, correct: adaptive - standard: +0.071  (95% interval +0.022 to +0.121)
+all with an answer, wrong: adaptive - standard: -0.016  (95% interval -0.038 to +0.000)
+all with an answer, correct, second grader: adaptive - standard: +0.093  (95% interval +0.044 to +0.148)
+
+=== simple (142 questions)
+standard  {'correct': 131, 'partly': 5, 'wrong': 2, 'refused': 4}   second grader: 131 correct   1.0 calls, 1.6 s in models, $0.22 for 1000
+adaptive  {'correct': 135, 'partly': 5, 'wrong': 2, 'refused': 0}   second grader: 136 correct   3.6 calls, 4.1 s in models, $0.60 for 1000
+simple, correct: adaptive - standard: +0.028  (95% interval -0.014 to +0.070)
+simple, wrong: adaptive - standard: +0.000  (95% interval +0.000 to +0.000)
+simple, correct, second grader: adaptive - standard: +0.035  (95% interval -0.007 to +0.085)
+
+=== complex (40 questions)
+standard  {'correct': 26, 'partly': 4, 'wrong': 3, 'refused': 7}   second grader: 24 correct   1.0 calls, 1.7 s in models, $0.25 for 1000
+adaptive  {'correct': 35, 'partly': 5, 'wrong': 0, 'refused': 0}   second grader: 36 correct   5.2 calls, 6.4 s in models, $1.12 for 1000
+complex, correct: adaptive - standard: +0.225  (95% interval +0.075 to +0.375)
+complex, wrong: adaptive - standard: -0.075  (95% interval -0.175 to +0.000)
+complex, correct, second grader: adaptive - standard: +0.300  (95% interval +0.150 to +0.450)
+
+=== multi (12 questions)
+standard  {'correct': 10, 'partly': 1, 'wrong': 0, 'refused': 1}   second grader: 10 correct   1.0 calls, 1.5 s in models, $0.27 for 1000
+adaptive  {'correct': 11, 'partly': 1, 'wrong': 0, 'refused': 0}   second grader: 11 correct   5.2 calls, 6.4 s in models, $0.97 for 1000
+
+=== overview (12 questions)
+standard  {'correct': 10, 'partly': 1, 'wrong': 1, 'refused': 0}   second grader: 8 correct   1.0 calls, 1.7 s in models, $0.31 for 1000
+adaptive  {'correct': 11, 'partly': 1, 'wrong': 0, 'refused': 0}   second grader: 11 correct   5.0 calls, 6.3 s in models, $1.13 for 1000
+
+=== expand (13 questions)
+standard  {'correct': 3, 'partly': 2, 'wrong': 2, 'refused': 6}   second grader: 3 correct   1.0 calls, 1.8 s in models, $0.18 for 1000
+adaptive  {'correct': 10, 'partly': 3, 'wrong': 0, 'refused': 0}   second grader: 11 correct   5.8 calls, 7.0 s in models, $1.34 for 1000
+
+=== Questions without an answer in the documentation (43)
+standard  refused 43
+adaptive  refused 43
+no answer, refused: adaptive - standard: +0.000  (95% interval +0.000 to +0.000)
+
+A second search was used for 30 questions
+
+=== Time, 12 questions without saved answers
+standard: median 2.3 s, slowest 6.2 s
+adaptive: median 6.5 s, slowest 11.6 s
+
+Spent about $0.29 on the paid plan (1827 calls)
+RESULT: finished

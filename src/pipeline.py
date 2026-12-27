@@ -170,10 +170,13 @@ class Pipeline:
 
     def correct(self, state):
         """The first strategy failed. Ask for other words and search again with everything together."""
-        r = gemini.ask("A search in the Spring Boot and Spring Framework documentation did not find the answer. Write 3 different search "
-                       "texts: the class, annotation or property names that could solve it, a rewording of the question, and a more "
-                       "general subject that includes it.",
-                       f"Question: {state['query']}\nAlready tried: {state['searches'] or [state['query']]}", WORDS, 300)
+        try:
+            r = gemini.ask("A search in the Spring Boot and Spring Framework documentation did not find the answer. Write 3 different search "
+                           "texts: the class, annotation or property names that could solve it, a rewording of the question, and a more "
+                           "general subject that includes it.",
+                           f"Question: {state['query']}\nAlready tried: {state['searches'] or [state['query']]}", WORDS, 300)
+        except UserError:           # the LLM can repeat the same words without an end. Then only the question is searched again
+            r = {"searches": []}
         searches = [s for s in r["searches"] if s.strip()][:3]
         engine = self.search_engine
         prepare_questions([state["query"]] + searches, engine.model)
@@ -228,9 +231,11 @@ class Pipeline:
     def ask(self, question, chat="default"):
         """chat = the name of the conversation; each one has its own memory."""
         gemini.SESSION = str(chat)          # OpenCode Go asks for one session id for each conversation
-        before = dict(gemini.usage)
+        mine = []
+        gemini.log.set(mine)
         r = self.graph.invoke({"question": question}, {"configurable": {"thread_id": chat}})
-        return {**r, "calls": gemini.usage["calls"] - before["calls"], "dollars": round(gemini.usage["dollars"] - before["dollars"], 6)}
+        return {**r, "calls": len(mine), "dollars": round(sum(d for _, d in mine), 6),
+                "model_seconds": round(sum(s for s, _ in mine), 2)}
 
 
 if __name__ == "__main__":          # used in the installation: gets the embedding model and tests it

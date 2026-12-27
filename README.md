@@ -28,7 +28,18 @@ answer, the system searches once more with other words, and only then refuses.
 
 ## Results
 
-The system was rebuilt on Gemini and the new measurements are not finished yet.
+225 questions, answered with DeepSeek V4.1 Flash and graded by two other AI models (`results/final_findings.md`):
+
+| | Standard RAG | This system |
+|---|---|---|
+| Correct answers, all 182 questions with an answer | 157 (86%) | **170 (93%)** |
+| Correct answers, 40 complex questions | 26 (65%) | **35 (88%)** |
+| Refused, 43 questions without an answer | 43 | 43 |
+| Median time | 2.3 s | 6.5 s |
+| Cost for 1000 questions | $0.23 | $0.72 |
+
+Every choice has its own test: chunking and embeddings (`results/chunking_findings.md`), router (`results/router_findings.md`).
+People have not checked the grades yet.
 
 **Limit:** the test questions were written by an AI assistant (Claude), which also helped to develop the
 code. No person has checked them independently.
@@ -123,7 +134,7 @@ on the free plan Google may use them to improve its products.
 
 | Path | What it is |
 |---|---|
-| `src/router.py` | our router: one rule and one LLM call |
+| `src/router.py` | the router: one rule, then Jev (with the OpenCode Go plan) or one LLM call |
 | `src/retrieval.py` | the search methods and the six strategies |
 | `src/pipeline.py` | the complete system, built with LangGraph |
 | `src/gemini.py` | all the calls to Gemini, with waiting and cost |

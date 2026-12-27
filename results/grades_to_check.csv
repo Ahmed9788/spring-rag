@@ -1,0 +1,129 @@
+﻿"your grade (correct, partly, wrong)",question,expected,answer,AI grade,AI reason,id,system
+,ExitCodeGenerator interface,Lets a bean or exception give the exit code for SpringApplication.exit(),"Beans may implement the ExitCodeGenerator interface to return a specific exit code when `SpringApplication.exit()` is called [1]. That exit code can be passed to `System.exit()` as a status code [1]. Exceptions may also implement it, and Spring Boot returns the code from `getExitCode()` [1]. With multiple generators, the first non-zero exit code is used; order them via `Ordered` or `@Order` [1].
+```
+@Bean
+public ExitCodeGenerator exitCodeGenerator() {
+	return () -> 42;
+}
+```",correct,"Covers all main facts: bean/exception implementation, SpringApplication.exit(), System.exit(), first non-zero code, ordering, and example.",q027,adaptive
+,OTEL_EXPORTER_OTLP_METRICS_ENDPOINT,Environment variable that corresponds to management.otlp.metrics.export.url,`OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` maps to the Spring Boot property `management.otlp.metrics.export.url` [1]. The general `OTEL_EXPORTER_OTLP_ENDPOINT` variable is a fallback for it [1].,correct,Correctly states the mapping to management.otlp.metrics.export.url and the fallback variable.,n27,adaptive
+,How do I run with the AOT generated code on a normal JVM?,Set the system property spring.aot.enabled to true,"Set the `spring.aot.enabled` system property to `true` when running the jar on the JVM [1][2][3]. Ensure the jar includes AOT generated code: for Maven build with `-Pnative`, for Gradle include the `org.graalvm.buildtools.native` plugin [1] (or the `org.springframework.boot.aot` plugin per [2]).
+```
+$ java -Dspring.aot.enabled=true -jar myapplication.jar
+```
+Note that AOT processing has restrictions: the classpath is fixed at build time and beans cannot change at runtime [2].",correct,"Correctly states setting spring.aot.enabled to true, includes example and build requirements. Extra details are true.",n21,adaptive
+,what is the difference between @Bean and @Service,@Service goes on a class that is found by scanning; @Bean goes on a method whose return value becomes the bean,"@Bean marks a method that instantiates, configures, and initializes a new object managed by the Spring IoC container, and it is most often used with @Configuration beans [1]. @Service is a stereotype component annotation whose beans are automatically registered as Spring Beans through @ComponentScan or @SpringBootApplication [2]. A @Service bean can use constructor injection to obtain required dependencies, as in the MyAccountService example [2]. The main difference is that @Bean is a method-level annotation declaring a bean definition, while @Service is a class-level annotation marking a component to be scanned and registered [1][2].",correct,"Covers both key facts: @Bean on methods, @Service class-level stereotype found via scanning.",s02,adaptive
+,what does @Transactional do,It makes the methods run in a transaction,"@Transactional is metadata consumed by runtime infrastructure to configure beans with transactional behavior; the annotation alone is not enough to activate it [1]. You must also enable transaction management, e.g. with @EnableTransactionManagement or <tx:annotation-driven/> [1]. It can be applied to an interface, a method, a class, or a method on a class [1]. At class level it sets a default for all methods of the declaring class and its subclasses [2]. The most derived location takes precedence when evaluating settings for a method [5].",correct,"It explains @Transactional configures transactional behavior, which covers the main fact that methods run in a transaction, plus extra true details.",s08,standard
+,Which files can I change without causing a restart during development?,"Files in /static, /public, /templates, /resources and similar","By default, changes in `/META-INF/maven`, `/META-INF/resources`, `/resources`, `/static`, `/public`, or `/templates` do not trigger a restart but do trigger a live reload [3]. Static assets and view templates generally do not need to restart the application [1]. You can customize these exclusions with `spring.devtools.restart.exclude` [3].",correct,"Lists all the default excluded paths that do not trigger a restart, matching the expected answer, plus extra true details.",q078,adaptive
+,my application takes too long to start,"Turn on lazy initialization with spring.main.lazy-initialization=true, and find the slow steps with ApplicationStartup.","Spring Boot auto-configuration exposes `application.started.time` (time to start the application) and `application.ready.time` (time to be ready to service requests), tagged by the fully qualified name of the application class [1]. For deeper analysis, you can track the startup sequence with `ApplicationStartup` and `StartupStep` objects, choosing an implementation such as `BufferingApplicationStartup` [5].
+```
+@SpringBootApplication
+public class MyApplication {
+
+	public static void main(String[] args) {
+		SpringApplication application = new SpringApplication(MyApplication.class);
+		application.setApplicationStartup(new BufferingApplicationStartup(2048));
+		application.run(args);
+	}
+
+}
+```",partly,"Missing the main fact: enabling lazy initialization with spring.main.lazy-initialization=true to reduce startup time. ApplicationStartup tracking is covered, but the primary remedy is absent.",r40,standard
+,Where do I put my own GraalVM JSON hint files?,"In src/main/resources under META-INF/native-image/, in a directory that does not clash with the generated one","Place static GraalVM JSON hint files in `src/main/resources/` under a `META-INF/native-image/*/*/` directory [1]. Avoid clashing with the AOT-generated location `META-INF/native-image/{groupId}/{artifactId}/`, e.g. use `META-INF/native-image/{groupId}/{artifactId}-additional-hints/` [1].",correct,"Matches expected answer: src/main/resources, META-INF/native-image, avoid clashing with generated directory.",n16,standard
+,How do I commit a reactive transaction myself in code?,Use ReactiveTransactionManager with a TransactionDefinition and ReactiveTransaction,"Use a `ReactiveTransactionManager` directly: get a `ReactiveTransaction` from a `TransactionDefinition`, then commit it in the reactive chain [2]. Roll back on error with `onErrorResume` [2].
+```
+Mono<ReactiveTransaction> reactiveTx = txManager.getReactiveTransaction(def);
+
+reactiveTx.flatMap(status -> {
+
+    Mono<Object> tx = ...; // put your business logic here
+
+    return tx.then(txManager.commit(status))
+            .onErrorResume(ex -> txManager.rollback(status).then(Mono.error(ex)));
+});
+```",correct,"Matches expected answer: ReactiveTransactionManager, TransactionDefinition, ReactiveTransaction, commit, plus rollback detail.",s24,standard
+,before advice vs around advice,"Before advice runs before the method. Around advice runs around it and decides if and how the method runs, with proceed().","Before advice runs only before a join point and cannot prevent execution unless it throws an exception [4]. Around advice runs around a matched method, can do work before and after, and can decide when, how, or whether the method runs [1]. Around advice is the most powerful kind and is responsible for choosing whether to proceed or shortcut the method [4]. Use the least powerful advice that meets your requirements, so do not use around advice if before advice is sufficient [1]. Before advice needs no `proceed()` call, so there is no risk of failing to proceed down the interceptor chain [2].",correct,"Covers both advice types, proceed(), and least-powerful guidance; all statements true.",r54,standard
+,How do I change the server port and how do I set the context path?,"server.port for the port, and server.servlet.context-path for the context path.","Set the HTTP port with `server.port` (for example, in `application.properties` or as a System property), and relaxed binding also lets you use `SERVER_PORT` as an OS environment variable [1]. The main HTTP port defaults to `8080` in a standalone application [1]. To switch off the HTTP endpoints completely while still creating a WebApplicationContext, use `server.port=-1` [1]. The context path is set with the `server.servlet.context-path` property, which is a String with no default value [2].",correct,Covers both server.port and server.servlet.context-path with correct details.,r53,adaptive
+,my tests are slow because every test starts the whole application,"Use test slices such as @WebMvcTest or @DataJpaTest, which load only a part of the application.","The Spring TestContext Framework caches loaded contexts, so by default the configured ApplicationContext is reused for each test and setup cost is incurred only once per test suite [1]. Caching only works if all tests run in the same JVM/process, so avoid forking between tests (e.g., Maven Surefire `forkMode` set to `always` or `pertest` disables it) [2][3]. The cache defaults to a maximum of 32 contexts with LRU eviction, configurable via the `spring.test.context.cache.maxSize` JVM system property [2]. For Spring Boot, you can also load only a ""slice"" of the application using `@...Test` annotations with `spring-boot-test-autoconfigure` instead of the whole application [4].",partly,Mentions test slices but misses the main fact: use @WebMvcTest or @DataJpaTest to load only part of the application. Context caching is extra true detail.,r65,adaptive
+,my tests are slow because every test starts the whole application,"Use test slices such as @WebMvcTest or @DataJpaTest, which load only a part of the application.","By default, once loaded, the configured `ApplicationContext` is reused for each test, so the setup cost is incurred only once per test suite and subsequent test execution is much faster [1]. The Spring TestContext Framework provides caching of loaded contexts [1].",wrong,"Talks about context caching, not the actual fix: use test slices like @WebMvcTest or @DataJpaTest to load only part of the application.",r65,standard
+,How does caching work in Spring?,"The abstraction applies caching to methods: if the result for the arguments is in the cache, the method does not run. The storage comes from a cache provider.","Spring's cache abstraction applies caching to Java methods, so a method invoked with the same arguments returns the cached result without executing again [3]. The caching logic is applied transparently, without interfering with the invoker [1][3]. Spring Boot auto-configures the cache infrastructure as long as caching is enabled with @EnableCaching [1]. You add annotations such as @Cacheable to the method to cache [1][2]. This only works for methods guaranteed to return the same output for a given input [3].",correct,"Covers method caching, cached result returned without re-execution, transparency. Missing that storage comes from a cache provider, but main facts present.",r58,standard
+,How do I test against a directory server for user accounts without installing one?,Use the embedded in-memory LDAP server with spring.ldap.embedded.base-dn,"Use @DataLdapTest, which by default configures an in-memory embedded LDAP (if available) and an LdapTemplate [1]. Embedded LDAP is fast and requires no developer installation [1]. To run against a real LDAP server instead, exclude the embedded auto-configuration [1].
+```
+@DataLdapTest(excludeAutoConfiguration = EmbeddedLdapAutoConfiguration.class)
+class MyDataLdapTests {
+
+	// ...
+
+}
+```",partly,Mentions embedded LDAP but misses the key facts: UnboundID dependency and spring.ldap.embedded.base-dn property needed to configure the server.,n28,adaptive
+,How do I make responses smaller to save bandwidth?,Turn on response compression with server.compression.enabled,"Enable HTTP response compression, which is supported by Jetty, Tomcat and Reactor Netty [3]. By default, responses must be at least 2048 bytes to be compressed, configurable via `server.compression.min-response-size` [3][1]. Compression is off by default (`server.compression.enabled=false`) [4].
+```
+server.compression.enabled=true
+```",correct,Correctly states enabling response compression via server.compression.enabled with accurate details and config example.,q067,standard
+,How do I show a home page when someone opens the site root?,Add an index.html file in a static location or an index template,"Spring Boot automatically uses a welcome page: it first looks for an `index.html` in the configured static content locations, and if not found, an `index` template [1]. If either is found, it is automatically used as the welcome page [1]. This only acts as a fallback for actual index routes defined by the application [1]. The same applies to reactive web applications [4].",correct,"Covers both index.html in static locations and index template fallback, matching the expected answer.",q057,standard
+,How do profiles work?,@Profile limits beans and configuration to some environments; spring.profiles.active chooses which profiles are on.,"A profile group lets you define a logical name for a related group of profiles, such as a `production` group containing `proddb` and `prodmq` [1]. Starting with `--spring.profiles.active=production` activates the group and all its profiles at once [1]. Profile groups can only be used in non-profile-specific documents, not in files activated by `spring.config.activate.on-profile` [1]. You can also set active profiles programmatically via `SpringApplication.setAdditionalProfiles(...)` or Spring's `ConfigurableEnvironment` [3].
+```
+spring.profiles.group.production[0]=proddb
+spring.profiles.group.production[1]=prodmq
+```",wrong,"The answer discusses profile groups and programmatic activation, but omits the main facts: @Profile limiting beans to environments and spring.profiles.active choosing active profiles.",r56,standard
+,how to declare a service,Annotate the class with @Service (or @Component) and let component scanning find it,"Annotate a method with `@Bean` to register a bean definition in the `ApplicationContext`, typed by the method's return type [1]. By default the bean name is the method name [1]. You can also define beans via default methods on interfaces [1].
+```
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public TransferServiceImpl transferService() {
+        return new TransferServiceImpl();
+    }
+}
+```",wrong,Uses @Bean method instead of @Service/@Component with component scanning; misses the expected main fact.,s04,adaptive
+,How do I run some code once right after the application has started?,Implement ApplicationRunner or CommandLineRunner,"Implement the ApplicationRunner or CommandLineRunner interface; both offer a single `run` method called just before `SpringApplication.run(...)` completes [1]. This is suited for tasks that run after startup but before the app accepts traffic [1]. CommandLineRunner gives access to arguments as a string array, while ApplicationRunner uses ApplicationArguments [1]. To order multiple runners, implement Ordered or use the Order annotation [1].
+```
+@Component
+public class MyCommandLineRunner implements CommandLineRunner {
+
+	@Override
+	public void run(String... args) {
+		// Do something...
+	}
+
+}
+```",correct,Matches the expected answer and adds accurate supporting details from the documentation.,q043,standard
+,How can I use different settings for production and for my own laptop?,Use profiles with profile-specific files such as application-prod.properties,"Use Spring Profiles to segregate configuration by environment, marking beans with @Profile to limit when they load [6]. Set the active profile via `spring.profiles.active` in application.properties, a System property, or an OS environment variable [5][6]. You can also override properties per environment with an `application.properties` file outside the jar [1].
+```
+spring.profiles.active=production
+```",partly,Mentions profiles and spring.profiles.active but omits the main fact: profile-specific files like application-prod.properties. Suggests external application.properties instead.,q048,standard
+,Explain how errors are handled in Spring MVC,"The DispatcherServlet asks a chain of HandlerExceptionResolvers, for example @ExceptionHandler methods. Boot adds the /error page for what is left.","If an exception occurs during request mapping or is thrown from a request handler, the DispatcherServlet delegates to a chain of HandlerExceptionResolver beans to resolve it and provide alternative handling, typically an error response [1]. Available resolvers include SimpleMappingExceptionResolver, DefaultHandlerExceptionResolver, ResponseStatusExceptionResolver, and ExceptionHandlerExceptionResolver [1]. ExceptionHandlerExceptionResolver resolves exceptions by invoking an @ExceptionHandler method in a @Controller or @ControllerAdvice class [1]. If an exception remains unresolved or the response status is an error status, the Servlet container can render a default error page, customizable via an error page mapping [4]. @ExceptionHandler methods support the same return values as @RequestMapping methods [6].",correct,Covers DispatcherServlet delegating to HandlerExceptionResolver chain and @ExceptionHandler methods; missing Boot's /error page but has main facts.,r57,standard
+,What Java version do I need for spring.threads.virtual.enabled?,Java 21 or later; Java 24 or later is recommended,"Virtual threads require Java 21 or later, and Java 24 or later is strongly recommended for the best experience [2]. Spring Framework 6.0 itself requires Java 17+ [5].",correct,"States Java 21+ requirement and Java 24+ recommendation, matching the expected answer; extra true detail about Spring 6.0 is fine.",q102,standard
+,How do I convert a PKCS#1 private key so that I can use it for SSL?,Convert it to PKCS#8 with openssl pkcs8 -topk8 -nocrypt,"Convert it to PKCS#8 using OpenSSL, since PKCS#8 key files are preferred for PEM-encoded SSL configuration [2]. PKCS#1 files start with `-----BEGIN RSA PRIVATE KEY-----` [2].
+```
+openssl pkcs8 -topk8 -nocrypt -in <input file> -out <output file>
+```",correct,Correctly states converting PKCS#1 to PKCS#8 with the exact openssl command.,n09,standard
+,"What do @ControllerAdvice and @ExceptionHandler do, and how do they work together?",@ExceptionHandler marks a method that handles exceptions of its controller. In a @ControllerAdvice class it applies to all controllers.,"@ExceptionHandler methods declared in a @Controller apply only within that controller class or hierarchy, while declaring them in a @ControllerAdvice class makes them apply to any controller [1]. @ControllerAdvice is meta-annotated with @Component, so it can be registered as a Spring bean through component scanning [1]. @RestControllerAdvice is a shortcut combining @ControllerAdvice with @ResponseBody, so its exception handler methods render to the response body [1]. On startup, RequestMappingHandlerMapping and ExceptionHandlerExceptionResolver detect controller advice beans and apply them at runtime [1]. Global @ExceptionHandler methods from a @ControllerAdvice are applied after local ones from the @Controller [1]. By default both advice annotations apply to any controller, including @Controller and @RestController, and annotation attributes can narrow that set [1]. The main difference: local handlers are scoped to their own controller, while advice handlers are global and run after local exception handlers [1].",correct,"Covers all main facts: @ExceptionHandler scope, @ControllerAdvice making it global, and how they work together.",r52,adaptive
+,WebTestClient,An HTTP client for testing server applications; it wraps WebClient,"`WebTestClient` is an HTTP client designed for testing server applications [1]. It wraps Spring's WebClient and exposes a testing facade for verifying responses [1]. It can perform end-to-end HTTP tests, or test Spring MVC and WebFlux apps without a running server via mock request and response objects [1]. After `exchange()`, you verify responses with built-in assertions or AssertJ integration [3]. To set it up, choose a mock server setup or a connection to a live server [5].",correct,"States it is an HTTP client for testing server applications that wraps WebClient, matching the expected answer; extra true details are fine.",s33,standard
+,how to declare a service,Annotate the class with @Service (or @Component) and let component scanning find it,"Annotate a method with `@Bean` to register a bean definition in the `ApplicationContext`, typed by the method's return type [1]. By default the bean name is the method name [1]. You can also define beans via default methods on interfaces [1].
+```
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public TransferServiceImpl transferService() {
+        return new TransferServiceImpl();
+    }
+}
+```",wrong,Uses @Bean method instead of @Service/@Component with component scanning; misses the expected main fact.,s04,standard
+,what is dependency injection,Objects define their dependencies and the container injects them,"Dependency injection (DI) is a process whereby objects define their dependencies only through constructor arguments, arguments to a factory method, or properties set on the object instance after construction or return from a factory method [1]. The container then injects those dependencies when it creates the bean [1]. This is the inverse of the bean controlling instantiation or location of its dependencies itself via direct construction or the Service Locator pattern [1]. Code is cleaner with DI, and decoupling is more effective when objects are provided with their dependencies [1]. The object does not look up its dependencies and does not know their location or class [1]. As a result, classes become easier to test, especially when dependencies are on interfaces or abstract base classes that allow stub or mock implementations in unit tests [1]. DI exists in two major variants: constructor-based and setter-based dependency injection [1].",correct,"Covers the main facts: objects define dependencies and the container injects them, plus accurate extra details.",s05,adaptive
+,How does Prometheus read metrics from a Spring Boot app?,"It scrapes /actuator/prometheus, which must be exposed","Prometheus scrapes or polls individual application instances for metrics [2]. Spring Boot provides an actuator endpoint at `/actuator/prometheus` that presents a Prometheus scrape in the appropriate format [2]. By default, the endpoint is not available and must be exposed [2]. You configure Prometheus to scrape it via `scrape_config` in `prometheus.yml` [2].
+```
+scrape_configs:
+- job_name: ""spring""
+  metrics_path: ""/actuator/prometheus""
+  static_configs:
+  - targets: [""HOST:PORT""]
+```",correct,"Covers scraping, the /actuator/prometheus endpoint, and that it must be exposed, matching the expected answer.",q096,standard
+,How do I connect a log line to the request trace it belongs to?,Use the correlation IDs that are added with Micrometer Tracing,"Use correlation IDs, which link log lines to spans/traces; with Micrometer Tracing, Spring Boot includes them in your logs by default [1]. The default correlation ID is built from the `traceId` and `spanId` MDC values, e.g. `[803B448A0489F84084905D3093480352-3425F23BB2432450]` [1]. You can customize the MDC key names with `management.tracing.mdc.trace-id-key` and `management.tracing.mdc.span-id-key` [1]. To use a different format, set `logging.pattern.correlation`; your value takes precedence and must reference any customized key names itself [1].
+```
+logging:
+  pattern:
+    correlation: ""[${spring.application.name:},%X{traceId:-},%X{spanId:-}] ""
+  include-application-name: false
+```",correct,"Correctly states that correlation IDs (traceId/spanId MDC values) added via Micrometer Tracing link log lines to traces, with accurate extra details.",q087,adaptive

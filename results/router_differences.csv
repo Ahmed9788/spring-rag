@@ -1,27 +1,32 @@
 ﻿questions,measure,first,second,difference,95% low,95% high,clear
-labelled,right choice,LLM router (ours),simple rules,0.174,0.058,0.29,True
-labelled,right choice,LLM router (ours),Jev,-0.058,-0.116,-0.014,True
-simple,right sections found,LLM router (ours),no router: hybrid,0.014,-0.028,0.056,False
-simple,right sections found,LLM router (ours),no router: semantic,0.0,-0.049,0.049,False
-simple,right sections found,LLM router (ours),no router: semantic + select,-0.014,-0.056,0.028,False
-simple,right sections found,LLM router (ours),simple rules,0.014,-0.021,0.056,False
-simple,right sections found,LLM router (ours),Jev,0.056,0.007,0.113,True
-simple,right sections found,no router: semantic + select,no router: hybrid,0.028,-0.014,0.07,False
-simple,MRR,LLM router (ours),no router: hybrid,0.001,-0.046,0.047,False
-simple,MRR,LLM router (ours),no router: semantic,0.104,0.044,0.164,True
-simple,MRR,LLM router (ours),no router: semantic + select,-0.024,-0.067,0.02,False
-simple,MRR,LLM router (ours),simple rules,0.061,0.01,0.112,True
-simple,MRR,LLM router (ours),Jev,0.078,0.026,0.134,True
-simple,MRR,no router: semantic + select,no router: hybrid,0.025,-0.015,0.066,False
-complex,right sections found,LLM router (ours),no router: hybrid,0.162,0.05,0.288,True
-complex,right sections found,LLM router (ours),no router: semantic,0.158,0.033,0.296,True
-complex,right sections found,LLM router (ours),no router: semantic + select,0.15,0.038,0.275,True
-complex,right sections found,LLM router (ours),simple rules,0.192,0.05,0.342,True
-complex,right sections found,LLM router (ours),Jev,-0.042,-0.129,0.029,False
-complex,right sections found,no router: semantic + select,no router: hybrid,0.012,-0.038,0.075,False
-complex,MRR,LLM router (ours),no router: hybrid,0.137,0.021,0.262,True
-complex,MRR,LLM router (ours),no router: semantic,0.284,0.158,0.414,True
-complex,MRR,LLM router (ours),no router: semantic + select,0.208,0.092,0.333,True
-complex,MRR,LLM router (ours),simple rules,0.169,0.04,0.308,True
-complex,MRR,LLM router (ours),Jev,0.044,-0.04,0.131,False
-complex,MRR,no router: semantic + select,no router: hybrid,-0.071,-0.138,-0.012,True
+labelled,right choice,Jev (the site),simple rules,0.232,0.145,0.333,True
+labelled,right choice,Jev (the site),"Jev, first setup",0.0,0.0,0.0,False
+labelled,right choice,Jev (the site),LLM router,0.058,0.014,0.116,True
+simple,right sections found,Jev (the site),no router: hybrid,0.021,-0.021,0.07,False
+simple,right sections found,Jev (the site),no router: semantic,0.014,-0.028,0.056,False
+simple,right sections found,Jev (the site),no router: semantic + select,-0.014,-0.056,0.021,False
+simple,right sections found,Jev (the site),simple rules,0.021,-0.014,0.056,False
+simple,right sections found,Jev (the site),"Jev, first setup",0.056,0.014,0.106,True
+simple,right sections found,Jev (the site),LLM router,0.0,-0.035,0.035,False
+simple,right sections found,no router: semantic + select,no router: hybrid,0.035,-0.007,0.078,False
+simple,MRR,Jev (the site),no router: hybrid,-0.018,-0.068,0.032,False
+simple,MRR,Jev (the site),no router: semantic,0.085,0.032,0.139,True
+simple,MRR,Jev (the site),no router: semantic + select,-0.046,-0.09,-0.001,True
+simple,MRR,Jev (the site),simple rules,0.04,-0.009,0.091,False
+simple,MRR,Jev (the site),"Jev, first setup",0.056,0.014,0.102,True
+simple,MRR,Jev (the site),LLM router,-0.021,-0.06,0.016,False
+simple,MRR,no router: semantic + select,no router: hybrid,0.028,-0.013,0.07,False
+complex,right sections found,Jev (the site),no router: hybrid,0.204,0.071,0.35,True
+complex,right sections found,Jev (the site),no router: semantic,0.2,0.075,0.338,True
+complex,right sections found,Jev (the site),no router: semantic + select,0.204,0.083,0.342,True
+complex,right sections found,Jev (the site),simple rules,0.233,0.108,0.375,True
+complex,right sections found,Jev (the site),"Jev, first setup",0.0,0.0,0.0,False
+complex,right sections found,Jev (the site),LLM router,0.029,-0.058,0.125,False
+complex,right sections found,no router: semantic + select,no router: hybrid,0.0,-0.05,0.062,False
+complex,MRR,Jev (the site),no router: hybrid,0.106,-0.017,0.231,False
+complex,MRR,Jev (the site),no router: semantic,0.223,0.099,0.352,True
+complex,MRR,Jev (the site),no router: semantic + select,0.165,0.056,0.281,True
+complex,MRR,Jev (the site),simple rules,0.125,0.008,0.25,True
+complex,MRR,Jev (the site),"Jev, first setup",0.0,0.0,0.0,False
+complex,MRR,Jev (the site),LLM router,-0.044,-0.131,0.04,False
+complex,MRR,no router: semantic + select,no router: hybrid,-0.058,-0.125,-0.004,True

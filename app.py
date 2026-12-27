@@ -34,7 +34,7 @@ def show_details(r):
         if r["removed"]:
             st.write("Removed, because the sources do not support it:", r["removed"])
         st.write("Steps (seconds):", " → ".join(f"{name} {t}" for name, t in r["steps"]))
-        st.write(f"{r['calls']} LLM calls, about ${r['dollars']:.5f} on the paid plan")
+        st.write(f"{r['calls']} model calls, about ${r['dollars']:.5f} on the paid plan")
 
 
 try:

@@ -22,7 +22,7 @@ The local version with its measurements is in [docs/decisions_version1.md](docs/
 
 | # | Decision | Reason | Evidence | Status |
 |---|---|---|---|---|
-| 11 | DeepSeek V4.1 Flash through the OpenCode Go plan for the site; Gemini stays as an option (`LLM_PROVIDER` in `.env`) | Decision of the team. Cheaper than Gemini ($0.15 / $0.60 for 1 million tokens) and there is already a plan | Works on 10 check questions; quality is not graded yet. Go is meant for coding agents, so the site stays private | to test |
+| 11 | DeepSeek V4.1 Flash through the OpenCode Go plan for the site; Gemini stays as an option (`LLM_PROVIDER` in `.env`) | Decision of the team. Cheaper than Gemini ($0.15 / $0.60 for 1 million tokens) and there is already a plan | 170 of 182 answers correct, graded by two other models (`results/final_findings.md`). Go is meant for coding agents, so the site stays private | final |
 | 12 | `gemini-3.1-flash-lite` | The cheapest model that a new key can use: $0.25 / $1.50 for 1 million tokens (input / output) | `gemini-2.5-flash-lite` costs $0.10 / $0.40, but only projects that already used it have access. `gemini-3.1-flash-lite` can be shut down from May 7, 2027; `GEMINI_MODEL` in `.env` changes the model | final |
 | 13 | Embeddings with `qwen3-embedding-8b` through the Go plan (1024 of its 4096 numbers); `nomic-embed-text-v1.5` on the computer if there is no plan | The bigger model finds the right chunk more often, and found the RestClient timeout settings that nomic missed | 142 questions, semantic MRR: nomic 0.668, text-embedding-3-small 0.768, qwen3 0.799. It costs about 0.9 s for each question | final |
 | 14 | Every LLM answer is JSON with a schema | The first version searched for "NOT FOUND" in free text and showed a refusal as an answer | Tests in `tests/test_pipeline.py` | final |
@@ -32,13 +32,13 @@ The local version with its measurements is in [docs/decisions_version1.md](docs/
 
 | # | Decision | Reason | Evidence | Status |
 |---|---|---|---|---|
-| 16 | Our own router instead of Jev | Jev chooses the expected strategy more often, but it refuses 10 of 142 real Spring questions (ours 2), and it cannot write search texts or rewrite follow-up questions | Real Jev (`jev-1.16`), right section found: simple questions 0.880, ours 0.937 (clear); complex 0.942, ours 0.900 (not clear). See `results/router_findings.md` | final |
-| 17 | One LLM call for routing | The same call also rewrites follow-up questions, splits comparisons and writes search texts | 6 routers, 182 questions. Complex questions: ours 0.900, always hybrid 0.738, simple rules 0.708 (both clear). No gain for simple questions | final |
+| 16 | Jev (`jev-1.16`) chooses the strategy; the LLM router is the backup | As good as the LLM router, faster for simple questions, and the TA suggested it. It must be 90% sure to refuse a question, because the first setup refused 10 real ones | 182 questions, right section found: simple 0.937 (LLM router 0.937), complex 0.942 (LLM router 0.912, not clear). See `results/router_findings.md` | final |
+| 17 | The LLM writes the search texts and makes follow-up questions clear | Jev can only choose from a list | Against always hybrid on 40 complex questions: 0.942 and 0.738 (clear). No gain for simple questions | final |
 | 18 | A rule before the LLM: only one existing property name -> lookup | It is certain, free and immediate | Test `test_rule_only_takes_one_existing_property` | final |
-| 19 | Six strategies | Each one is for a kind of question where a normal search has a known weakness | `expand` is proven useful: 0.85 against 0.31 for always hybrid (13 questions). `multi` and `overview` showed no gain in finding the section (12 questions each) | to test |
+| 19 | Six strategies | Each one is for a kind of question where a normal search has a known weakness | `expand` is proven useful: 1.00 against 0.31 for always hybrid (13 questions). `multi` and `overview` showed no clear gain: one more correct answer each than a standard RAG (12 questions each) | final for `expand`, to test for the others |
 | 20 | multi: the parts take turns in the list | With one mixed list, one side of a comparison can push out the other | Test `test_multi_keeps_every_part` | to test |
 | 21 | overview: read the best sections of one page together | A subject such as the bean lifecycle is spread over many small sections; the 6 most similar chunks show only pieces | - | to test |
-| 22 | expand: search with texts written by the LLM | Users say "my class is not found", the docs say "component scanning" | Version 1: second search for weak evidence, correct answers 101 -> 108 of 120 together with other changes | to test |
+| 22 | expand: search with texts written by the LLM | Users say "my class is not found", the docs say "component scanning" | Correct answers for 13 such questions: 10, standard RAG 3 (`results/final_findings.md`) | final |
 | 23 | select only for hybrid, multi, overview and expand | These collect many passages. lookup and semantic are simple, so they save one call | Version 1: skipping reranking for exact names was as good and faster | to test |
 | 24 | correct: one more search, then refuse | A wrong choice of the router can be repaired; only once, to limit time and cost | Tests | to test |
 
@@ -46,7 +46,7 @@ The local version with its measurements is in [docs/decisions_version1.md](docs/
 
 | # | Decision | Reason | Evidence | Status |
 |---|---|---|---|---|
-| 25 | Check every sentence against the passages and remove unsupported ones | Evidence verification from the project brief | Not measured with Gemini yet | to test |
+| 25 | Check every sentence against the passages and remove unsupported ones | Evidence verification from the project brief | Not measured alone. The complete system gives 2 wrong answers, a standard RAG 5, of 182 (not a clear difference) | to test |
 | 26 | Refuse other subjects; stop common prompt injections before any call; tell the LLM that passages are data | Guardrails from the project brief. The injection check is simple and does not stop every attack | Tests | final |
 | 27 | LangGraph with one memory per conversation, last 3 turns | Required by the doctor | Test `test_memory_is_separate_per_chat` | final |
 | 28 | The key is only in `.env`, and is sent in a header, never in an address | Addresses are often saved in logs | Test `test_answer_and_cost` | final |
