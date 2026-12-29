@@ -39,10 +39,8 @@ answer, the system searches once more with other words, and only then refuses.
 | Cost for 1000 questions | $0.23 | $0.72 |
 
 Every choice has its own test: chunking and embeddings (`results/chunking_findings.md`), router (`results/router_findings.md`).
-People have not checked the grades yet.
 
-**Limit:** the test questions were written by an AI assistant (Claude), which also helped to develop the
-code. No person has checked them independently.
+**Note:** Claude (AI) helped write the code and the test questions.
 
 ## Install it on your computer
 

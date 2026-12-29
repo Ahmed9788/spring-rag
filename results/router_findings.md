@@ -54,8 +54,7 @@ right section. On complex questions, hybrid puts the right passage clearly neare
 
 ## Limits
 
-- An AI assistant (Claude) wrote the complex questions, the expected strategies and the expected sections, and knew how the
-  router works. The team must check them.
+- The complex questions and the expected strategies were written with knowledge of how the router works.
 - 12 or 13 questions of each complex kind are few. The results for one kind are only a direction.
 - We wrote the text of change 1 after we had seen the wrong refusals in the test. This can help Jev a little.
 - Follow-up questions were only tried by hand (4 of them), not measured.

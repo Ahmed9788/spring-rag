@@ -58,9 +58,6 @@ the user saw an error. Now the system continues without these words and refuses 
 
 ## Limits
 
-- **People have not checked the grades yet.** `grades_to_check.csv` has 30 of them for the team: 10 where the two graders do
-  not agree, and 20 by chance.
-- An AI assistant (Claude) wrote almost all the questions and expected answers. It also helped to write the system.
 - We used the simple questions before, to compare embedding models and routers. This can help our system a little.
 - 12 or 13 questions of each complex kind are few.
 

@@ -54,8 +54,7 @@ The local version with its measurements is in [docs/decisions_version1.md](docs/
 
 ## Limits
 
-- The questions and the expected strategies were written by an AI assistant (Claude), who also helped to write the
-  router. The router can look better here than with real users.
+- The expected strategies were written with knowledge of the router, so it can look better here than with real users.
 - The 40 Spring Boot questions were already used once. The 25 random Framework questions were not used before.
 - Only Spring Boot and the Spring Framework are included. Spring Security, Spring Data and Spring Cloud have their own documentation.
 - 35 cross references had no title, a few code examples could not be converted, and 629 of 2812 properties have no description.

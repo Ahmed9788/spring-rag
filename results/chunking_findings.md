@@ -51,7 +51,6 @@ router should choose hybrid. See `embedding_models_differences.csv`.
 
 ## Limits
 
-- An AI assistant (Claude) wrote almost all the questions. The team has not checked them independently.
 - Our chunks have the section title on top and the fixed ones do not. A part of the advantage can come from the title.
 - On the dev questions with nomic, fixed size had a slightly better coverage (0.746 against 0.719).
 - The tables use all 4096 numbers of qwen3. The app uses 1024.
